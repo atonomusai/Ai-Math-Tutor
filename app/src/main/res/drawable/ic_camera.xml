@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- camera-02 (from Figma) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group
+        android:translateX="1.25"
+        android:translateY="1.25">
+        <path
+            android:pathData="M15.75 4.75C18.0956 4.75 18.7684 4.75 19.5763 5.36994C19.7843 5.52954 19.9705 5.71572 20.1301 5.92372C20.75 6.73164 20.75 7.90443 20.75 10.25V14.75C20.75 17.5784 20.75 18.9926 19.8713 19.8713C18.9926 20.75 17.5784 20.75 14.75 20.75H6.75C3.92157 20.75 2.50736 20.75 1.62868 19.8713C0.750001 18.9926 0.750001 17.5784 0.750001 14.75V10.25C0.750001 7.90443 0.750001 6.73164 1.36994 5.92372C1.52954 5.71572 1.71572 5.52954 1.92372 5.36994C2.73164 4.75 3.40443 4.75 5.75 4.75"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.5"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M15.75 5.75L14.8642 3.53543C14.482 2.57996 14.1494 1.4961 13.1666 1.00955C12.6424 0.750001 12.0116 0.750001 10.75 0.750001C9.4884 0.750001 8.8576 0.750001 8.33335 1.00955C7.35061 1.4961 7.01802 2.57996 6.63583 3.53543L5.75 5.75"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M14.25 12.75C14.25 14.683 12.683 16.25 10.75 16.25C8.817 16.25 7.25 14.683 7.25 12.75C7.25 10.817 8.817 9.25 10.75 9.25C12.683 9.25 14.25 10.817 14.25 12.75Z"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.5" />
+        <path
+            android:pathData="M10.7498 4.75H10.7588"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

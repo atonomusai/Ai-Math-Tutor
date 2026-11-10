@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gallery (Figma "Iconex/Light/Image": rounded square, hill line, sun) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M7,2.75H17A4.25,4.25 0 0 1 21.25,7V17A4.25,4.25 0 0 1 17,21.25H7A4.25,4.25 0 0 1 2.75,17V7A4.25,4.25 0 0 1 7,2.75Z"
+        android:strokeColor="#FFFAFAFA"
+        android:strokeWidth="1.5" />
+    <group
+        android:translateX="1.75"
+        android:translateY="10.885">
+        <path
+            android:pathData="M0.750058 6.61489L3.00925 5.00118C3.72527 4.48974 4.70608 4.57091 5.32827 5.19311L6.40153 6.26636C6.87016 6.73499 7.62996 6.73499 8.09859 6.26636L13.0877 1.27722C13.746 0.618928 14.7977 0.571225 15.5128 1.16721L20.2501 5.11489"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeLineCap="round"
+            android:strokeWidth="1.5" />
+    </group>
+    <path
+        android:pathData="M6,8a2,2 0 1,0 4,0a2,2 0 1,0 -4,0Z"
+        android:strokeColor="#FFFAFAFA"
+        android:strokeWidth="1.5" />
+</vector>

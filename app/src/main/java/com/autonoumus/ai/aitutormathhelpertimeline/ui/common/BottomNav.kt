@@ -25,10 +25,9 @@ object BottomNav {
     ) {
         val context = nav.root.context
         val items = listOf(
-            // Selected icons for Scan & Solve and History come with those screens' designs;
-            // until then the grey icon is tinted yellow when selected.
+            // History's selected icon comes with the History design; until then it is tinted.
             NavItem(Tab.TOOLS, nav.navTools, nav.navToolsIcon, nav.navToolsLabel, R.drawable.ic_nav_tools, R.drawable.ic_nav_tools_selected),
-            NavItem(Tab.SCAN, nav.navScan, nav.navScanIcon, nav.navScanLabel, R.drawable.ic_nav_scan, null),
+            NavItem(Tab.SCAN, nav.navScan, nav.navScanIcon, nav.navScanLabel, R.drawable.ic_nav_scan, R.drawable.ic_nav_scan_selected),
             NavItem(Tab.HISTORY, nav.navHistory, nav.navHistoryIcon, nav.navHistoryLabel, R.drawable.ic_nav_history, null),
         )
         items.forEach { item ->

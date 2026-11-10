@@ -2,7 +2,7 @@
 
 Every frame on the Figma page "UI Screens". Status is updated as screens are built.
 
-17 of 142 frames done.
+22 of 142 frames done.
 
 | Section | Frame id | Frame | Status |
 | --- | --- | --- | --- |
@@ -118,12 +118,12 @@ Every frame on the Figma page "UI Screens". Status is updated as screens are bui
 | Splash Screen | `2197:8957` | Color | Done |
 | In App Purchase | `2048:10367` | Android Compact - 3894 | Done |
 | In App Purchase | `2048:10438` | Android Compact - 3895 | Done |
-| Scan & Solve | `2221:12218` | One Time Without Camera & Gallery Permission | To do |
-| Scan & Solve | `2221:12293` | Android Compact - 39097 | To do |
+| Scan & Solve | `2221:12218` | One Time Without Camera & Gallery Permission | Done (scan home) |
+| Scan & Solve | `2221:12293` | Android Compact - 39097 | Done (scan home) |
 | Scan & Solve | `2221:12371` | Android Compact - 39096 | To do |
-| Scan & Solve | `2221:12449` | Android Compact - 39092 | To do |
-| Scan & Solve | `2221:12502` | Android Compact - 39093 | To do |
-| Scan & Solve | `2221:12555` | Android Compact - 39094 | To do |
+| Scan & Solve | `2221:12449` | Android Compact - 39092 | Done (camera, Translate) |
+| Scan & Solve | `2221:12502` | Android Compact - 39093 | Done (camera, General) |
+| Scan & Solve | `2221:12555` | Android Compact - 39094 | Done (camera, Math) |
 | Translate | `2084:8218` | Android Compact - 38915 | To do |
 | Translate | `2132:10445` | Android Compact - 38930 | To do |
 | Translate | `2199:9607` | Android Compact - 39084 | To do |

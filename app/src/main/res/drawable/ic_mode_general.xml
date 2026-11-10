@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- center-focus 32 (General shutter) (from Figma) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <group
+        android:translateX="2.3333"
+        android:translateY="2.3333">
+        <path
+            android:pathData="M9.84579 1.00001C6.29075 1.08101 4.21429 1.41942 2.79555 2.83324C1.55384 4.07063 1.13877 5.81009 1.00002 8.60001M17.4876 1.00001C21.0426 1.08101 23.1191 1.41942 24.5378 2.83324C25.7795 4.07063 26.1946 5.81009 26.3334 8.60001M17.4876 26.3333C21.0426 26.2523 23.1191 25.9139 24.5378 24.5001C25.7795 23.2627 26.1946 21.5233 26.3334 18.7333M9.84579 26.3333C6.29075 26.2523 4.21429 25.9139 2.79555 24.5001C1.55384 23.2627 1.13877 21.5233 1.00002 18.7333"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M13.6667 18.3334V9.00005"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M9.66668 9.00003H17.6667"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

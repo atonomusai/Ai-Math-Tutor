@@ -35,8 +35,9 @@
 
     <fragment
         android:id="@+id/scanSolveFragment"
-        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.PlaceholderFragment"
-        android:label="Scan &amp; Solve · Days 14–21" />
+        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.scan.ScanFragment"
+        android:label="Scan &amp; Solve"
+        tools:layout="@layout/fragment_scan" />
 
     <fragment
         android:id="@+id/historyFragment"

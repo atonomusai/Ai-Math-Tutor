@@ -108,4 +108,20 @@
     <string name="cd_dislike">Bad answer</string>
     <string name="cd_report">Report</string>
     <string name="cd_forward">Share answer</string>
+    <!-- Scan & Solve (Figma: Scan & Solve) -->
+    <string name="scan_hi">Hi! I’m your AI Tutor</string>
+    <string name="scan_camera">Camera</string>
+    <string name="scan_gallery">Gallery</string>
+    <string name="scan_try_asking">Try asking</string>
+    <string name="scan_try_explain">Explain something in simple words</string>
+    <string name="scan_try_summarize">Summarize a text or document</string>
+    <string name="scan_try_translate">Translate text into another language</string>
+    <string name="scan_mode_translate">Translate</string>
+    <string name="scan_mode_general">General</string>
+    <string name="scan_mode_math">Math’s</string>
+    <string name="scan_hint_general">Take a picture of a question</string>
+    <string name="scan_hint_math">Take a picture of a math problem</string>
+    <string name="scan_target_language">Target language:</string>
+    <string name="cd_shutter">Take photo</string>
+    <string name="cd_flash">Flash</string>
 </resources>

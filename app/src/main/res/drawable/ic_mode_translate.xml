@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- language-square 32 (Translate shutter) (from Figma) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <group
+        android:translateX="2.3333"
+        android:translateY="2.3333">
+        <path
+            android:pathData="M7 8.83908H13M13 8.83908H17M13 8.83908V7M17 8.83908H20.3333M17 8.83908C16.2967 11.3541 14.8239 13.7316 13.1429 15.821M13.1429 15.821C11.7509 17.5512 10.2161 19.0838 8.85714 20.3333M13.1429 15.821C12.2857 14.8161 11.0857 13.1902 10.7429 12.4545M13.1429 15.821L15.7143 18.4943"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M13.6667 26.3333C7.69554 26.3333 4.70998 26.3333 2.85499 24.4783C1 22.6234 1 19.6378 1 13.6667C1 7.69554 1 4.70998 2.85499 2.85499C4.70998 1 7.69554 1 13.6667 1C19.6378 1 22.6234 1 24.4783 2.85499C26.3333 4.70998 26.3333 7.69554 26.3333 13.6667C26.3333 19.6378 26.3333 22.6234 24.4783 24.4783C22.6234 26.3333 19.6378 26.3333 13.6667 26.3333Z"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="2" />
+    </group>
+</vector>

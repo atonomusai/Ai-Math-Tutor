@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- math 32 (Math shutter) (from Figma) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <group
+        android:translateX="2.3333"
+        android:translateY="2.3333">
+        <path
+            android:pathData="M13.6667 26.3333C7.69554 26.3333 4.70998 26.3333 2.85499 24.4783C1 22.6234 1 19.6378 1 13.6667C1 7.69554 1 4.70998 2.85499 2.85499C4.70998 1 7.69554 1 13.6667 1C19.6378 1 22.6234 1 24.4783 2.85499C26.3333 4.70998 26.3333 7.69554 26.3333 13.6667C26.3333 19.6378 26.3333 22.6234 24.4783 24.4783C22.6234 26.3333 19.6378 26.3333 13.6667 26.3333Z"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="2" />
+        <path
+            android:pathData="M5 14.3333L5.63272 13.9115C6.26465 13.4902 6.58061 13.2796 6.8839 13.3738C7.1872 13.468 7.32823 13.8206 7.61029 14.5257L9.66667 19.6667L12.4511 11.3134C13.0378 9.5534 13.3311 8.67338 14.0295 8.17002C14.7278 7.66667 15.6555 7.66667 17.5107 7.66667H22.3333"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M20.3333 13.6667L18.3333 15.6667M18.3333 15.6667L16.3333 17.6667M18.3333 15.6667L20.3333 17.6667M18.3333 15.6667L16.3333 13.6667"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

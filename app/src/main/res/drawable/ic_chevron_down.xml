@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- arrow down (language pill) (from Figma) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <group>
+        <path
+            android:pathData="M10 12.5L5.83333 8.33333H14.1667L10 12.5Z"
+            android:fillColor="#FFFAFAFA" />
+    </group>
+</vector>
