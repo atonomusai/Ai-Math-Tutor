@@ -1,0 +1,75 @@
+// Fake Gemini, Groq, Tavily and Google sign-in keys, for testing the Worker offline.
+// Special words in the question change the behaviour:
+//   ALLBUSY  -> every Gemini model answers 429 (limit reached), so Groq must answer
+//   NOBODY   -> Gemini and Groq both answer 429, so the app gets "busy"
+import http from "node:http";
+
+export function startMock(port, publicJwk) {
+  const seen = []; // requests received, for the test to inspect
+  const server = http.createServer(async (req, res) => {
+    let raw = "";
+    for await (const c of req) raw += c;
+    const url = new URL(req.url, "http://x");
+    let body = {};
+    try { body = JSON.parse(raw); } catch {}
+    seen.push({ path: url.pathname, body, raw, headers: req.headers });
+    const text = JSON.stringify(body);
+
+    if (url.pathname === "/jwks") {
+      res.writeHead(200, { "content-type": "application/json" });
+      return res.end(JSON.stringify({ keys: [publicJwk] }));
+    }
+
+    const m = url.pathname.match(/^\/v1beta\/models\/(.+):streamGenerateContent$/);
+    if (m) {
+      const model = decodeURIComponent(m[1]);
+      if (model === "gemini-busy" || text.includes("ALLBUSY") || text.includes("NOBODY")) {
+        res.writeHead(429, { "content-type": "application/json" });
+        return res.end('{"error":{"code":429,"status":"RESOURCE_EXHAUSTED"}}');
+      }
+      const last = body.contents.at(-1);
+      const hasImage = last.parts.some((p) => p.inline_data);
+      const hasVideo = last.parts.some((p) => p.file_data);
+      res.writeHead(200, { "content-type": "text/event-stream" });
+      const chunks = [
+        { candidates: [{ content: { parts: [{ text: "thinking...", thought: true }] } }] },
+        { candidates: [{ content: { parts: [{ text: `Hello from ${model}. ` }] } }] },
+        { candidates: [{ content: { parts: [{ text: `image=${hasImage} video=${hasVideo}` }] }, finishReason: "STOP" }] },
+      ];
+      for (const c of chunks) res.write(`data: ${JSON.stringify(c)}\r\n\r\n`);
+      return res.end();
+    }
+
+    if (url.pathname === "/openai/v1/chat/completions") {
+      if (text.includes("NOBODY")) {
+        res.writeHead(429, { "content-type": "application/json" });
+        return res.end('{"error":{"message":"rate limit"}}');
+      }
+      res.writeHead(200, { "content-type": "text/event-stream" });
+      res.write(`data: ${JSON.stringify({ choices: [{ delta: { reasoning: "hmm" } }] })}\n\n`);
+      res.write(`data: ${JSON.stringify({ choices: [{ delta: { content: `Groq ${body.model} here.` } }] })}\n\n`);
+      res.write(`data: ${JSON.stringify({ choices: [{ delta: {}, finish_reason: "stop" }] })}\n\n`);
+      res.write("data: [DONE]\n\n");
+      return res.end();
+    }
+
+    if (url.pathname === "/openai/v1/audio/transcriptions") {
+      res.writeHead(200, { "content-type": "application/json" });
+      return res.end(JSON.stringify({ text: " hello world " }));
+    }
+
+    if (url.pathname === "/search") {
+      res.writeHead(200, { "content-type": "application/json" });
+      return res.end(JSON.stringify({
+        results: [
+          { title: "Result One", url: "https://example.com/1", content: "Fresh fact number one." },
+          { title: "Result Two", url: "https://example.com/2", content: "Fresh fact number two." },
+        ],
+      }));
+    }
+
+    res.writeHead(404);
+    res.end();
+  });
+  return new Promise((resolve) => server.listen(port, "127.0.0.1", () => resolve({ server, seen })));
+}

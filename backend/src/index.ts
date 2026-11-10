@@ -1,0 +1,92 @@
+import { Hono } from "hono";
+import { AuthError, userIdFromRequest } from "./auth";
+import { BadRequest, prepare, streamAnswer } from "./chat";
+import { int, type Env } from "./env";
+import { publicFeatureList } from "./features";
+import { transcribe } from "./providers/groq";
+import { dailyLimit, resetAt, take, used } from "./usage";
+
+/**
+ * AI Tutor & Math Helper backend (Cloudflare Worker).
+ *   GET  /health          no sign-in
+ *   GET  /v1/config       features, today's limit and usage
+ *   POST /v1/chat         every AI feature, streamed (text/event-stream)
+ *   POST /v1/transcribe   voice to text (multipart "file")
+ * Every /v1 call needs "Authorization: Bearer <Firebase ID token>".
+ */
+type Vars = { userId: string };
+const app = new Hono<{ Bindings: Env; Variables: Vars }>();
+
+app.onError((err, c) => {
+  if (err instanceof AuthError) return c.json({ error: "unauthorized" }, 401);
+  if (err instanceof BadRequest) return c.json({ error: "bad_request", message: err.message }, 400);
+  console.error(err);
+  return c.json({ error: "server" }, 500);
+});
+
+app.get("/health", (c) => c.json({ ok: true }));
+
+app.use("/v1/*", async (c, next) => {
+  c.set("userId", await userIdFromRequest(c.req.raw, c.env));
+  await next();
+});
+
+app.get("/v1/config", async (c) => {
+  const userId = c.get("userId");
+  const { limit, pro } = await dailyLimit(c.env, userId);
+  return c.json({
+    pro,
+    dailyLimit: limit,
+    usedToday: await used(c.env, userId),
+    resetAt: resetAt(),
+    features: publicFeatureList(),
+  });
+});
+
+app.post("/v1/chat", async (c) => {
+  const userId = c.get("userId");
+  const body = await c.req.json().catch(() => {
+    throw new BadRequest("body must be JSON");
+  });
+  const { feature, input } = prepare(body, c.env); // checks before using any allowance
+
+  const { limit } = await dailyLimit(c.env, userId);
+  const count = await take(c.env, userId, limit);
+  if (count === null) {
+    return c.json({ error: "limit_reached", dailyLimit: limit, resetAt: resetAt() }, 429);
+  }
+  return streamAnswer(c.env, c.executionCtx as ExecutionContext, feature, input, userId, { used: count, limit });
+});
+
+app.post("/v1/transcribe", async (c) => {
+  const userId = c.get("userId");
+  const form = await c.req.formData().catch(() => {
+    throw new BadRequest("send multipart/form-data with a 'file'");
+  });
+  const file = form.get("file");
+  if (!(file instanceof File)) throw new BadRequest("'file' is required");
+  if (file.size > 10 * 1024 * 1024) throw new BadRequest("audio must be under 10 MB");
+
+  const key = `stt:${userId}`;
+  if ((await take(c.env, key, int(c.env.VOICE_DAILY_LIMIT, 30))) === null) {
+    return c.json({ error: "limit_reached", resetAt: resetAt() }, 429);
+  }
+  const language = form.get("language");
+  const res = await transcribe(
+    file,
+    c.env.GROQ_STT_MODEL,
+    c.env.GROQ_API_KEY,
+    c.env.GROQ_BASE_URL,
+    typeof language === "string" ? language : undefined,
+  );
+  if (!res.ok) {
+    console.warn("transcribe", res.status, (await res.text()).slice(0, 300));
+    return c.json({ error: "busy" }, 503);
+  }
+  const json: any = await res.json();
+  return c.json({ text: String(json?.text ?? "").trim() });
+});
+
+app.notFound((c) => c.json({ error: "not_found" }, 404));
+
+export default app;

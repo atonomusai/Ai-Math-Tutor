@@ -1,0 +1,22 @@
+{
+  "name": "ai-tutor-backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply ai_tutor --local",
+    "db:migrate": "wrangler d1 migrations apply ai_tutor --remote",
+    "typecheck": "tsc --noEmit",
+    "test": "node test/run-local-test.mjs"
+  },
+  "dependencies": {
+    "hono": "4.12.34",
+    "jose": "6.1.3"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261110.1",
+    "typescript": "5.9.3",
+    "wrangler": "4.158.0"
+  }
+}
