@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tools home screen, built from Figma node 2147:10004 (412 wide). -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/app_background">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingBottom="112dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Header: title on the left, PRO button with the mascot on the right -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="12dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/Text.HeaderTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/header_title" />
+
+                        <ImageView
+                            android:layout_width="10dp"
+                            android:layout_height="10dp"
+                            android:layout_marginStart="2dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_title_sparkle" />
+                    </LinearLayout>
+
+                    <TextView
+                        style="@style/Text.HeaderSubtitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/header_subtitle" />
+                </LinearLayout>
+
+                <FrameLayout
+                    android:id="@+id/proButton"
+                    android:layout_width="80dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_pro_pill"
+                    android:clipChildren="false"
+                    android:contentDescription="@string/pro"
+                    android:foreground="?attr/selectableItemBackground">
+
+                    <ImageView
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:layout_gravity="start|center_vertical"
+                        android:importantForAccessibility="no"
+                        android:rotation="-8.53"
+                        android:src="@drawable/img_mascot"
+                        android:translationX="-16dp" />
+
+                    <TextView
+                        style="@style/Text.Pro"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end|center_vertical"
+                        android:layout_marginEnd="8dp"
+                        android:text="@string/pro" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <!-- Flashcard card -->
+            <FrameLayout
+                android:id="@+id/flashcardCard"
+                android:layout_width="match_parent"
+                android:layout_height="97dp"
+                android:layout_marginHorizontal="12dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_card_20">
+
+                <ImageView
+                    android:layout_width="132dp"
+                    android:layout_height="103dp"
+                    android:layout_gravity="bottom|end"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitEnd"
+                    android:src="@drawable/img_flashcard_cards" />
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="22dp"
+                    android:layout_marginStart="226dp"
+                    android:layout_marginTop="15dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_flashcard_sparks" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="16dp">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/img_flashcard_icon" />
+
+                        <TextView
+                            style="@style/Text.CardHeadline"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:text="@string/flashcard" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/startLearning"
+                        android:layout_width="138dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_pill_gradient"
+                        android:foreground="?attr/selectableItemBackground"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="8dp">
+
+                        <TextView
+                            style="@style/Text.PillButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/start_learning" />
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_arrow_right" />
+                    </LinearLayout>
+                </LinearLayout>
+            </FrameLayout>
+
+            <!-- Elite Tools -->
+            <include
+                android:id="@+id/eliteHeader"
+                layout="@layout/view_section_header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp">
+
+                <include
+                    android:id="@+id/toolBrowsing"
+                    layout="@layout/item_tool_card"
+                    android:layout_width="0dp"
+                    android:layout_height="132dp"
+                    android:layout_weight="1" />
+
+                <include
+                    android:id="@+id/toolListen"
+                    layout="@layout/item_tool_card"
+                    android:layout_width="0dp"
+                    android:layout_height="132dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1" />
+            </LinearLayout>
+
+            <!-- AI Tools -->
+            <include
+                android:id="@+id/aiHeader"
+                layout="@layout/view_section_header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp">
+
+                <include
+                    android:id="@+id/toolLearning"
+                    layout="@layout/item_tool_card"
+                    android:layout_width="0dp"
+                    android:layout_height="132dp"
+                    android:layout_weight="1" />
+
+                <include
+                    android:id="@+id/toolContent"
+                    layout="@layout/item_tool_card"
+                    android:layout_width="0dp"
+                    android:layout_height="132dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp">
+
+                <include
+                    android:id="@+id/toolLanguage"
+                    layout="@layout/item_tool_card"
+                    android:layout_width="0dp"
+                    android:layout_height="132dp"
+                    android:layout_weight="1" />
+
+                <include
+                    android:id="@+id/toolEssay"
+                    layout="@layout/item_tool_card"
+                    android:layout_width="0dp"
+                    android:layout_height="132dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp">
+
+                <include
+                    android:id="@+id/toolSummarizer"
+                    layout="@layout/item_tool_card"
+                    android:layout_width="0dp"
+                    android:layout_height="132dp"
+                    android:layout_weight="1" />
+
+                <include
+                    android:id="@+id/toolCode"
+                    layout="@layout/item_tool_card"
+                    android:layout_width="0dp"
+                    android:layout_height="132dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Fades the list out behind the bottom bar -->
+    <View
+        android:layout_width="0dp"
+        android:layout_height="120dp"
+        android:background="@drawable/bg_bottom_fade"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <include
+        android:id="@+id/bottomNav"
+        layout="@layout/view_bottom_nav"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- "Meet your AI Tutor" tooltip pointing at the round button; shown until closed once -->
+    <FrameLayout
+        android:id="@+id/tutorTip"
+        android:layout_width="280dp"
+        android:layout_height="81dp"
+        android:layout_marginEnd="23dp"
+        android:layout_marginBottom="4dp"
+        android:background="@drawable/bg_tooltip"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/bottomNav"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:visibility="visible">
+
+        <TextView
+            style="@style/Text.Tooltip"
+            android:layout_width="match_parent"
+            android:layout_height="71dp"
+            android:gravity="center_vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="40dp"
+            android:text="@string/tutor_tip" />
+
+        <ImageView
+            android:id="@+id/tutorTipClose"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="top|end"
+            android:layout_margin="8dp"
+            android:background="@drawable/bg_circle_dark"
+            android:contentDescription="@string/close"
+            android:padding="6dp"
+            android:src="@drawable/ic_close_small" />
+    </FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

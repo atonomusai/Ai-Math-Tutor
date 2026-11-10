@@ -3,6 +3,7 @@
      its destination gets its own Fragment class, arguments and actions (Safe Args). -->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
     app:startDestination="@id/splashFragment">
 
@@ -26,11 +27,12 @@
         android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.PlaceholderFragment"
         android:label="Onboarding · Day 9" />
 
-    <!-- Bottom navigation tabs (Day 10) -->
+    <!-- Bottom navigation tabs (Day 10). Tools is built from Figma. -->
     <fragment
         android:id="@+id/toolsFragment"
-        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.PlaceholderFragment"
-        android:label="Tools · Day 10 · tap to open AI Tutor" />
+        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.tools.ToolsFragment"
+        android:label="Tools"
+        tools:layout="@layout/fragment_tools" />
 
     <fragment
         android:id="@+id/scanSolveFragment"

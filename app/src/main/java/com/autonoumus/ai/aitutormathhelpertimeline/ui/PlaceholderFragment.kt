@@ -13,8 +13,8 @@ import dagger.hilt.android.AndroidEntryPoint
 
 /**
  * Temporary screen used by every destination in nav_graph.xml until its real Figma
- * screen is built. Shows the destination label ("Name · Day N") and, for Splash and
- * Tools, moves on when tapped so the navigation can be checked on a phone.
+ * screen is built. Shows the destination label ("Name · Day N"); Splash moves on to
+ * the Tools screen when tapped.
  */
 @AndroidEntryPoint
 class PlaceholderFragment : Fragment() {
@@ -35,16 +35,13 @@ class PlaceholderFragment : Fragment() {
         binding.title.text = parts.getOrElse(0) { "" }
         binding.subtitle.text = parts.getOrElse(1) { "" }
 
-        when (destination?.id) {
-            R.id.splashFragment -> binding.root.setOnClickListener {
+        if (destination?.id == R.id.splashFragment) {
+            binding.root.setOnClickListener {
                 navController.navigate(
                     R.id.toolsFragment,
                     null,
                     navOptions { popUpTo(R.id.splashFragment) { inclusive = true } },
                 )
-            }
-            R.id.toolsFragment -> binding.root.setOnClickListener {
-                navController.navigate(R.id.chatFragment)
             }
         }
     }

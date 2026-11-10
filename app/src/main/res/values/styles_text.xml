@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Text styles taken from the Figma Tools screen (font DM Sans). -->
+<resources>
+
+    <style name="Text" parent="">
+        <item name="android:fontFamily">@font/dm_sans</item>
+        <item name="android:textColor">@color/text_title</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <!-- "AI Tutor" in the header: 20 SemiBold -->
+    <style name="Text.HeaderTitle">
+        <item name="android:fontFamily">@font/dm_sans_semibold</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+
+    <!-- "& MATH'S HELPER": 11 SemiBold, upper case -->
+    <style name="Text.HeaderSubtitle">
+        <item name="android:fontFamily">@font/dm_sans_semibold</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <!-- "PRO": 16 ExtraBold -->
+    <style name="Text.Pro">
+        <item name="android:fontFamily">@font/dm_sans_extrabold</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <!-- "Flashcard": 20 SemiBold -->
+    <style name="Text.CardHeadline">
+        <item name="android:fontFamily">@font/dm_sans_semibold</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+
+    <!-- "Elite Tools", "AI Tools": 24 Medium -->
+    <style name="Text.SectionTitle">
+        <item name="android:fontFamily">@font/dm_sans_medium</item>
+        <item name="android:textSize">24sp</item>
+    </style>
+
+    <!-- "See all": 12 Regular, yellow -->
+    <style name="Text.SeeAll">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/text_selected</item>
+    </style>
+
+    <!-- Tool card title: 16 Bold -->
+    <style name="Text.ToolTitle">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Tool card description: 10 Regular, grey -->
+    <style name="Text.ToolSubtitle">
+        <item name="android:textSize">10sp</item>
+        <item name="android:textColor">@color/text_sub</item>
+    </style>
+
+    <!-- Pill buttons such as "Start learning": 12 Medium -->
+    <style name="Text.PillButton">
+        <item name="android:fontFamily">@font/dm_sans_medium</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <!-- Bottom bar labels -->
+    <style name="Text.NavLabel">
+        <item name="android:textSize">12.8sp</item>
+        <item name="android:textColor">@color/text_sub</item>
+    </style>
+
+    <!-- Blue tooltip text -->
+    <style name="Text.Tooltip">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/info_text</item>
+    </style>
+</resources>

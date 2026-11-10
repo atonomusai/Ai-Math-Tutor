@@ -1,6 +1,8 @@
 <resources>
-    <!-- Dark-only app theme built from the Figma colour variables. Fonts are added on Day 2. -->
+    <!-- Dark-only app theme built from the Figma colour variables, font DM Sans. -->
     <style name="Theme.AiTutorMathHelper" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:fontFamily">@font/dm_sans</item>
+        <item name="fontFamily">@font/dm_sans</item>
         <item name="colorPrimary">@color/brand_01</item>
         <item name="colorOnPrimary">@color/black</item>
         <item name="colorSecondary">@color/brand_02</item>

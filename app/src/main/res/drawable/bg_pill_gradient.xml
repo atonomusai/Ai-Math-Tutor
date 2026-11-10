@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Start learning": rgba(128,233,196,0.2) to rgba(222,250,129,0.2) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="0"
+        android:endColor="#33DEFA81"
+        android:startColor="#3380E9C4" />
+    <corners android:radius="100dp" />
+</shape>

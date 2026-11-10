@@ -1,3 +1,37 @@
 <resources>
     <string name="app_name">AI Tutor &amp; Math Helper</string>
+
+    <!-- Tools screen (Figma: Tools / home) -->
+    <string name="header_title">AI Tutor</string>
+    <string name="header_subtitle">&amp; Math\'s Helper</string>
+    <string name="pro">PRO</string>
+    <string name="flashcard">Flashcard</string>
+    <string name="start_learning">Start learning</string>
+    <string name="elite_tools">Elite Tools</string>
+    <string name="ai_tools">AI Tools</string>
+    <string name="see_all">See all</string>
+
+    <string name="tool_browsing_title">Browsing Chat</string>
+    <string name="tool_browsing_sub">Get most recent\nanswers with\nweb search</string>
+    <string name="tool_listen_title">Listen Your Text</string>
+    <string name="tool_listen_sub">Listen to anything\nyou want</string>
+    <string name="tool_learning_title">Learning Assistant</string>
+    <string name="tool_learning_sub">Ask, explain,\ntrivia</string>
+    <string name="tool_content_title">Content Generator</string>
+    <string name="tool_content_sub">Write essay, poem,\nblog</string>
+    <string name="tool_language_title">Language</string>
+    <string name="tool_language_sub">Translate,\ngrammar check</string>
+    <string name="tool_essay_title">Essay Helper</string>
+    <string name="tool_essay_sub">Enhance,\nparaphrase</string>
+    <string name="tool_summarizer_title">Summarizer</string>
+    <string name="tool_summarizer_sub">Text, book,\nget keywords</string>
+    <string name="tool_code_title">Code Enhancer</string>
+    <string name="tool_code_sub">Analyze, check,\noptimize</string>
+
+    <string name="nav_tools">Tools</string>
+    <string name="nav_scan">Scan</string>
+    <string name="nav_history">History</string>
+    <string name="nav_ai_tutor">AI Tutor</string>
+    <string name="tutor_tip">Meet your AI - Tutor &amp; Math\'s Helper</string>
+    <string name="close">Close</string>
 </resources>

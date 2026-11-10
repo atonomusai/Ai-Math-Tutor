@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sparkles on the Flashcard card -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="22dp"
+    android:viewportWidth="24"
+    android:viewportHeight="22">
+    <path
+        android:fillColor="@color/brand_01"
+        android:pathData="M9,4.5 C10.02,10.875 11.125,11.98 17.5,13 C11.125,14.02 10.02,15.125 9,21.5 C7.98,15.125 6.875,14.02 0.5,13 C6.875,11.98 7.98,10.875 9,4.5 Z" />
+    <path
+        android:fillColor="@color/brand_02"
+        android:pathData="M20,1.0 C20.42,3.625 20.875,4.08 23.5,4.5 C20.875,4.92 20.42,5.375 20,8.0 C19.58,5.375 19.125,4.92 16.5,4.5 C19.125,4.08 19.58,3.625 20,1.0 Z" />
+</vector>

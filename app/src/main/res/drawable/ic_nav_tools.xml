@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bottom bar: Tools (grid view). Tinted in code. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M5.0,2.5 H9.0 A2.5,2.5 0 0 1 11.5,5.0 V9.0 A2.5,2.5 0 0 1 9.0,11.5 H5.0 A2.5,2.5 0 0 1 2.5,9.0 V5.0 A2.5,2.5 0 0 1 5.0,2.5 Z M15.0,2.5 H19.0 A2.5,2.5 0 0 1 21.5,5.0 V9.0 A2.5,2.5 0 0 1 19.0,11.5 H15.0 A2.5,2.5 0 0 1 12.5,9.0 V5.0 A2.5,2.5 0 0 1 15.0,2.5 Z M5.0,12.5 H9.0 A2.5,2.5 0 0 1 11.5,15.0 V19.0 A2.5,2.5 0 0 1 9.0,21.5 H5.0 A2.5,2.5 0 0 1 2.5,19.0 V15.0 A2.5,2.5 0 0 1 5.0,12.5 Z M15.0,12.5 H19.0 A2.5,2.5 0 0 1 21.5,15.0 V19.0 A2.5,2.5 0 0 1 19.0,21.5 H15.0 A2.5,2.5 0 0 1 12.5,19.0 V15.0 A2.5,2.5 0 0 1 15.0,12.5 Z"
+        android:strokeWidth="1.5"
+        android:strokeColor="@color/icon_default"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Green swoosh under section titles -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="58dp"
+    android:height="8dp"
+    android:viewportWidth="58"
+    android:viewportHeight="8">
+    <path
+        android:pathData="M2,6 Q29,0 56,4"
+        android:strokeWidth="3"
+        android:strokeColor="@color/brand_02"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

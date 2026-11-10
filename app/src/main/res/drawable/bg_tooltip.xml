@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Blue tooltip bubble (280 x 81) with the tail pointing at the AI Tutor button -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="280dp"
+    android:height="81dp"
+    android:viewportWidth="280"
+    android:viewportHeight="81">
+    <path
+        android:fillColor="@color/info_background"
+        android:pathData="M12.5,0.5 H267.5 A12,12 0 0 1 279.5,12.5 V58.5 A12,12 0 0 1 267.5,70.5 H262 L253,80 L244,70.5 H12.5 A12,12 0 0 1 0.5,58.5 V12.5 A12,12 0 0 1 12.5,0.5 Z"
+        android:strokeWidth="1"
+        android:strokeColor="@color/info_stroke" />
+</vector>
