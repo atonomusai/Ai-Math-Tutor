@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- mic, black on the white round button (from Figma) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <group
+        android:translateX="2.7084"
+        android:translateY="1.0417">
+        <path
+            android:pathData="M11.4583 8.125V4.79167C11.4583 2.49048 9.59285 0.625 7.29167 0.625C4.99048 0.625 3.125 2.49048 3.125 4.79167V8.125C3.125 10.4262 4.99048 12.2917 7.29167 12.2917C9.59285 12.2917 11.4583 10.4262 11.4583 8.125Z"
+            android:strokeColor="#FF000000"
+            android:strokeWidth="1.25" />
+        <path
+            android:pathData="M13.9583 8.125C13.9583 11.8069 10.9736 14.7917 7.29167 14.7917M7.29167 14.7917C3.60977 14.7917 0.625 11.8069 0.625 8.125M7.29167 14.7917V17.2917"
+            android:strokeColor="#FF000000"
+            android:strokeWidth="1.25"
+            android:strokeLineCap="round" />
+    </group>
+</vector>

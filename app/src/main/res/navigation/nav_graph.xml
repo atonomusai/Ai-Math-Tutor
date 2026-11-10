@@ -48,11 +48,46 @@
         android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.PlaceholderFragment"
         android:label="Bookmarks · Day 13" />
 
-    <!-- Chat for AI Tutor and every tool result (Days 11-12) -->
+    <!-- Chat for AI Tutor, Scan & Solve results and every tool's answers -->
     <fragment
         android:id="@+id/chatFragment"
-        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.PlaceholderFragment"
-        android:label="AI Tutor Chat · Days 11–12" />
+        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.chat.ChatFragment"
+        android:label="Chat"
+        tools:layout="@layout/fragment_chat">
+        <argument
+            android:name="featureId"
+            android:defaultValue="ai_tutor"
+            app:argType="string" />
+        <argument
+            android:name="conversationId"
+            android:defaultValue="-1L"
+            app:argType="long" />
+        <argument
+            android:name="subtask"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="prompt"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="imagePath"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="youtubeUrl"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="targetLanguage"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+    </fragment>
 
     <!-- Form screen for a tool (Day 22) -->
     <fragment

@@ -82,4 +82,30 @@
     <string name="trial_enabled_sub">is enabled</string>
     <string name="billing_not_ready">Purchases will be available soon.</string>
     <string name="restore_none">No previous purchases found.</string>
+    <!-- Chat (Figma: AI - Tutor & Maths Helper, General, Thank you) -->
+    <string name="chat_hello">Hello! I\'m your AI - Tutor &amp; Math\'s Helper, eager to help you with your questions! 😊</string>
+    <string name="chat_active">Active</string>
+    <string name="chat_hint">Write your message here</string>
+    <string name="chat_scan_new">Scan new question</string>
+    <string name="chat_thinking">Thinking…</string>
+    <string name="chat_feedback_thanks">Thankyou for the feedback!</string>
+    <string name="chat_copied">Copied to clipboard</string>
+    <string name="chat_saved">Chat saved</string>
+    <string name="chat_unsaved">Removed from saved</string>
+    <string name="chat_reported">Thanks, we\'ll review this answer</string>
+    <string name="chat_answer_title_default">Answer</string>
+    <string name="chat_answer_title_translate">Translated text</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_bookmark">Save chat</string>
+    <string name="cd_share">Share</string>
+    <string name="cd_listen">Listen</string>
+    <string name="cd_add">Add photo or file</string>
+    <string name="cd_mic">Voice typing</string>
+    <string name="cd_send">Send</string>
+    <string name="cd_copy">Copy</string>
+    <string name="cd_regenerate">Answer again</string>
+    <string name="cd_like">Good answer</string>
+    <string name="cd_dislike">Bad answer</string>
+    <string name="cd_report">Report</string>
+    <string name="cd_forward">Share answer</string>
 </resources>

@@ -1,0 +1,35 @@
+package com.autonoumus.ai.aitutormathhelpertimeline.ui.chat
+
+/** One row in the chat list. */
+sealed interface ChatItem {
+    val key: String
+
+    /** AI Tutor's greeting bubble. */
+    data class Welcome(val text: String) : ChatItem {
+        override val key = "welcome"
+    }
+
+    /** The student's question (title row, optional photo, text). */
+    data class User(
+        val id: Long,
+        val title: String,
+        val text: String,
+        val photoPath: String? = null,
+    ) : ChatItem {
+        override val key = "u$id"
+    }
+
+    /** An AI answer. [streaming] = still arriving; actions are hidden until it is done. */
+    data class Ai(
+        val id: Long,
+        val title: String,
+        val text: String,
+        val streaming: Boolean = false,
+        /** 1 liked, -1 disliked, 0 none */
+        val feedback: Int = 0,
+        val isLast: Boolean = false,
+        val error: Boolean = false,
+    ) : ChatItem {
+        override val key = "a$id"
+    }
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- center-focus 20 (chip) (from Figma) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <group
+        android:translateX="1.4583"
+        android:translateY="1.4583">
+        <path
+            android:pathData="M6.15362 0.625003C3.93172 0.675629 2.63393 0.887135 1.74722 1.77077C0.971153 2.54415 0.711732 3.63131 0.625014 5.375M10.9297 0.625003C13.1516 0.675629 14.4494 0.887135 15.3361 1.77077C16.1122 2.54415 16.3716 3.63131 16.4583 5.375M10.9297 16.4583C13.1516 16.4077 14.4494 16.1962 15.3361 15.3126C16.1122 14.5392 16.3716 13.452 16.4583 11.7083M6.15362 16.4583C3.93172 16.4077 2.63393 16.1962 1.74722 15.3126C0.971153 14.5392 0.711733 13.452 0.625014 11.7083"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.25"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M11.875 8.54167C11.875 10.3826 10.3826 11.875 8.54168 11.875C6.70073 11.875 5.20835 10.3826 5.20835 8.54167C5.20835 6.70072 6.70073 5.20834 8.54168 5.20834C10.3826 5.20834 11.875 6.70072 11.875 8.54167Z"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.25"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

@@ -1,0 +1,150 @@
+# Figma screens checklist
+
+Every frame on the Figma page "UI Screens". Status is updated as screens are built.
+
+17 of 142 frames done.
+
+| Section | Frame id | Frame | Status |
+| --- | --- | --- | --- |
+| Notification Permission | `2126:9683` | Color | To do |
+| Get Started | `2126:9516` | Color | Done |
+| Onboardig 01 | `2047:8634` | Android Compact - 3885 | Done |
+| Onboardig 01 | `2047:8893` | Android Compact - 3889 | Done |
+| Onboardig 01 | `2047:9023` | Android Compact - 3890 | Done |
+| Tools | `2147:10004` | Android Compact - 38932 | Done |
+| Tools | `2147:10321` | Android Compact - 38934 | To do |
+| History | `2179:5104` | Android Compact - 39033 | To do |
+| History | `2189:6899` | Android Compact - 39060 | To do |
+| History | `2189:7129` | Android Compact - 39061 | To do |
+| Bookmark | `2189:7836` | Android Compact - 39062 | To do |
+| Bookmark | `2189:8452` | Android Compact - 39063 | To do |
+| Browsing Chat | `2177:4909` | Android Compact - 39028 | To do |
+| Browsing Chat | `2183:12107` | Android Compact - 39048 | To do |
+| Browsing Chat | `2183:12416` | Android Compact - 39049 | To do |
+| Browsing Chat | `2178:5672` | Android Compact - 39030 | To do |
+| Browsing Chat | `2184:14951` | Android Compact - 39056 | To do |
+| File Upload | `2184:13820` | Android Compact - 39051 | To do |
+| File Upload | `2184:13943` | Android Compact - 39052 | To do |
+| File Upload | `2184:15133` | Android Compact - 39057 | To do |
+| File Upload | `2185:16169` | Android Compact - 39058 | To do |
+| Santa AI | `2183:11718` | Android Compact - 39045 | To do |
+| Santa AI | `2183:11841` | Android Compact - 39046 | To do |
+| Santa AI | `2183:11900` | Android Compact - 39047 | To do |
+| Learning Assistants | `2149:15252` | Android Compact - 38933 | To do |
+| Learning Assistants | `2160:4937` | Android Compact - 38960 | To do |
+| Learning Assistants | `2149:15608` | Android Compact - 38936 | To do |
+| Learning Assistants | `2160:5081` | Android Compact - 38961 | To do |
+| Learning Assistants | `2202:8740` | Android Compact - 39085 | To do |
+| Learning Assistants | `2148:12236` | Android Compact - 38941 | To do |
+| Learning Assistants | `2161:5573` | Android Compact - 38962 | To do |
+| Learning Assistants | `2161:6449` | Android Compact - 38964 | To do |
+| Learning Assistants | `2161:5687` | Android Compact - 38963 | To do |
+| Learning Assistants | `2164:9248` | Android Compact - 38975 | To do |
+| Learning Assistants | `2161:6712` | Android Compact - 38966 | To do |
+| Language | `2165:11036` | Android Compact - 38982 | To do |
+| Language | `2165:11159` | Android Compact - 38983 | To do |
+| Language | `2165:11233` | Android Compact - 38984 | To do |
+| Language | `2165:11309` | Android Compact - 38985 | To do |
+| Language | `2202:9153` | Android Compact - 39086 | To do |
+| Language | `2165:11474` | Android Compact - 38987 | To do |
+| Language | `2165:11562` | Android Compact - 38988 | To do |
+| Language | `2165:11720` | Android Compact - 38990 | To do |
+| Essay Helper | `2167:3304` | Android Compact - 38991 | To do |
+| Essay Helper | `2167:3427` | Android Compact - 38992 | To do |
+| Essay Helper | `2167:3501` | Android Compact - 38993 | To do |
+| Essay Helper | `2167:3577` | Android Compact - 38994 | To do |
+| Essay Helper | `2167:3677` | Android Compact - 38995 | To do |
+| Essay Helper | `2167:3742` | Android Compact - 38996 | To do |
+| Essay Helper | `2167:3830` | Android Compact - 38997 | To do |
+| Essay Helper | `2169:5908` | Android Compact - 38999 | To do |
+| Essay Helper | `2171:6163` | Android Compact - 39000 | To do |
+| Essay Helper | `2171:6581` | Android Compact - 39002 | To do |
+| Essay Helper | `2171:6983` | Android Compact - 39004 | To do |
+| Essay Helper | `2171:7198` | Android Compact - 39005 | To do |
+| Essay Helper | `2171:7370` | Android Compact - 39006 | To do |
+| Essay Helper | `2171:6802` | Android Compact - 39003 | To do |
+| Summarizer | `2171:7543` | Android Compact - 39007 | To do |
+| Summarizer | `2171:8816` | Android Compact - 39020 | To do |
+| Summarizer | `2171:9894` | Android Compact - 39022 | To do |
+| Summarizer | `2171:9756` | Android Compact - 39021 | To do |
+| AI - Tutor & Maths Helper | `2190:9852` | Android Compact - 39066 | Done (Tools, dark tooltip variant) |
+| AI - Tutor & Maths Helper | `2190:9519` | Hello | Done (chat) |
+| AI - Tutor & Maths Helper | `2190:10220` | Keyboard open | To do |
+| AI - Tutor & Maths Helper | `2190:10132` | Loading answer | To do |
+| Settings | `2191:10562` | Android Compact - 39067 | To do |
+| Settings | `2192:14046` | Restore Purchases | To do |
+| Settings | `2192:14720` | Restore Purchases | To do |
+| Settings | `2192:14343` | Restore Purchases | To do |
+| Settings | `2192:14537` | Delete Your Data | To do |
+| Settings | `2192:12065` | Android Compact - 39069 | To do |
+| Settings | `2192:12482` | Android Compact - 39070 | To do |
+| Settings | `2192:11468` | Android Compact - 39068 | To do |
+| Settings | `2192:12834` | Android Compact - 39071 | To do |
+| Settings | `2192:13105` | Android Compact - 39073 | To do |
+| Settings | `2192:13317` | Android Compact - 39074 | To do |
+| Settings | `2192:13437` | Android Compact - 39075 | To do |
+| Settings | `2192:13498` | Android Compact - 39076 | To do |
+| Settings | `2192:13670` | Android Compact - 39078 | To do |
+| Settings | `2192:13731` | Android Compact - 39079 | To do |
+| Settings | `2192:13792` | Android Compact - 39080 | To do |
+| Settings | `2192:13853` | Android Compact - 39081 | To do |
+| Settings | `2192:13980` | Android Compact - 39083 | To do |
+| Settings | `2192:13914` | Android Compact - 39082 | To do |
+| Code Enhancer | `2171:10524` | Android Compact - 39023 | To do |
+| Code Enhancer | `2171:10648` | Android Compact - 39024 | To do |
+| Code Enhancer | `2171:10724` | Android Compact - 39025 | To do |
+| Code Enhancer | `2171:10800` | Android Compact - 39026 | To do |
+| Content Generator | `2155:2356` | Android Compact - 38947 | To do |
+| Content Generator | `2161:7534` | Android Compact - 38971 | To do |
+| Content Generator | `2155:2542` | Android Compact - 38949 | To do |
+| Content Generator | `2161:8004` | Android Compact - 38968 | To do |
+| Content Generator | `2155:2670` | Android Compact - 38951 | To do |
+| Content Generator | `2155:2736` | Android Compact - 38952 | To do |
+| Content Generator | `2155:2825` | Android Compact - 38953 | To do |
+| Content Generator | `2165:10024` | Android Compact - 38978 | To do |
+| Content Generator | `2161:8442` | Android Compact - 38973 | To do |
+| Content Generator | `2164:8711` | Android Compact - 38974 | To do |
+| Content Generator | `2165:10204` | Android Compact - 38979 | To do |
+| Content Generator | `2165:9452` | Android Compact - 38976 | To do |
+| Content Generator | `2165:10618` | Android Compact - 38980 | To do |
+| Content Generator | `2165:9740` | Android Compact - 38977 | To do |
+| Content Generator | `2165:10822` | Android Compact - 38981 | To do |
+| Content Generator | `2161:8184` | Android Compact - 38972 | To do |
+| Onboardig 2 | `2048:9202` | Android Compact - 3891 | Done |
+| Onboardig 2 | `2048:9638` | Android Compact - 3893 | Done |
+| Onboardig 3 | `2048:10167` | Android Compact - 3895 | Done |
+| No Connection | `2216:8516` | Android Compact - 39087 | To do |
+| Thank you | `2181:6539` | Show this on Copy AI reply | To do |
+| Splash Screen | `2197:8957` | Color | Done |
+| In App Purchase | `2048:10367` | Android Compact - 3894 | Done |
+| In App Purchase | `2048:10438` | Android Compact - 3895 | Done |
+| Scan & Solve | `2221:12218` | One Time Without Camera & Gallery Permission | To do |
+| Scan & Solve | `2221:12293` | Android Compact - 39097 | To do |
+| Scan & Solve | `2221:12371` | Android Compact - 39096 | To do |
+| Scan & Solve | `2221:12449` | Android Compact - 39092 | To do |
+| Scan & Solve | `2221:12502` | Android Compact - 39093 | To do |
+| Scan & Solve | `2221:12555` | Android Compact - 39094 | To do |
+| Translate | `2084:8218` | Android Compact - 38915 | To do |
+| Translate | `2132:10445` | Android Compact - 38930 | To do |
+| Translate | `2199:9607` | Android Compact - 39084 | To do |
+| Translate | `2185:16489` | Android Compact - 39059 | To do |
+| Translate | `2084:8854` | Android Compact - 38918 | To do |
+| Translate | `2218:9754` | Android Compact - 39088 | To do |
+| Translate | `2086:9241` | Android Compact - 38919 | To do |
+| Translate | `2094:11174` | Android Compact - 38921 | To do |
+| General | `2099:8401` | Android Compact - 38922 | To do |
+| General | `2099:8454` | Android Compact - 38923 | To do |
+| General | `2099:8506` | Android Compact - 38924 | To do |
+| General | `2099:8560` | Android Compact - 38925 | To do |
+| General | `2182:6758` | Liked chat | Done (chat) |
+| General | `2201:10095` | Dis-Like Chat | Done (chat) |
+| General | `2183:11222` | Chat saved toast | Done (chat) |
+| General | `2183:7311` | Listen Message | To do |
+| General | `2183:7675` | :issten message while scroll | To do |
+| General | `2183:10251` | Open On Chat long press | To do |
+| General | `2183:10716` | Android Compact - 39044 | To do |
+| General | `2201:10239` | Dis-Like Chat | Done (chat) |
+| Maths | `2100:8867` | Android Compact - 38926 | To do |
+| Maths | `2100:8920` | Android Compact - 38927 | To do |
+| Maths | `2100:8972` | Android Compact - 38928 | To do |
+| Maths | `2100:9026` | Android Compact - 38929 | To do |

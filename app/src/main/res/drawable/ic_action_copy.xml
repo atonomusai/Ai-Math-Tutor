@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- answer action: copy (from Figma) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24.4148dp"
+    android:height="24dp"
+    android:viewportWidth="24.4148"
+    android:viewportHeight="24">
+    <group>
+        <path
+            android:pathData="M15.1375 21.7701H16.1141C18.8763 21.7701 20.2574 21.7701 21.1155 20.912C21.9736 20.0539 21.9736 18.6728 21.9736 15.9106V14.934C21.9736 12.1718 21.9736 10.7907 21.1155 9.93262C20.2574 9.07451 18.8763 9.07451 16.1141 9.07451L15.1375 9.07451C12.3754 9.07451 10.9943 9.07451 10.1362 9.93262C9.27805 10.7907 9.27805 12.1718 9.27805 14.934L9.27805 15.9106C9.27805 18.6728 9.27805 20.0539 10.1362 20.912C10.9943 21.7701 12.3754 21.7701 15.1375 21.7701Z"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M17.0899 9.07254C17.0876 6.18469 17.0439 4.68886 16.2034 3.66464C16.041 3.46684 15.8597 3.28548 15.6619 3.12315C14.5814 2.23645 12.9762 2.23645 9.76567 2.23645C6.55517 2.23645 4.94992 2.23645 3.86948 3.12315C3.67168 3.28548 3.49032 3.46684 3.32799 3.66464C2.4413 4.74508 2.4413 6.35033 2.4413 9.56083C2.4413 12.7713 2.4413 14.3766 3.32799 15.457C3.49032 15.6548 3.67168 15.8362 3.86948 15.9985C4.8937 16.8391 6.38953 16.8828 9.27738 16.8851"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

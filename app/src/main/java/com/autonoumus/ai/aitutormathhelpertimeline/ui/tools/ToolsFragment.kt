@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.Fragment
@@ -55,7 +56,7 @@ class ToolsFragment : Fragment() {
         binding.flashcardCard.clipToOutline = true
         binding.proButton.clipToOutline = true // the mascot is cut off by the button's shape
         binding.proButton.setOnClickListener { nav.navigate(R.id.purchaseFragment) }
-        binding.startLearning.setOnClickListener { nav.navigate(R.id.chatFragment) }
+        binding.startLearning.setOnClickListener { nav.navigate(R.id.chatFragment, bundleOf("featureId" to Feature.LEARNING.id, "subtask" to "trivia")) }
 
         binding.eliteHeader.sectionTitle.setText(R.string.elite_tools)
         binding.eliteHeader.seeAll.isVisible = true
@@ -83,7 +84,7 @@ class ToolsFragment : Fragment() {
                     BottomNav.Tab.TOOLS -> Unit
                 }
             },
-            onTutor = { nav.navigate(R.id.chatFragment) },
+            onTutor = { nav.navigate(R.id.chatFragment, bundleOf("featureId" to Feature.AI_TUTOR.id)) },
         )
 
         // Tooltip shows until the user closes it once (saved on the phone).
@@ -111,8 +112,12 @@ class ToolsFragment : Fragment() {
             }
             root.setOnClickListener {
                 // The feature id is passed with Safe Args when the chat and form screens are built.
-                val destination = if (tile.feature == Feature.BROWSING) R.id.chatFragment else R.id.toolFormFragment
-                findNavController().navigate(destination)
+                // Browsing Chat opens a chat; the other tools open their form first.
+                if (tile.feature == Feature.BROWSING) {
+                    findNavController().navigate(R.id.chatFragment, bundleOf("featureId" to tile.feature.id))
+                } else {
+                    findNavController().navigate(R.id.toolFormFragment, bundleOf("featureId" to tile.feature.id))
+                }
             }
         }
     }

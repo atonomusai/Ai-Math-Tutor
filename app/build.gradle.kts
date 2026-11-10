@@ -102,6 +102,7 @@ dependencies {
 
     // Images, camera, on-device ML
     implementation(libs.coil)
+    implementation(libs.androidx.exifinterface)
     implementation(libs.androidx.camera.core)
     implementation(libs.androidx.camera.camera2)
     implementation(libs.androidx.camera.lifecycle)

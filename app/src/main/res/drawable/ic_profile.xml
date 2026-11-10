@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- user (question card) (from Figma) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group>
+        <path
+            android:pathData="M4 22C4.03428 19.7976 4.89221 17.6975 6.38877 16.1527C7.88534 14.6079 9.90061 13.7422 12 13.7422C14.0994 13.7422 16.1147 14.6079 17.6112 16.1527C19.1078 17.6975 19.9657 19.7976 20 22M16.0005 6.19745C16.0005 7.31068 15.579 8.37832 14.8288 9.16549C14.0786 9.95267 13.061 10.3949 12 10.3949C10.939 10.3949 9.92144 9.95267 9.1712 9.16549C8.42095 8.37832 7.99947 7.31068 7.99947 6.19745C7.99947 5.08422 8.42095 4.01658 9.1712 3.2294C9.92144 2.44223 10.939 2 12 2C13.061 2 14.0786 2.44223 14.8288 3.2294C15.579 4.01658 16.0005 5.08422 16.0005 6.19745Z"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

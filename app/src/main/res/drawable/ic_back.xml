@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- arrow-left-02-round (Figma draws it rotated) (from Figma) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group
+        android:pivotX="12"
+        android:pivotY="12"
+        android:rotation="-90">
+        <group
+            android:translateX="6.25"
+            android:translateY="3.2499">
+            <path
+                android:pathData="M5.74981 0.750161L5.74981 16.7502"
+                android:strokeColor="#FFFAFAFA"
+                android:strokeWidth="1.5"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round" />
+            <path
+                android:pathData="M10.75 5.74996C10.75 5.74996 7.0676 0.750011 5.75001 0.75C4.43242 0.749989 0.750049 5.75 0.750049 5.75"
+                android:strokeColor="#FFFAFAFA"
+                android:strokeWidth="1.5"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round" />
+        </group>
+    </group>
+</vector>
