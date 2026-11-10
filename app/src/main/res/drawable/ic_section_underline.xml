@@ -1,14 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Green swoosh under section titles -->
+<!-- line under section titles, clear yellow to green (from Figma) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="58dp"
-    android:height="8dp"
+    android:height="4dp"
     android:viewportWidth="58"
-    android:viewportHeight="8">
+    android:viewportHeight="4">
     <path
-        android:pathData="M2,6 Q29,0 56,4"
-        android:strokeWidth="3"
-        android:strokeColor="@color/brand_02"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round" />
+        android:pathData="M0,2H58"
+        android:strokeWidth="4">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:endColor="#FF50FF01"
+                android:endX="58"
+                android:endY="3"
+                android:startColor="#00E4FF01"
+                android:startX="0"
+                android:startY="3"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
 </vector>

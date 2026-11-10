@@ -1,13 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- cancel-01 in the tooltip (from Figma) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="12dp"
     android:height="12dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
-    <path
-        android:pathData="M18,6 L6,18 M6,6 L18,18"
-        android:strokeWidth="2.5"
-        android:strokeColor="@color/info_text"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round" />
+    android:viewportWidth="12"
+    android:viewportHeight="12">
+    <group
+        android:translateX="2.125"
+        android:translateY="2.125">
+        <path
+            android:pathData="M7.375,0.375L3.875,3.875M3.875,3.875L0.375,7.375M3.875,3.875L0.375,0.375M3.875,3.875L7.375,7.375"
+            android:strokeColor="#FF000000"
+            android:strokeWidth="0.75"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
 </vector>

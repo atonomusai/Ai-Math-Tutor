@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Blue tooltip bubble (280 x 81) with the tail pointing at the AI Tutor button -->
+<!-- Tooltip bubble (280 x 81) from Figma; the tail tip (x 253) points at the AI Tutor button -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="280dp"
-    android:height="81dp"
+    android:height="81.28dp"
     android:viewportWidth="280"
-    android:viewportHeight="81">
+    android:viewportHeight="81.2839">
+    <clip-path android:pathData="M280,58.8874C280,62.8156 276.816,66 272.887,66C271.001,66 269.192,66.7493 267.858,68.0831L255.828,80.1123C254.266,81.6744 251.734,81.6744 250.172,80.1123L240.745,70.6859C237.744,67.6856 233.675,66 229.432,66H16C7.16344,66 0,58.8366 0,50V16C0,7.16344 7.16344,0 16,0H264C272.837,0 280,7.16344 280,16V58.8874Z" />
     <path
+        android:pathData="M280,58.8874C280,62.8156 276.816,66 272.887,66C271.001,66 269.192,66.7493 267.858,68.0831L255.828,80.1123C254.266,81.6744 251.734,81.6744 250.172,80.1123L240.745,70.6859C237.744,67.6856 233.675,66 229.432,66H16C7.16344,66 0,58.8366 0,50V16C0,7.16344 7.16344,0 16,0H264C272.837,0 280,7.16344 280,16V58.8874Z"
         android:fillColor="@color/info_background"
-        android:pathData="M12.5,0.5 H267.5 A12,12 0 0 1 279.5,12.5 V58.5 A12,12 0 0 1 267.5,70.5 H262 L253,80 L244,70.5 H12.5 A12,12 0 0 1 0.5,58.5 V12.5 A12,12 0 0 1 12.5,0.5 Z"
-        android:strokeWidth="1"
-        android:strokeColor="@color/info_stroke" />
+        android:strokeColor="@color/info_stroke"
+        android:strokeWidth="2" />
 </vector>

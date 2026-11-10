@@ -1,42 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Section title with the green swoosh underneath and "See all" on the right. -->
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<!-- Section heading from Figma (412 x 47): title at y 24 (line height 22.5), a 58 x 4
+     clear-to-green line at y 39 over the bottom of the title, "See all" on the right.
+     The title's top margin is 24 minus 4.4, the extra space DM Sans adds above a 24sp line. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:paddingHorizontal="16dp">
+    android:layout_height="47dp">
 
     <TextView
         android:id="@+id/sectionTitle"
         style="@style/Text.SectionTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="19.6dp"
         tools:text="Elite Tools" />
 
     <ImageView
         android:id="@+id/sectionUnderline"
         android:layout_width="58dp"
-        android:layout_height="8dp"
-        android:layout_marginTop="4dp"
+        android:layout_height="4dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="39dp"
         android:importantForAccessibility="no"
-        android:src="@drawable/ic_section_underline"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/sectionTitle" />
+        android:src="@drawable/ic_section_underline" />
 
     <TextView
         android:id="@+id/seeAll"
         style="@style/Text.SeeAll"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:layout_marginTop="19.7dp"
+        android:layout_marginEnd="8dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:padding="8dp"
         android:text="@string/see_all"
         android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="@id/sectionTitle"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/sectionTitle"
         tools:visibility="visible" />
-</androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>

@@ -53,6 +53,7 @@ class ToolsFragment : Fragment() {
         val nav = findNavController()
 
         binding.flashcardCard.clipToOutline = true
+        binding.proButton.clipToOutline = true // the mascot is cut off by the button's shape
         binding.proButton.setOnClickListener { nav.navigate(R.id.purchaseFragment) }
         binding.startLearning.setOnClickListener { nav.navigate(R.id.chatFragment) }
 

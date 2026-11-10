@@ -12,7 +12,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:clipToPadding="false"
-        android:paddingBottom="112dp"
+        android:paddingBottom="108dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -23,7 +23,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Header: title on the left, PRO button with the mascot on the right -->
+            <!-- Header (Figma 412 x 64): title on the left, PRO button with the mascot on the right -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="64dp"
@@ -31,19 +31,20 @@
                 android:clipToPadding="false"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingHorizontal="16dp"
-                android:paddingVertical="12dp">
+                android:paddingHorizontal="16dp">
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:clipChildren="false"
                     android:orientation="vertical">
 
-                    <LinearLayout
+                    <!-- "AI Tutor" with the small gradient sparkle over the "I" -->
+                    <FrameLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal">
+                        android:clipChildren="false">
 
                         <TextView
                             style="@style/Text.HeaderTitle"
@@ -52,38 +53,38 @@
                             android:text="@string/header_title" />
 
                         <ImageView
-                            android:layout_width="10dp"
-                            android:layout_height="10dp"
-                            android:layout_marginStart="2dp"
+                            android:layout_width="8.62dp"
+                            android:layout_height="8.62dp"
+                            android:layout_marginStart="14dp"
+                            android:layout_marginTop="-0.8dp"
                             android:importantForAccessibility="no"
                             android:src="@drawable/ic_title_sparkle" />
-                    </LinearLayout>
+                    </FrameLayout>
 
                     <TextView
                         style="@style/Text.HeaderSubtitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
+                        android:layout_marginTop="1dp"
                         android:text="@string/header_subtitle" />
                 </LinearLayout>
 
+                <!-- Clipped to its rounded shape in code, like Figma clips the mascot -->
                 <FrameLayout
                     android:id="@+id/proButton"
                     android:layout_width="80dp"
                     android:layout_height="36dp"
                     android:background="@drawable/bg_pro_pill"
-                    android:clipChildren="false"
                     android:contentDescription="@string/pro"
                     android:foreground="?attr/selectableItemBackground">
 
                     <ImageView
-                        android:layout_width="56dp"
-                        android:layout_height="56dp"
-                        android:layout_gravity="start|center_vertical"
+                        android:layout_width="64dp"
+                        android:layout_height="64dp"
+                        android:layout_marginStart="-19dp"
+                        android:layout_marginTop="-8dp"
                         android:importantForAccessibility="no"
-                        android:rotation="-8.53"
-                        android:src="@drawable/img_mascot"
-                        android:translationX="-16dp" />
+                        android:src="@drawable/img_mascot_pro" />
 
                     <TextView
                         style="@style/Text.Pro"
@@ -95,13 +96,13 @@
                 </FrameLayout>
             </LinearLayout>
 
-            <!-- Flashcard card -->
+            <!-- Flashcard card (Figma 388 x 109) -->
             <FrameLayout
                 android:id="@+id/flashcardCard"
                 android:layout_width="match_parent"
-                android:layout_height="97dp"
+                android:layout_height="109dp"
                 android:layout_marginHorizontal="12dp"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="16dp"
                 android:background="@drawable/bg_card_20">
 
                 <ImageView
@@ -109,14 +110,14 @@
                     android:layout_height="103dp"
                     android:layout_gravity="bottom|end"
                     android:importantForAccessibility="no"
-                    android:scaleType="fitEnd"
+                    android:scaleType="fitXY"
                     android:src="@drawable/img_flashcard_cards" />
 
                 <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="22dp"
-                    android:layout_marginStart="226dp"
-                    android:layout_marginTop="15dp"
+                    android:layout_width="24.75dp"
+                    android:layout_height="22.75dp"
+                    android:layout_marginStart="238dp"
+                    android:layout_marginTop="31dp"
                     android:importantForAccessibility="no"
                     android:src="@drawable/ic_flashcard_sparks" />
 
@@ -125,11 +126,11 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingHorizontal="12dp"
-                    android:paddingVertical="16dp">
+                    android:paddingTop="16dp">
 
                     <LinearLayout
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_height="25dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
@@ -150,29 +151,32 @@
                     <LinearLayout
                         android:id="@+id/startLearning"
                         android:layout_width="138dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_height="36dp"
+                        android:layout_marginTop="16dp"
                         android:background="@drawable/bg_pill_gradient"
                         android:foreground="?attr/selectableItemBackground"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingHorizontal="16dp"
-                        android:paddingVertical="8dp">
+                        android:gravity="center"
+                        android:orientation="horizontal">
 
                         <TextView
                             style="@style/Text.PillButton"
-                            android:layout_width="0dp"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
                             android:text="@string/start_learning" />
 
                         <ImageView
                             android:layout_width="20dp"
                             android:layout_height="20dp"
+                            android:layout_marginStart="4dp"
                             android:importantForAccessibility="no"
                             android:src="@drawable/ic_arrow_right" />
                     </LinearLayout>
                 </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/fg_card_stroke" />
             </FrameLayout>
 
             <!-- Elite Tools -->
@@ -180,13 +184,12 @@
                 android:id="@+id/eliteHeader"
                 layout="@layout/view_section_header"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp" />
+                android:layout_height="47dp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="8dp"
                 android:orientation="horizontal"
                 android:paddingHorizontal="16dp">
 
@@ -211,13 +214,12 @@
                 android:id="@+id/aiHeader"
                 layout="@layout/view_section_header"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp" />
+                android:layout_height="47dp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="8dp"
                 android:orientation="horizontal"
                 android:paddingHorizontal="16dp">
 
@@ -303,13 +305,14 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <!-- "Meet your AI Tutor" tooltip pointing at the round button; shown until closed once -->
+    <!-- "Meet your AI Tutor" tooltip (Figma 280 x 81, 12 above the bar, tail on the round button).
+         Shown until it is closed once. -->
     <FrameLayout
         android:id="@+id/tutorTip"
         android:layout_width="280dp"
-        android:layout_height="81dp"
+        android:layout_height="81.28dp"
         android:layout_marginEnd="23dp"
-        android:layout_marginBottom="4dp"
+        android:layout_marginBottom="12dp"
         android:background="@drawable/bg_tooltip"
         android:visibility="gone"
         app:layout_constraintBottom_toTopOf="@id/bottomNav"
@@ -318,11 +321,11 @@
 
         <TextView
             style="@style/Text.Tooltip"
-            android:layout_width="match_parent"
-            android:layout_height="71dp"
+            android:layout_width="wrap_content"
+            android:layout_height="66dp"
+            android:layout_marginStart="16dp"
             android:gravity="center_vertical"
-            android:paddingStart="16dp"
-            android:paddingEnd="40dp"
+            android:maxWidth="224dp"
             android:text="@string/tutor_tip" />
 
         <ImageView
@@ -330,7 +333,8 @@
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:layout_gravity="top|end"
-            android:layout_margin="8dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
             android:background="@drawable/bg_circle_dark"
             android:contentDescription="@string/close"
             android:padding="6dp"

@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Bottom bar shared by Tools, Scan and History: pill with three tabs + round AI Tutor button.
-     The selected tab gets bg_nav_item_selected and the yellow-green gradient label (BottomNav.kt). -->
+<!-- Bottom bar (Figma 412 x 84) shared by Tools, Scan & Solve and History: pill with three
+     96 x 60 tabs + round AI Tutor button. BottomNav.kt marks the selected tab. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:paddingHorizontal="16dp"
-    android:paddingTop="8dp"
     android:paddingBottom="16dp">
 
     <LinearLayout
@@ -37,7 +36,7 @@
                 style="@style/Text.NavLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="2dp"
                 android:text="@string/nav_tools" />
         </LinearLayout>
 
@@ -60,7 +59,7 @@
                 style="@style/Text.NavLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="2dp"
                 android:text="@string/nav_scan" />
         </LinearLayout>
 
@@ -83,7 +82,7 @@
                 style="@style/Text.NavLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="2dp"
                 android:text="@string/nav_history" />
         </LinearLayout>
     </LinearLayout>

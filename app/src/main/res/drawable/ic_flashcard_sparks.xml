@@ -1,14 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Sparkles on the Flashcard card -->
+<!-- three spark lines on the Flashcard card (from Figma) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="24dp"
-    android:height="22dp"
-    android:viewportWidth="24"
-    android:viewportHeight="22">
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="24.75dp"
+    android:height="22.75dp"
+    android:viewportWidth="24.7502"
+    android:viewportHeight="22.7501">
     <path
-        android:fillColor="@color/brand_01"
-        android:pathData="M9,4.5 C10.02,10.875 11.125,11.98 17.5,13 C11.125,14.02 10.02,15.125 9,21.5 C7.98,15.125 6.875,14.02 0.5,13 C6.875,11.98 7.98,10.875 9,4.5 Z" />
+        android:pathData="M2,21L10,22"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:endColor="#FF50FF01"
+                android:endX="6"
+                android:endY="22"
+                android:startColor="#FFE4FF01"
+                android:startX="6"
+                android:startY="21"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
     <path
-        android:fillColor="@color/brand_02"
-        android:pathData="M20,1.0 C20.42,3.625 20.875,4.08 23.5,4.5 C20.875,4.92 20.42,5.375 20,8.0 C19.58,5.375 19.125,4.92 16.5,4.5 C19.125,4.08 19.58,3.625 20,1.0 Z" />
+        android:pathData="M8,7L16,14"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:endColor="#FF50FF01"
+                android:endX="12"
+                android:endY="14"
+                android:startColor="#FFE4FF01"
+                android:startX="12"
+                android:startY="7"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M21,1L24,9"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:endColor="#FF50FF01"
+                android:endX="22.5"
+                android:endY="9"
+                android:startColor="#FFE4FF01"
+                android:startX="22.5"
+                android:startY="1"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
 </vector>

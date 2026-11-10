@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One tool tile (Figma: 132 high, white 10%, radius 20, padding 12/16, picture bottom-right).
+<!-- One tool tile (Figma: 186 x 132, white 10%, radius 20, padding 12/16, picture flush bottom-right).
      Title, text, picture and picture size are set in ToolsFragment. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
@@ -12,11 +12,11 @@
 
     <ImageView
         android:id="@+id/toolImage"
-        android:layout_width="80dp"
+        android:layout_width="81dp"
         android:layout_height="84dp"
         android:layout_gravity="bottom|end"
         android:importantForAccessibility="no"
-        android:scaleType="fitEnd"
+        android:scaleType="fitXY"
         tools:src="@drawable/img_tool_browsing" />
 
     <LinearLayout
@@ -31,16 +31,20 @@
             style="@style/Text.ToolTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:maxWidth="112dp"
-            tools:text="Browsing Chat" />
+            tools:text="Browsing\nChat" />
 
         <TextView
             android:id="@+id/toolSubtitle"
             style="@style/Text.ToolSubtitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:lineSpacingExtra="1dp"
+            android:layout_marginTop="8dp"
             tools:text="Get most recent\nanswers with\nweb search" />
     </LinearLayout>
+
+    <!-- Border on top of the picture -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/fg_card_stroke" />
 </FrameLayout>

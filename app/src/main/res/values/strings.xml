@@ -11,25 +11,25 @@
     <string name="ai_tools">AI Tools</string>
     <string name="see_all">See all</string>
 
-    <string name="tool_browsing_title">Browsing Chat</string>
+    <string name="tool_browsing_title">Browsing\nChat</string>
     <string name="tool_browsing_sub">Get most recent\nanswers with\nweb search</string>
-    <string name="tool_listen_title">Listen Your Text</string>
+    <string name="tool_listen_title">Listen Your\nText</string>
     <string name="tool_listen_sub">Listen to anything\nyou want</string>
-    <string name="tool_learning_title">Learning Assistant</string>
+    <string name="tool_learning_title">Learning\nAssistant</string>
     <string name="tool_learning_sub">Ask, explain,\ntrivia</string>
-    <string name="tool_content_title">Content Generator</string>
+    <string name="tool_content_title">Content\nGenerator</string>
     <string name="tool_content_sub">Write essay, poem,\nblog</string>
     <string name="tool_language_title">Language</string>
     <string name="tool_language_sub">Translate,\ngrammar check</string>
-    <string name="tool_essay_title">Essay Helper</string>
+    <string name="tool_essay_title">Essay\nHelper</string>
     <string name="tool_essay_sub">Enhance,\nparaphrase</string>
     <string name="tool_summarizer_title">Summarizer</string>
     <string name="tool_summarizer_sub">Text, book,\nget keywords</string>
-    <string name="tool_code_title">Code Enhancer</string>
+    <string name="tool_code_title">Code\nEnhancer</string>
     <string name="tool_code_sub">Analyze, check,\noptimize</string>
 
     <string name="nav_tools">Tools</string>
-    <string name="nav_scan">Scan</string>
+    <string name="nav_scan">Scan &amp; Solve</string>
     <string name="nav_history">History</string>
     <string name="nav_ai_tutor">AI Tutor</string>
     <string name="tutor_tip">Meet your AI - Tutor &amp; Math\'s Helper</string>

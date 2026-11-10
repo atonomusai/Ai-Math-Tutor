@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- grid-view, selected (yellow-green gradient) (from Figma) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group
+        android:translateX="0.75"
+        android:translateY="0.75">
+        <path
+            android:pathData="M0.750001,17.75C0.750001,16.2096 0.750001,15.4393 1.09673,14.8735C1.29074,14.5569 1.55693,14.2907 1.87353,14.0967C2.43934,13.75 3.20956,13.75 4.75,13.75C6.29044,13.75 7.06066,13.75 7.62647,14.0967C7.94307,14.2907 8.20926,14.5569 8.40327,14.8735C8.75,15.4393 8.75,16.2096 8.75,17.75C8.75,19.2904 8.75,20.0607 8.40327,20.6265C8.20926,20.9431 7.94307,21.2093 7.62647,21.4033C7.06066,21.75 6.29044,21.75 4.75,21.75C3.20956,21.75 2.43934,21.75 1.87353,21.4033C1.55693,21.2093 1.29074,20.9431 1.09673,20.6265C0.750001,20.0607 0.750001,19.2904 0.750001,17.75Z"
+            android:strokeWidth="1.5">
+        <aapt:attr name="android:fillColor">
+                <gradient
+                    android:endColor="#FF50FF01"
+                    android:endX="4.75"
+                    android:endY="21.75"
+                    android:startColor="#FFE4FF01"
+                    android:startX="4.75"
+                    android:startY="13.75"
+                    android:type="linear" />
+            </aapt:attr>
+        <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:endColor="#FF50FF01"
+                    android:endX="4.75"
+                    android:endY="21.75"
+                    android:startColor="#FFE4FF01"
+                    android:startX="4.75"
+                    android:startY="13.75"
+                    android:type="linear" />
+            </aapt:attr>
+        </path>
+        <path
+            android:pathData="M12.75,17.75C12.75,16.2096 12.75,15.4393 13.0967,14.8735C13.2907,14.5569 13.5569,14.2907 13.8735,14.0967C14.4393,13.75 15.2096,13.75 16.75,13.75C18.2904,13.75 19.0607,13.75 19.6265,14.0967C19.9431,14.2907 20.2093,14.5569 20.4033,14.8735C20.75,15.4393 20.75,16.2096 20.75,17.75C20.75,19.2904 20.75,20.0607 20.4033,20.6265C20.2093,20.9431 19.9431,21.2093 19.6265,21.4033C19.0607,21.75 18.2904,21.75 16.75,21.75C15.2096,21.75 14.4393,21.75 13.8735,21.4033C13.5569,21.2093 13.2907,20.9431 13.0967,20.6265C12.75,20.0607 12.75,19.2904 12.75,17.75Z"
+            android:strokeWidth="1.5">
+        <aapt:attr name="android:fillColor">
+                <gradient
+                    android:endColor="#FF50FF01"
+                    android:endX="16.75"
+                    android:endY="21.75"
+                    android:startColor="#FFE4FF01"
+                    android:startX="16.75"
+                    android:startY="13.75"
+                    android:type="linear" />
+            </aapt:attr>
+        <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:endColor="#FF50FF01"
+                    android:endX="16.75"
+                    android:endY="21.75"
+                    android:startColor="#FFE4FF01"
+                    android:startX="16.75"
+                    android:startY="13.75"
+                    android:type="linear" />
+            </aapt:attr>
+        </path>
+        <path
+            android:pathData="M0.750001,5.75C0.750001,4.20956 0.750001,3.43934 1.09673,2.87353C1.29074,2.55693 1.55693,2.29074 1.87353,2.09673C2.43934,1.75 3.20956,1.75 4.75,1.75C6.29044,1.75 7.06066,1.75 7.62647,2.09673C7.94307,2.29074 8.20926,2.55693 8.40327,2.87353C8.75,3.43934 8.75,4.20956 8.75,5.75C8.75,7.29044 8.75,8.06066 8.40327,8.62647C8.20926,8.94307 7.94307,9.20926 7.62647,9.40327C7.06066,9.75 6.29044,9.75 4.75,9.75C3.20956,9.75 2.43934,9.75 1.87353,9.40327C1.55693,9.20926 1.29074,8.94307 1.09673,8.62647C0.750001,8.06066 0.750001,7.29044 0.750001,5.75Z"
+            android:strokeWidth="1.5">
+        <aapt:attr name="android:fillColor">
+                <gradient
+                    android:endColor="#FF50FF01"
+                    android:endX="4.75"
+                    android:endY="9.75"
+                    android:startColor="#FFE4FF01"
+                    android:startX="4.75"
+                    android:startY="1.75"
+                    android:type="linear" />
+            </aapt:attr>
+        <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:endColor="#FF50FF01"
+                    android:endX="4.75"
+                    android:endY="9.75"
+                    android:startColor="#FFE4FF01"
+                    android:startX="4.75"
+                    android:startY="1.75"
+                    android:type="linear" />
+            </aapt:attr>
+        </path>
+        <path
+            android:pathData="M16.75,0.75L17.1348,2.45827C17.4612,3.90725 18.5927,5.03879 20.0417,5.36519L21.75,5.75L20.0417,6.13481C18.5927,6.46121 17.4612,7.59275 17.1348,9.04173L16.75,10.75L16.3652,9.04173C16.0388,7.59275 14.9073,6.46121 13.4583,6.13481L11.75,5.75L13.4583,5.36519C14.9073,5.03879 16.0388,3.90725 16.3652,2.45827L16.75,0.75Z"
+            android:strokeWidth="1.5"
+            android:strokeLineJoin="round">
+        <aapt:attr name="android:fillColor">
+                <gradient
+                    android:endColor="#FF50FF01"
+                    android:endX="16.75"
+                    android:endY="10.75"
+                    android:startColor="#FFE4FF01"
+                    android:startX="16.75"
+                    android:startY="0.75"
+                    android:type="linear" />
+            </aapt:attr>
+        <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:endColor="#FF50FF01"
+                    android:endX="16.75"
+                    android:endY="10.75"
+                    android:startColor="#FFE4FF01"
+                    android:startX="16.75"
+                    android:startY="0.75"
+                    android:type="linear" />
+            </aapt:attr>
+        </path>
+    </group>
+</vector>

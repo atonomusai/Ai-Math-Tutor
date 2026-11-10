@@ -1,13 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- arrow-right-02-round, white (from Figma) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="20dp"
     android:height="20dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
-    <path
-        android:pathData="M20,12 H4 M15,17 L20,12 L15,7"
-        android:strokeWidth="1.5"
-        android:strokeColor="@color/icon_default"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round" />
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <group
+        android:pivotX="10"
+        android:pivotY="10"
+        android:rotation="-90">
+        <group
+            android:translateX="5.20829"
+            android:translateY="2.7083">
+        <path
+            android:pathData="M4.7915,13.9583L4.7915,0.625"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="1.25"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M8.95837,9.79175C8.95837,9.79175 5.88967,13.9584 4.79167,13.9584C3.69368,13.9584 0.625041,9.79172 0.625041,9.79172"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="1.25"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        </group>
+    </group>
 </vector>
