@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Every screen is a placeholder until its day in the roadmap. When a screen is built,
+     its destination gets its own Fragment class, arguments and actions (Safe Args). -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/splashFragment">
+
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.PlaceholderFragment"
+        android:label="Splash · Day 8 · tap to continue" />
+
+    <fragment
+        android:id="@+id/getStartedFragment"
+        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.PlaceholderFragment"
+        android:label="Get Started · Day 8" />
+
+    <fragment
+        android:id="@+id/notificationPermissionFragment"
+        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.PlaceholderFragment"
+        android:label="Notification Permission · Day 8" />
+
+    <fragment
+        android:id="@+id/onboardingFragment"
+        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.PlaceholderFragment"
+        android:label="Onboarding · Day 9" />
+
+    <!-- Bottom navigation tabs (Day 10) -->
+    <fragment
+        android:id="@+id/toolsFragment"
+        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.PlaceholderFragment"
+        android:label="Tools · Day 10 · tap to open AI Tutor" />
+
+    <fragment
+        android:id="@+id/scanSolveFragment"
+        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.PlaceholderFragment"
+        android:label="Scan &amp; Solve · Days 14–21" />
+
+    <fragment
+        android:id="@+id/historyFragment"
+        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.PlaceholderFragment"
+        android:label="History · Day 13" />
+
+    <fragment
+        android:id="@+id/bookmarksFragment"
+        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.PlaceholderFragment"
+        android:label="Bookmarks · Day 13" />
+
+    <!-- Chat for AI Tutor and every tool result (Days 11-12) -->
+    <fragment
+        android:id="@+id/chatFragment"
+        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.PlaceholderFragment"
+        android:label="AI Tutor Chat · Days 11–12" />
+
+    <!-- Form screen for a tool (Day 22) -->
+    <fragment
+        android:id="@+id/toolFormFragment"
+        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.PlaceholderFragment"
+        android:label="Tool form · Day 22" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.PlaceholderFragment"
+        android:label="Settings · Days 36–37" />
+
+    <fragment
+        android:id="@+id/purchaseFragment"
+        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.PlaceholderFragment"
+        android:label="Purchase · Day 37 · UI only" />
+</navigation>

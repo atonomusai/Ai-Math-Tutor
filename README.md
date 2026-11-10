@@ -1,13 +1,13 @@
 # AI Tutor & Math Helper
 
-Android app (Kotlin, Jetpack Compose) with 15 AI features, built from the Figma design
+Android app (Kotlin, XML views) with 15 AI features, built from the Figma design
 "AI – Tutor – Maths Helper". 40-day plan: 11 Nov – 20 Dec 2026 (see `docs/`).
 
 ## Stack
 
 | Part | Choice |
 | --- | --- |
-| App | Kotlin, Jetpack Compose, MVVM + Clean Architecture, Hilt, Navigation (type-safe) |
+| App | Kotlin, XML layouts + ViewBinding, Fragments, Navigation component (nav_graph.xml + Safe Args), Material Components, MVVM + Clean Architecture, Hilt |
 | On the phone | Room (`chat_history.db`), DataStore (`app_prefs`), CameraX, ML Kit text recognition + translation, Android TTS and speech recognition |
 | Backend | Cloudflare Worker (TypeScript) + D1, in `backend/` from Day 4 |
 | AI | Gemini 3.1 / 3.5 Flash-Lite, Groq GPT-OSS as backup |
@@ -20,14 +20,17 @@ after reinstall through Android Auto Backup (`res/xml/data_extraction_rules.xml`
 
 ```
 app/src/main/java/com/autonoumus/ai/aitutormathhelpertimeline/
-  AiTutorApp.kt, MainActivity.kt
-  core/designsystem/theme/   colours, type, theme (Figma tokens on Day 2)
+  AiTutorApp.kt, MainActivity.kt (single activity, NavHostFragment)
   core/model/Feature.kt      the 15 features and their backend ids
   core/database/             Room: conversations, messages
   core/datastore/            AppPreferences
   di/                        Hilt modules (storage, network)
-  navigation/                routes + NavHost
-  ui/                        shared screens (placeholders until each screen is built)
+  ui/                        fragments (PlaceholderFragment until each screen is built)
+app/src/main/res/
+  values/colors.xml          Figma colour variables
+  values/themes.xml          dark Material 3 theme
+  navigation/nav_graph.xml   every screen in the app
+  layout/                    one XML layout per screen
 ```
 
 ## Day 1 setup you do once

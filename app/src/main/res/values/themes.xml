@@ -1,8 +1,20 @@
 <resources>
-    <!-- Window theme only; the app's look comes from AiTutorTheme in Compose. -->
-    <style name="Theme.AiTutorMathHelper" parent="android:Theme.Material.NoActionBar">
+    <!-- Dark-only app theme built from the Figma colour variables. Fonts are added on Day 2. -->
+    <style name="Theme.AiTutorMathHelper" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/brand_01</item>
+        <item name="colorOnPrimary">@color/black</item>
+        <item name="colorSecondary">@color/brand_02</item>
+        <item name="colorOnSecondary">@color/black</item>
+        <item name="android:colorBackground">@color/app_background</item>
+        <item name="colorSurface">@color/dialog_background</item>
+        <item name="colorOnSurface">@color/text_title</item>
+        <item name="colorOnSurfaceVariant">@color/text_sub</item>
+        <item name="colorOutline">@color/stroke</item>
+        <item name="android:textColorPrimary">@color/text_title</item>
+        <item name="android:textColorSecondary">@color/text_sub</item>
         <item name="android:windowBackground">@color/app_background</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>

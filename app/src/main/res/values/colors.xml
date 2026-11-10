@@ -1,4 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Colour variables from the Figma file "AI - Tutor - Maths Helper" (names kept close to Figma). -->
 <resources>
-    <color name="app_background">#FF000000</color>
+    <!-- Backgrounds -->
+    <color name="app_background">#FF000000</color>          <!-- BG Color/App BG -->
+    <color name="dialog_background">#FF19191A</color>       <!-- Dialog BG/Dialog BG -->
+    <color name="transparent_bg_2">#1AFFFFFF</color>        <!-- Transparent BG/Transparent BG 2 -->
+    <color name="transparent_bg_3">#1A000000</color>        <!-- Transparent BG/Transparent BG 3 -->
+
+    <!-- Brand -->
+    <color name="brand_01">#FFE4FF01</color>                <!-- Brand Color 01/400 -->
+    <color name="brand_02">#FF50FF01</color>                <!-- Brand Color 02/400 -->
+
+    <!-- Text -->
+    <color name="text_title">#FFFFFFFF</color>              <!-- Text/Title Text -->
+    <color name="text_sub">#FF88898D</color>                <!-- Text/Sub Text -->
+    <color name="text_selected">#FFD4EA00</color>           <!-- Text/Selected Text -->
+
+    <!-- Icons -->
+    <color name="icon_default">#FFFAFAFA</color>            <!-- Icon/Icons -->
+    <color name="icon_unselected">#FF88898D</color>         <!-- Icon/Un Selected Icon -->
+    <color name="icon_disabled">#FF282829</color>           <!-- Icon/Disable Icon -->
+    <color name="icon_black">#FF000000</color>              <!-- Icon/Icons Black -->
+    <color name="icon_enable">#FF0C0C0C</color>             <!-- Icon Color/Icon Enable -->
+
+    <!-- Strokes -->
+    <color name="stroke">#FF282829</color>                  <!-- Stroke/Stroke Color -->
+    <color name="stroke_2">#29FFFFFF</color>                <!-- Stroke/Stroke Color 2 -->
+    <color name="bottom_nav_stroke">#29FFFFFF</color>       <!-- Bottom Navigation/Navigation Stroke -->
+
+    <!-- Information banner -->
+    <color name="info_background">#FFEFF6FF</color>         <!-- Information/Information BG -->
+    <color name="info_stroke">#FFBFDBFE</color>             <!-- Information/Information Stroke -->
+    <color name="info_text">#FF3B82F6</color>               <!-- Information/Information Text -->
+
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
 </resources>
