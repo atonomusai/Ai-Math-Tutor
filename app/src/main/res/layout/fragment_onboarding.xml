@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onboarding (Figma Onboardig 01/2/3): 3 pages, story-style progress, animated illustration. -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/app_background">
+
+    <LinearLayout
+        android:id="@+id/progress"
+        android:layout_width="0dp"
+        android:layout_height="4dp"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="4dp"
+            android:layout_weight="1"
+            
+            android:background="@drawable/bg_progress_track">
+
+            <View
+                android:id="@+id/progress1"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_progress_fill"
+                android:scaleX="0"
+                android:transformPivotX="0dp" />
+        </FrameLayout>
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="4dp"
+            android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/bg_progress_track">
+
+            <View
+                android:id="@+id/progress2"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_progress_fill"
+                android:scaleX="0"
+                android:transformPivotX="0dp" />
+        </FrameLayout>
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="4dp"
+            android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/bg_progress_track">
+
+            <View
+                android:id="@+id/progress3"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_progress_fill"
+                android:scaleX="0"
+                android:transformPivotX="0dp" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/skip"
+        style="@style/Text.Chip"
+        android:layout_width="wrap_content"
+        android:layout_height="37dp"
+        android:layout_marginTop="13.5dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/bg_chip_skip"
+        android:foreground="?attr/selectableItemBackgroundBorderless"
+        android:gravity="center"
+        android:paddingVertical="0dp"
+        android:text="@string/skip"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/progress" />
+
+    <!-- Illustration (309 x 494) with its frames cross-fading -->
+    <ImageView
+        android:id="@+id/illustration"
+        android:layout_width="309dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="49.5dp"
+        android:layout_marginBottom="56dp"
+        android:importantForAccessibility="no"
+        android:scaleType="fitStart"
+        android:src="@drawable/img_onb_1a"
+        android:translationX="-5.5dp"
+        app:layout_constraintBottom_toTopOf="@id/title"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_max="494dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/skip"
+        app:layout_constraintVertical_bias="0" />
+
+    <TextView
+        android:id="@+id/title"
+        style="@style/Text"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="32dp"
+        android:gravity="center"
+        android:text="@string/onb_title_1"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@id/continueButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/continueButton"
+        style="@style/Text.PrimaryButton"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:layout_marginHorizontal="32dp"
+        android:layout_marginBottom="16dp"
+        android:text="@string/continue_label"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintWidth_max="348dp" />
+</androidx.constraintlayout.widget.ConstraintLayout>

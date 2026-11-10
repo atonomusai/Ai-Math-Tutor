@@ -9,23 +9,22 @@
 
     <fragment
         android:id="@+id/splashFragment"
-        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.PlaceholderFragment"
-        android:label="Splash · Day 8 · tap to continue" />
+        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.splash.SplashFragment"
+        android:label="Splash"
+        tools:layout="@layout/fragment_splash" />
 
     <fragment
         android:id="@+id/getStartedFragment"
-        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.PlaceholderFragment"
-        android:label="Get Started · Day 8" />
+        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.onboarding.GetStartedFragment"
+        android:label="Get Started"
+        tools:layout="@layout/fragment_get_started" />
 
-    <fragment
-        android:id="@+id/notificationPermissionFragment"
-        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.PlaceholderFragment"
-        android:label="Notification Permission · Day 8" />
 
     <fragment
         android:id="@+id/onboardingFragment"
-        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.PlaceholderFragment"
-        android:label="Onboarding · Day 9" />
+        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.onboarding.OnboardingFragment"
+        android:label="Onboarding"
+        tools:layout="@layout/fragment_onboarding" />
 
     <!-- Bottom navigation tabs (Day 10). Tools is built from Figma. -->
     <fragment
@@ -68,6 +67,7 @@
 
     <fragment
         android:id="@+id/purchaseFragment"
-        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.PlaceholderFragment"
-        android:label="Purchase · Day 37 · UI only" />
+        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.purchase.PurchaseFragment"
+        android:label="Purchase"
+        tools:layout="@layout/fragment_purchase" />
 </navigation>

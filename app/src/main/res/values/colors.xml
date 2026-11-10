@@ -35,4 +35,21 @@
 
     <color name="white">#FFFFFFFF</color>
     <color name="black">#FF000000</color>
+    <!-- Feature chips on Get Started / onboarding -->
+    <color name="chip_white_bg">#1AFFFFFF</color>
+    <color name="chip_white_text">#FFFFFFFF</color>
+    <color name="chip_blue_bg">#333B82F6</color>
+    <color name="chip_blue_text">#FF3B82F6</color>
+    <color name="chip_red_bg">#26EF4444</color>
+    <color name="chip_red_text">#FFEF4444</color>
+    <color name="chip_green_bg">#2610B981</color>
+    <color name="chip_green_text">#FF10B981</color>
+    <color name="chip_orange_bg">#1AF59E0B</color>
+    <color name="chip_orange_text">#FFF59E0B</color>
+    <color name="chip_purple_bg">#26A581F0</color>
+    <color name="chip_purple_text">#FFA581F0</color>
+    <color name="chip_pink_bg">#26E451BA</color>
+    <color name="chip_pink_text">#FFE451BA</color>
+    <!-- Transparent BG/Transparent Text: white 40% -->
+    <color name="text_transparent">#66FFFFFF</color>
 </resources>

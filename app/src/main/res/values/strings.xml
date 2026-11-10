@@ -34,4 +34,52 @@
     <string name="nav_ai_tutor">AI Tutor</string>
     <string name="tutor_tip">Meet your AI - Tutor &amp; Math\'s Helper</string>
     <string name="close">Close</string>
+
+    <!-- Get Started -->
+    <string name="get_started">Get Started</string>
+    <string name="legal_prefix">By continuing, you agree to our</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="terms_of_use">Terms of Use</string>
+    <!-- Replace with the client's real pages -->
+    <string name="privacy_url" translatable="false">https://example.com/privacy</string>
+    <string name="terms_url" translatable="false">https://example.com/terms</string>
+
+    <!-- Onboarding -->
+    <string name="skip">Skip</string>
+    <string name="continue_label">Continue</string>
+    <string name="onb_title_1">Just scan and let AI Tutor solve it for you!</string>
+    <string name="onb_title_2">Various categories, get the best response</string>
+    <string name="onb_title_3">Get your unique results in an instant</string>
+
+    <!-- Paywall (Figma In App Purchase). Prices come from Google Play when billing is added. -->
+    <string name="restore">Restore</string>
+    <string name="close_paywall">Close</string>
+    <string name="pro_title">AI Tutor </string>
+    <string name="pro_badge">Pro</string>
+    <string name="pro_developed_on_prefix">Developed on</string>
+    <string name="pro_developed_on_models">Gemini &amp; GPT-OSS</string>
+    <string name="pro_f1_title">Scan &amp; Solve instantly</string>
+    <string name="pro_f1_sub">Solve problems in one tap</string>
+    <string name="pro_f2_title">Higher Word Limit</string>
+    <string name="pro_f2_sub">Type longer messages</string>
+    <string name="pro_f3_title">No Limits</string>
+    <string name="pro_f3_sub">Have unlimited dialogues</string>
+    <string name="pro_f4_title">Full category access</string>
+    <string name="pro_f4_sub">Unrestricted access to topics</string>
+    <string name="pro_trial_title">3-Day Free Trial,</string>
+    <string name="pro_no_payment">No Payment Now. Easy to Cancel</string>
+    <string name="pro_then_price">then %1$s /week, auto-renewable</string>
+    <string name="pro_weekly_title">Weekly plan</string>
+    <string name="pro_weekly_price">%1$s /week, auto-renewable</string>
+    <string name="pro_trial_switch">Free Trial Enabled</string>
+    <string name="pro_trial_switch_off">Enable Free Trial</string>
+    <string name="pro_terms">Terms</string>
+    <string name="pro_privacy">Privacy</string>
+    <string name="pro_footer_trial">First 3 days free, then %1$s per week.\nCancel anytime before the free trial ends</string>
+    <string name="pro_footer_weekly">%1$s per week. Cancel anytime</string>
+    <string name="pro_demo_price" translatable="false">Rs1,949.99</string>
+    <string name="trial_enabled_title">3-day free trial</string>
+    <string name="trial_enabled_sub">is enabled</string>
+    <string name="billing_not_ready">Purchases will be available soon.</string>
+    <string name="restore_none">No previous purchases found.</string>
 </resources>

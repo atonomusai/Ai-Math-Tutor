@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Big switch on the trial-enabled screen (84 x 44) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="84dp"
+    android:height="44dp"
+    android:viewportWidth="84"
+    android:viewportHeight="44">
+    <path
+        android:pathData="M 22,0 L 62,0 A 22,22 0 0,1 84,22 L 84,22 A 22,22 0 0,1 62,44 L 22,44 A 22,22 0 0,1 0,22 L 0,22 A 22,22 0 0,1 22,0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="42" android:startY="0" android:endX="42" android:endY="44" android:type="linear">
+                <item android:color="#FFE4FF01" android:offset="0" />
+                <item android:color="#FF50FF01" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M 42,22 A 20,20 0 0,1 22,42 A 20,20 0 0,1 2,22 A 20,20 0 0,1 22,2 A 20,20 0 0,1 42,22 Z"
+        android:fillColor="#00FAFAFA" />
+    <path
+        android:pathData="M 82,22 A 20,20 0 0,1 62,42 A 20,20 0 0,1 42,22 A 20,20 0 0,1 62,2 A 20,20 0 0,1 82,22 Z"
+        android:fillColor="#FFFAFAFA" />
+</vector>

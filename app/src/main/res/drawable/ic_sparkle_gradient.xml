@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 4-point sparkle, yellow-to-green gradient (Figma splash, onboarding) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="19.4dp"
+    android:height="19.4dp"
+    android:viewportWidth="19.4001"
+    android:viewportHeight="19.4024">
+    <path android:pathData="M10.3205,16.2172C10.1586,16.8642 9.23922,16.8642 9.07733,16.2172C8.72152,14.793 8.44342,13.0277 7.40562,11.9895C6.36783,10.9512 4.60937,10.6792 3.18533,10.3228C2.53822,10.161 2.53822,9.2414 3.18533,9.07962C4.60937,8.72324 6.38093,8.45119 7.41873,7.41297C8.45652,6.37476 8.72152,4.60941 9.07733,3.18522C9.23922,2.53826 10.1586,2.53826 10.3205,3.18522C10.6765,4.6097 10.955,6.37526 11.9932,7.4135C13.0315,8.45174 14.7904,8.72362 16.2149,9.07962C16.8619,9.24151 16.8619,10.1609 16.2149,10.3228C14.7904,10.6788 13.0184,10.9507 11.9801,11.9889C10.9419,13.0272 10.6765,14.7927 10.3205,16.2172Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endColor="#FF50FF01"
+                android:endX="9.69893"
+                android:endY="18.7012"
+                android:startColor="#FFE4FF01"
+                android:startX="9.69893"
+                android:startY="0.701218"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+</vector>
