@@ -142,4 +142,41 @@
     <string name="form_other_hint">Type your own</string>
     <string name="form_no_text_found">No text found in the photo</string>
     <string name="cd_add_text_from_photo">Add text from a photo</string>
+    <!-- History, Bookmarks, dialogs, sheets (Figma: History, Bookmark, No Connection, Elite tools sheet) -->
+    <string name="history_title">History</string>
+    <string name="bookmarks_title">Bookmarks</string>
+    <string name="history_all">All</string>
+    <string name="history_scan">Scan&amp;Solve</string>
+    <string name="history_elite">Elite tools</string>
+    <string name="history_language">Language</string>
+    <string name="history_chat">Chat</string>
+    <string name="history_ai_tools">AI Tools</string>
+    <string name="history_today">Today</string>
+    <string name="history_yesterday">Yesterday</string>
+    <string name="history_empty_title">No history yet</string>
+    <string name="history_empty_sub">Your chats will show up here</string>
+    <string name="bookmarks_empty_title">Nothing bookmarked yet</string>
+    <string name="bookmarks_empty_sub">Save chat to find them easier!</string>
+    <string name="dialog_sure">Are you sure?</string>
+    <string name="dialog_delete_chat_body">Your chat will be deleted permanently if you procced</string>
+    <string name="dialog_delete_chat">Delete chat</string>
+    <string name="elite_sheet_sub">Use AI Tools with one tap</string>
+    <string name="tool_youtube_title">YouTube\nSummary</string>
+    <string name="tool_youtube_sub">Get detailed video\nsummaries</string>
+    <string name="tool_santa_title">Santa AI</string>
+    <string name="tool_santa_sub">Santa is here to help\nyou pick presents</string>
+    <string name="tool_file_title">File Upload</string>
+    <string name="tool_file_sub">Search or ask about\nanything in a\ndocument</string>
+    <string name="no_connection_title">No Connection</string>
+    <string name="no_connection_body">Couldn’t contact the servers. Please check your connection and try again.</string>
+    <string name="try_again">Try Again</string>
+    <string name="cd_settings">Settings</string>
+    <string name="cd_bookmarks">Bookmarks</string>
+    <!-- Listen Your Text -->
+    <string name="tool_listen_title_one_line">Listen Your Text</string>
+    <string name="listen_hint">Write or paste text to listen</string>
+    <string name="listen_language">Language</string>
+    <string name="listen_speed">Speed</string>
+    <string name="listen_play">Listen</string>
+    <string name="listen_stop">Stop</string>
 </resources>

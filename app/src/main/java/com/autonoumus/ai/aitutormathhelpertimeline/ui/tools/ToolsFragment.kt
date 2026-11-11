@@ -20,6 +20,8 @@ import com.autonoumus.ai.aitutormathhelpertimeline.core.model.Feature
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.FragmentToolsBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemToolCardBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.BottomNav
+import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.Sheets
+import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.openFeature
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -60,7 +62,9 @@ class ToolsFragment : Fragment() {
 
         binding.eliteHeader.sectionTitle.setText(R.string.elite_tools)
         binding.eliteHeader.seeAll.isVisible = true
-        // "See all" opens the Elite Tools sheet (Figma 2147:10321), built with the Elite features.
+        binding.eliteHeader.seeAll.setOnClickListener {
+            Sheets.eliteTools(requireContext()) { feature -> nav.openFeature(feature) }
+        }
         binding.aiHeader.sectionTitle.setText(R.string.ai_tools)
 
         listOf(
@@ -112,12 +116,7 @@ class ToolsFragment : Fragment() {
             }
             root.setOnClickListener {
                 // The feature id is passed with Safe Args when the chat and form screens are built.
-                // Browsing Chat opens a chat; the other tools open their form first.
-                if (tile.feature == Feature.BROWSING) {
-                    findNavController().navigate(R.id.chatFragment, bundleOf("featureId" to tile.feature.id))
-                } else {
-                    findNavController().navigate(R.id.toolFormFragment, bundleOf("featureId" to tile.feature.id))
-                }
+                findNavController().openFeature(tile.feature)
             }
         }
     }

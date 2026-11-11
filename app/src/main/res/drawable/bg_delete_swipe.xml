@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Swipe-to-delete area (Figma "Anger": #EF4444 to #FCA5A5, right corners 16) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:endColor="#FFFCA5A5"
+        android:startColor="#FFEF4444" />
+    <corners
+        android:bottomRightRadius="16dp"
+        android:topRightRadius="16dp" />
+</shape>

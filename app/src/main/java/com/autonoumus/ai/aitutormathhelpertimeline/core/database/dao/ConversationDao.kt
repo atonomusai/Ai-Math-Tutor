@@ -1,14 +1,29 @@
 package com.autonoumus.ai.aitutormathhelpertimeline.core.database.dao
 
 import androidx.room.Dao
+import androidx.room.Embedded
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
 import com.autonoumus.ai.aitutormathhelpertimeline.core.database.entity.ConversationEntity
 import kotlinx.coroutines.flow.Flow
 
+/** A conversation with the start of its latest answer, for History and Bookmarks. */
+data class ConversationPreview(
+    @Embedded val conversation: ConversationEntity,
+    val preview: String?,
+)
+
 @Dao
 interface ConversationDao {
+    @Query(
+        """SELECT c.*, (SELECT m.content FROM messages m WHERE m.conversationId = c.id
+           ORDER BY (m.role = 'assistant') DESC, m.createdAt DESC LIMIT 1) AS preview
+           FROM conversations c WHERE (:bookmarkedOnly = 0 OR c.isBookmarked = 1)
+           ORDER BY c.updatedAt DESC""",
+    )
+    fun observePreviews(bookmarkedOnly: Boolean): Flow<List<ConversationPreview>>
+
     @Query("SELECT * FROM conversations ORDER BY updatedAt DESC")
     fun observeAll(): Flow<List<ConversationEntity>>
 

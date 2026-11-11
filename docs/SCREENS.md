@@ -2,7 +2,7 @@
 
 Every frame on the Figma page "UI Screens". Status is updated as screens are built.
 
-77 of 142 frames done.
+84 of 142 frames done.
 
 | Section | Frame id | Frame | Status |
 | --- | --- | --- | --- |
@@ -12,12 +12,12 @@ Every frame on the Figma page "UI Screens". Status is updated as screens are bui
 | Onboardig 01 | `2047:8893` | Android Compact - 3889 | Done |
 | Onboardig 01 | `2047:9023` | Android Compact - 3890 | Done |
 | Tools | `2147:10004` | Android Compact - 38932 | Done |
-| Tools | `2147:10321` | Android Compact - 38934 | To do |
-| History | `2179:5104` | Android Compact - 39033 | To do |
-| History | `2189:6899` | Android Compact - 39060 | To do |
-| History | `2189:7129` | Android Compact - 39061 | To do |
-| Bookmark | `2189:7836` | Android Compact - 39062 | To do |
-| Bookmark | `2189:8452` | Android Compact - 39063 | To do |
+| Tools | `2147:10321` | Android Compact - 38934 | Done (Elite Tools sheet) |
+| History | `2179:5104` | Android Compact - 39033 | Done |
+| History | `2189:6899` | Android Compact - 39060 | Done |
+| History | `2189:7129` | Android Compact - 39061 | Done |
+| Bookmark | `2189:7836` | Android Compact - 39062 | Done |
+| Bookmark | `2189:8452` | Android Compact - 39063 | Done |
 | Browsing Chat | `2177:4909` | Android Compact - 39028 | To do |
 | Browsing Chat | `2183:12107` | Android Compact - 39048 | To do |
 | Browsing Chat | `2183:12416` | Android Compact - 39049 | To do |
@@ -113,7 +113,7 @@ Every frame on the Figma page "UI Screens". Status is updated as screens are bui
 | Onboardig 2 | `2048:9202` | Android Compact - 3891 | Done |
 | Onboardig 2 | `2048:9638` | Android Compact - 3893 | Done |
 | Onboardig 3 | `2048:10167` | Android Compact - 3895 | Done |
-| No Connection | `2216:8516` | Android Compact - 39087 | To do |
+| No Connection | `2216:8516` | Android Compact - 39087 | Done (sheet) |
 | Thank you | `2181:6539` | Show this on Copy AI reply | To do |
 | Splash Screen | `2197:8957` | Color | Done |
 | In App Purchase | `2048:10367` | Android Compact - 3894 | Done |

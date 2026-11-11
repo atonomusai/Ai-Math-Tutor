@@ -41,13 +41,20 @@
 
     <fragment
         android:id="@+id/historyFragment"
-        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.PlaceholderFragment"
-        android:label="History · Day 13" />
+        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.history.HistoryFragment"
+        android:label="History"
+        tools:layout="@layout/fragment_history" />
 
     <fragment
         android:id="@+id/bookmarksFragment"
-        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.PlaceholderFragment"
-        android:label="Bookmarks · Day 13" />
+        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.history.HistoryFragment"
+        android:label="Bookmarks"
+        tools:layout="@layout/fragment_history">
+        <argument
+            android:name="bookmarks"
+            android:defaultValue="true"
+            app:argType="boolean" />
+    </fragment>
 
     <!-- Chat for AI Tutor, Scan & Solve results and every tool's answers -->
     <fragment
@@ -101,6 +108,13 @@
             android:defaultValue="learning_assistant"
             app:argType="string" />
     </fragment>
+
+    <!-- Listen Your Text (Elite tool, reads aloud on the phone) -->
+    <fragment
+        android:id="@+id/listenFragment"
+        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.listen.ListenFragment"
+        android:label="Listen Your Text"
+        tools:layout="@layout/fragment_tool_form" />
 
     <fragment
         android:id="@+id/settingsFragment"
