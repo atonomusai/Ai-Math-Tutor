@@ -26,9 +26,9 @@ export function startMock(port, publicJwk) {
       res.writeHead(ok ? 200 : 400, { "content-type": "application/json" });
       return res.end("{}");
     }
-    if (req.method === "GET" && url.pathname.startsWith("/openai/v1/models/")) {
+    if (req.method === "GET" && url.pathname === "/openai/v1/models") {
       res.writeHead(200, { "content-type": "application/json" });
-      return res.end("{}");
+      return res.end(JSON.stringify({ data: [{ id: "openai/gpt-oss-120b" }, { id: "openai/gpt-oss-20b" }] }));
     }
     if (req.method === "GET" && url.pathname === "/usage") {
       res.writeHead(200, { "content-type": "application/json" });
