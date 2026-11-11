@@ -179,6 +179,19 @@ try {
   const trJson = await tr.json();
   check("transcribe returns text", tr.status === 200 && trJson.text === "hello world", JSON.stringify(trJson));
 
+  const ocr = await fetch(`${BASE}/v1/ocr`, {
+    method: "POST",
+    headers: { authorization: `Bearer ${alice}`, "content-type": "application/json" },
+    body: JSON.stringify({ image: { mimeType: "image/jpeg", data: "aGVsbG8=" } }),
+  });
+  check("ocr reads any language (busy model skipped)", ocr.status === 200 && (await ocr.json()).text === "سلام دنیا");
+  const ocrBad = await fetch(`${BASE}/v1/ocr`, {
+    method: "POST",
+    headers: { authorization: `Bearer ${alice}`, "content-type": "application/json" },
+    body: JSON.stringify({ image: { mimeType: "image/gif", data: "x" } }),
+  });
+  check("ocr rejects other file types", ocrBad.status === 400);
+
   const fb = (tok, body) =>
     fetch(`${BASE}/v1/feedback`, { method: "POST", headers: { authorization: `Bearer ${tok}`, "content-type": "application/json" }, body: JSON.stringify(body) });
   check("feature request saved", (await fb(alice, { kind: "feature", title: "Dark mode", text: "Please add flashcards export" })).status === 200);

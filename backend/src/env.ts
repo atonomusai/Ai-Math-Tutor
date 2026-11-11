@@ -18,6 +18,8 @@ export interface Env {
   VOICE_DAILY_LIMIT: string;
   /** Feature requests and support messages per user per day (default 10). */
   FEEDBACK_DAILY_LIMIT?: string;
+  /** Photo-to-text reads per user per day (default 30). */
+  OCR_DAILY_LIMIT?: string;
   MAX_OUTPUT_TOKENS: string;
   MAX_INPUT_CHARS: string;
 

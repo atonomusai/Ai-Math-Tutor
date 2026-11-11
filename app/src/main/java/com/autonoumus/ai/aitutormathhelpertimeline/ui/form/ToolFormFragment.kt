@@ -1,5 +1,11 @@
 package com.autonoumus.ai.aitutormathhelpertimeline.ui.form
 
+import android.util.Base64
+import com.autonoumus.ai.aitutormathhelpertimeline.core.network.BackendApi
+import com.autonoumus.ai.aitutormathhelpertimeline.core.network.ImageDto
+import com.autonoumus.ai.aitutormathhelpertimeline.core.network.OcrRequest
+import com.autonoumus.ai.aitutormathhelpertimeline.core.util.ImageUtils
+import com.google.android.gms.tasks.Tasks
 import androidx.lifecycle.lifecycleScope
 import com.autonoumus.ai.aitutormathhelpertimeline.core.util.DocumentText
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemParamOptionBinding
@@ -44,6 +50,7 @@ import javax.inject.Inject
 class ToolFormFragment : Fragment() {
 
     @Inject lateinit var pending: PendingInput
+    @Inject lateinit var api: BackendApi
 
     private var _binding: FragmentToolFormBinding? = null
     private val binding get() = _binding!!
@@ -225,21 +232,39 @@ class ToolFormFragment : Fragment() {
         dialog.show()
     }
 
-    /** Reads the text in the photo on the phone (ML Kit) and adds it to the input. */
+    /**
+     * Reads the text in the photo: first on the phone (ML Kit, fast, Latin script), and when that
+     * finds nothing (Urdu, Arabic, Chinese, handwriting...) with the backend's Gemini OCR.
+     */
     private fun recognize(uri: Uri) {
-        val image = runCatching { InputImage.fromFilePath(requireContext(), uri) }.getOrNull() ?: return
-        TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(image)
-            .addOnSuccessListener { result ->
-                val b = _binding ?: return@addOnSuccessListener
-                val text = result.text.trim()
-                if (text.isEmpty()) {
-                    Toast.makeText(requireContext(), R.string.form_no_text_found, Toast.LENGTH_SHORT).show()
-                } else {
-                    val current = b.input.text?.toString().orEmpty()
-                    b.input.setText(if (current.isBlank()) text else "$current\n$text")
-                    b.input.setSelection(b.input.text?.length ?: 0)
-                }
+        val context = requireContext().applicationContext
+        binding.addFromPhoto.isEnabled = false
+        viewLifecycleOwner.lifecycleScope.launch {
+            val onPhone = withContext(Dispatchers.Default) {
+                runCatching {
+                    val image = InputImage.fromFilePath(context, uri)
+                    Tasks.await(TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(image)).text.trim()
+                }.getOrDefault("")
             }
+            val text = if (onPhone.length >= MIN_PHONE_TEXT) onPhone else readOnServer(context, uri) ?: onPhone
+            val b = _binding ?: return@launch
+            b.addFromPhoto.isEnabled = true
+            if (text.isBlank()) {
+                Toast.makeText(context, R.string.form_no_text_found, Toast.LENGTH_SHORT).show()
+                return@launch
+            }
+            val current = b.input.text?.toString().orEmpty()
+            b.input.setText((if (current.isBlank()) text else "$current\n$text").take(config.maxChars))
+            b.input.setSelection(b.input.text?.length ?: 0)
+        }
+    }
+
+    private suspend fun readOnServer(context: android.content.Context, uri: Uri): String? = withContext(Dispatchers.IO) {
+        runCatching {
+            val path = ImageUtils.saveForUpload(context, uri) ?: return@runCatching null
+            val bytes = File(path).readBytes()
+            api.ocr(OcrRequest(ImageDto("image/jpeg", Base64.encodeToString(bytes, Base64.NO_WRAP)))).text.trim()
+        }.getOrNull()
     }
 
     private fun generate(feature: Feature) {
@@ -261,6 +286,8 @@ class ToolFormFragment : Fragment() {
 
     private companion object {
         const val LANGUAGE_CHIPS = 7
+        /** Fewer characters than this from the phone means "try the server". */
+        const val MIN_PHONE_TEXT = 3
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

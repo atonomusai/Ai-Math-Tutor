@@ -5,7 +5,8 @@ import { BadRequest, prepare, streamAnswer } from "./chat";
 import { int, type Env } from "./env";
 import { publicFeatureList } from "./features";
 import { transcribe } from "./providers/groq";
-import { dailyLimit, resetAt, take, used } from "./usage";
+import { dailyLimit, giveBack, resetAt, take, used } from "./usage";
+import { ocrImage } from "./ocr";
 
 /**
  * AI Tutor & Math Helper backend (Cloudflare Worker).
@@ -13,6 +14,7 @@ import { dailyLimit, resetAt, take, used } from "./usage";
  *   GET  /v1/config       features, today's limit and usage
  *   POST /v1/chat         every AI feature, streamed (text/event-stream)
  *   POST /v1/transcribe   voice to text (multipart "file")
+ *   POST /v1/ocr          text in a photo, any language or handwriting ({image:{mimeType,data}})
  *   POST /v1/feedback     feature request or support message from Settings
  * Every /v1 call needs "Authorization: Bearer <Firebase ID token>".
  */
@@ -87,6 +89,28 @@ app.post("/v1/transcribe", async (c) => {
   }
   const json: any = await res.json();
   return c.json({ text: String(json?.text ?? "").trim() });
+});
+
+app.post("/v1/ocr", async (c) => {
+  const userId = c.get("userId");
+  const body: any = await c.req.json().catch(() => {
+    throw new BadRequest("body must be JSON");
+  });
+  const image = body?.image;
+  const okType = ["image/jpeg", "image/png", "image/webp"].includes(image?.mimeType);
+  if (!okType || typeof image?.data !== "string" || !image.data || image.data.length > 2_000_000) {
+    throw new BadRequest("image must be a JPEG, PNG or WebP under 1.5 MB, base64");
+  }
+  const key = `ocr:${userId}`;
+  if ((await take(c.env, key, int(c.env.OCR_DAILY_LIMIT, 30))) === null) {
+    return c.json({ error: "limit_reached", resetAt: resetAt() }, 429);
+  }
+  const text = await ocrImage(c.env, { mimeType: image.mimeType, data: image.data });
+  if (text === null) {
+    await giveBack(c.env, key);
+    return c.json({ error: "busy" }, 503);
+  }
+  return c.json({ text });
 });
 
 app.post("/v1/feedback", async (c) => {

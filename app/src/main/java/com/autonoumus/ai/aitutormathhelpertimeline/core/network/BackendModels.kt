@@ -110,3 +110,10 @@ data class FeedbackRequest(
 
 @Serializable
 data class OkResponse(val ok: Boolean = false)
+
+/** Body of POST /v1/ocr: a photo whose text the phone could not read. */
+@Serializable
+data class OcrRequest(val image: ImageDto)
+
+@Serializable
+data class OcrResponse(val text: String = "")

@@ -22,6 +22,10 @@ interface BackendApi {
         @Part("language") language: RequestBody? = null,
     ): TranscribeResponse
 
+    /** Text in a photo, any language or handwriting (Gemini). */
+    @POST("v1/ocr")
+    suspend fun ocr(@Body body: OcrRequest): OcrResponse
+
     /** Feature request or support message from Settings. */
     @POST("v1/feedback")
     suspend fun feedback(@Body body: FeedbackRequest): OkResponse

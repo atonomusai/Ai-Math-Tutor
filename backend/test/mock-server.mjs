@@ -34,6 +34,16 @@ export function startMock(port, publicJwk) {
       res.writeHead(200, { "content-type": "application/json" });
       return res.end("{}");
     }
+    const o = url.pathname.match(/^\/v1beta\/models\/(.+):generateContent$/);
+    if (o) {
+      if (decodeURIComponent(o[1]) === "gemini-busy") {
+        res.writeHead(429, { "content-type": "application/json" });
+        return res.end("{}");
+      }
+      const hasImage = !!body?.contents?.[0]?.parts?.some((p) => p.inline_data);
+      res.writeHead(200, { "content-type": "application/json" });
+      return res.end(JSON.stringify({ candidates: [{ content: { parts: [{ text: hasImage ? "سلام دنیا" : "" }] } }] }));
+    }
     const m = url.pathname.match(/^\/v1beta\/models\/(.+):streamGenerateContent$/);
     if (m) {
       const model = decodeURIComponent(m[1]);

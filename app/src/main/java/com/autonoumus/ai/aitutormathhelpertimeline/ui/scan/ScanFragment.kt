@@ -348,8 +348,10 @@ class ScanFragment : Fragment() {
             }
             delay((1200 - (System.currentTimeMillis() - started)).coerceAtLeast(0))
             if (_binding == null) return@launch
-            // Recognition failing on the phone is not a reason to stop; the AI reads the photo too.
-            if (text != null && text.isBlank()) {
+            // The phone reads Latin script only, so "no text" is trusted only for General questions.
+            // Translate (Urdu, Arabic, Chinese...) and Maths (handwriting, formulas) go to the AI,
+            // which reads any script and says when a photo is unreadable.
+            if (mode == Mode.GENERAL && text != null && text.isBlank()) {
                 hideReview()
                 showScanFailed()
             } else {
