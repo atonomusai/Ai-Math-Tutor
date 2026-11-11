@@ -25,6 +25,27 @@ object AppLanguages {
         Language("ja", "Japanese", R.drawable.img_flag_ja),
     )
 
+    /**
+     * Flag shown next to each language name in every language list: the country most associated
+     * with the language (Arabic: Saudi Arabia, Urdu: Pakistan, Hindi: India ...).
+     */
+    val FLAGS: Map<String, Int> = ALL.associate { it.name to it.flag } + mapOf(
+        "Arabic" to R.drawable.img_flag_ar,
+        "Urdu" to R.drawable.img_flag_ur,
+        "Hindi" to R.drawable.img_flag_hi,
+        "Bengali" to R.drawable.img_flag_bn,
+        "Chinese" to R.drawable.img_flag_zh,
+        "Korean" to R.drawable.img_flag_ko,
+        "Turkish" to R.drawable.img_flag_tr,
+        "Indonesian" to R.drawable.img_flag_id,
+        "Persian" to R.drawable.img_flag_fa,
+        "Dutch" to R.drawable.img_flag_nl,
+        "Polish" to R.drawable.img_flag_pl,
+        "Swedish" to R.drawable.img_flag_sv,
+        "Vietnamese" to R.drawable.img_flag_vi,
+        "Thai" to R.drawable.img_flag_th,
+    )
+
     /** The chosen language code, or the phone's language when none was chosen. */
     fun currentCode(): String =
         AppCompatDelegate.getApplicationLocales()[0]?.language ?: Locale.getDefault().language

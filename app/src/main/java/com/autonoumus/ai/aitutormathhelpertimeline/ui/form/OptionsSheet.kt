@@ -29,7 +29,7 @@ object OptionsSheet {
         onPick: (String) -> Unit,
     ) {
         // Language lists use the Figma "Select Language" sheet (flags, search pill, Done).
-        if (options.any { option -> AppLanguages.ALL.any { it.name == option } }) {
+        if (options.any { it in AppLanguages.FLAGS }) {
             ChoiceSheets.languageList(context, context.getString(R.string.scan_select_language), options, selected, onPick)
             return
         }
@@ -45,7 +45,7 @@ object OptionsSheet {
             val items = options.filter { it.contains(filter, ignoreCase = true) } +
                 if (allowOther && filter.isEmpty()) listOf(context.getString(R.string.form_other)) else emptyList()
             // Language lists use the Figma "Select Language" rows (2202:8740): flag, name, radio.
-            val flags = AppLanguages.ALL.associate { it.name to it.flag }
+            val flags = AppLanguages.FLAGS
             val languageList = options.any { it in flags }
             items.forEach { option ->
                 val row: View = if (languageList) {

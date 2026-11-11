@@ -69,7 +69,7 @@ object ChoiceSheets {
      * one, search, radio rows, Done.
      */
     fun languageList(context: Context, title: String, options: List<String>, selected: String?, onDone: (String) -> Unit) {
-        val flags = AppLanguages.ALL.associate { it.name to it.flag }
+        val flags = AppLanguages.FLAGS
         show(
             context = context,
             title = title,
