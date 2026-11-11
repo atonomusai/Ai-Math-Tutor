@@ -13,6 +13,7 @@ import android.text.Spanned
 import android.text.style.ForegroundColorSpan
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemChatAiBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemChatSuggestionBinding
+import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemChatUserBubbleBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemChatUserBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemChatWelcomeBinding
 import java.io.File
@@ -26,6 +27,8 @@ interface ChatActions {
     fun onFeedback(item: ChatItem.Ai, value: Int)
     fun onReport(item: ChatItem.Ai)
     fun onSuggestion(text: String)
+    /** Long press on an answer: Great!/Nah! and the actions menu. */
+    fun onLongPress(item: ChatItem.Ai)
 }
 
 class ChatAdapter(private val actions: ChatActions) :
@@ -33,10 +36,19 @@ class ChatAdapter(private val actions: ChatActions) :
 
     override fun getItemViewType(position: Int) = when (getItem(position)) {
         is ChatItem.Welcome -> TYPE_WELCOME
-        is ChatItem.User -> TYPE_USER
+        is ChatItem.User -> if ((getItem(position) as ChatItem.User).bubble) TYPE_BUBBLE else TYPE_USER
         is ChatItem.Ai -> TYPE_AI
         is ChatItem.Suggestion -> TYPE_SUGGESTION
     }
+
+    /** Key of the answer being read aloud; its card shows the small player. */
+    var speakingKey: String? = null
+        set(value) {
+            if (field == value) return
+            val old = field
+            field = value
+            currentList.forEachIndexed { i, item -> if (item.key == old || item.key == value) notifyItemChanged(i) }
+        }
 
     /** Long answers start folded ("See more..."); keys of the ones the student opened. */
     private val expanded = mutableSetOf<String>()
@@ -46,6 +58,7 @@ class ChatAdapter(private val actions: ChatActions) :
         return when (viewType) {
             TYPE_WELCOME -> WelcomeHolder(ItemChatWelcomeBinding.inflate(inflater, parent, false))
             TYPE_USER -> UserHolder(ItemChatUserBinding.inflate(inflater, parent, false))
+            TYPE_BUBBLE -> BubbleHolder(ItemChatUserBubbleBinding.inflate(inflater, parent, false))
             TYPE_SUGGESTION -> SuggestionHolder(ItemChatSuggestionBinding.inflate(inflater, parent, false))
             else -> AiHolder(ItemChatAiBinding.inflate(inflater, parent, false))
         }
@@ -54,13 +67,23 @@ class ChatAdapter(private val actions: ChatActions) :
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         when (val item = getItem(position)) {
             is ChatItem.Welcome -> (holder as WelcomeHolder).b.text.text = item.text
-            is ChatItem.User -> (holder as UserHolder).bind(item)
+            is ChatItem.User -> if (holder is BubbleHolder) holder.bind(item) else (holder as UserHolder).bind(item)
             is ChatItem.Ai -> (holder as AiHolder).bind(item)
             is ChatItem.Suggestion -> (holder as SuggestionHolder).b.apply {
                 text.text = MarkdownLite.render(item.text)
                 root.setOnClickListener { actions.onSuggestion(item.text) }
                 text.setOnClickListener { actions.onSuggestion(item.text) }
             }
+        }
+    }
+
+    class BubbleHolder(private val b: ItemChatUserBubbleBinding) : RecyclerView.ViewHolder(b.root) {
+        fun bind(item: ChatItem.User) {
+            b.text.text = item.text
+            b.text.isVisible = item.text.isNotBlank()
+            b.photo.isVisible = item.photoPath != null
+            b.photo.clipToOutline = true
+            item.photoPath?.let { b.photo.load(File(it)) }
         }
     }
 
@@ -94,8 +117,16 @@ class ChatAdapter(private val actions: ChatActions) :
                 item.key in expanded -> withLink(rendered, ctx.getString(R.string.chat_see_less), ctx)
                 else -> withLink(rendered.subSequence(0, foldPoint(rendered)), ctx.getString(R.string.chat_see_more), ctx)
             }
-            // Folded answers open and close on tap; others stay selectable for copying.
-            b.text.setTextIsSelectable(!foldable)
+            // Long press opens the actions menu (copy is there), so the text itself is not selectable.
+            b.text.setTextIsSelectable(false)
+            val longPress = android.view.View.OnLongClickListener {
+                if (!item.streaming && !item.error && item.text.isNotEmpty()) actions.onLongPress(item)
+                true
+            }
+            b.root.setOnLongClickListener(longPress)
+            b.text.setOnLongClickListener(longPress)
+            b.player.isVisible = item.key == speakingKey
+            b.pause.setOnClickListener { actions.onListen(item) }
             if (foldable) {
                 b.text.setOnClickListener {
                     if (!expanded.remove(item.key)) expanded.add(item.key)
@@ -140,6 +171,7 @@ class ChatAdapter(private val actions: ChatActions) :
     private companion object {
         const val FOLD_AT = 700
         const val TYPE_SUGGESTION = 3
+        const val TYPE_BUBBLE = 4
         const val TYPE_WELCOME = 0
         const val TYPE_USER = 1
         const val TYPE_AI = 2

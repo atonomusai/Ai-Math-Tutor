@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Red scanning glow that moves down the photo -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:centerColor="#CCFF3B3B"
+        android:endColor="#00FF3B3B"
+        android:startColor="#00FF3B3B" />
+</shape>

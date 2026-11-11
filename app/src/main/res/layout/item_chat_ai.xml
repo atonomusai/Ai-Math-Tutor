@@ -42,6 +42,33 @@
                 android:textSize="20sp"
                 tools:text="Translated text" />
 
+            <!-- While this answer is read aloud (Figma "Listen Message" 2183:7311) -->
+            <LinearLayout
+                android:id="@+id/player"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="72dp"
+                    android:layout_height="18dp"
+                    android:importantForAccessibility="no"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/img_voice_wave"
+                    app:tint="@color/text_selected" />
+
+                <ImageButton
+                    android:id="@+id/pause"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_circle_soft"
+                    android:contentDescription="@string/cd_pause"
+                    android:src="@drawable/ic_pause" />
+            </LinearLayout>
+
             <ImageButton
                 android:id="@+id/listen"
                 android:layout_width="36dp"

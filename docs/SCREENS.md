@@ -2,11 +2,11 @@
 
 Every frame on the Figma page "UI Screens". Status is updated as screens are built.
 
-115 of 142 frames done.
+142 of 142 frames done.
 
 | Section | Frame id | Frame | Status |
 | --- | --- | --- | --- |
-| Notification Permission | `2126:9683` | Color | To do |
+| Notification Permission | `2126:9683` | Color | Done (system dialog, Get Started) |
 | Get Started | `2126:9516` | Color | Done |
 | Onboardig 01 | `2047:8634` | Android Compact - 3885 | Done |
 | Onboardig 01 | `2047:8893` | Android Compact - 3889 | Done |
@@ -34,7 +34,7 @@ Every frame on the Figma page "UI Screens". Status is updated as screens are bui
 | Learning Assistants | `2160:4937` | Android Compact - 38960 | Done(tool_form) |
 | Learning Assistants | `2149:15608` | Android Compact - 38936 | Done(tool_form) |
 | Learning Assistants | `2160:5081` | Android Compact - 38961 | Done(tool_form) |
-| Learning Assistants | `2202:8740` | Android Compact - 39085 | To do |
+| Learning Assistants | `2202:8740` | Android Compact - 39085 | Done (language sheet) |
 | Learning Assistants | `2148:12236` | Android Compact - 38941 | Done(tool_form) |
 | Learning Assistants | `2161:5573` | Android Compact - 38962 | Done(tool_form) |
 | Learning Assistants | `2161:6449` | Android Compact - 38964 | Done(tool_form) |
@@ -45,7 +45,7 @@ Every frame on the Figma page "UI Screens". Status is updated as screens are bui
 | Language | `2165:11159` | Android Compact - 38983 | Done(tool_form) |
 | Language | `2165:11233` | Android Compact - 38984 | Done(tool_form) |
 | Language | `2165:11309` | Android Compact - 38985 | Done(tool_form) |
-| Language | `2202:9153` | Android Compact - 39086 | To do |
+| Language | `2202:9153` | Android Compact - 39086 | Done (language sheet) |
 | Language | `2165:11474` | Android Compact - 38987 | Done(tool_form) |
 | Language | `2165:11562` | Android Compact - 38988 | Done(tool_form) |
 | Language | `2165:11720` | Android Compact - 38990 | Done(tool_form) |
@@ -69,8 +69,8 @@ Every frame on the Figma page "UI Screens". Status is updated as screens are bui
 | Summarizer | `2171:9756` | Android Compact - 39021 | Done(tool_form) |
 | AI - Tutor & Maths Helper | `2190:9852` | Android Compact - 39066 | Done (Tools, dark tooltip variant) |
 | AI - Tutor & Maths Helper | `2190:9519` | Hello | Done (chat) |
-| AI - Tutor & Maths Helper | `2190:10220` | Keyboard open | To do |
-| AI - Tutor & Maths Helper | `2190:10132` | Loading answer | To do |
+| AI - Tutor & Maths Helper | `2190:10220` | Keyboard open | Done |
+| AI - Tutor & Maths Helper | `2190:10132` | Loading answer | Done |
 | Settings | `2191:10562` | Android Compact - 39067 | Done |
 | Settings | `2192:14046` | Restore Purchases | Done (loading) |
 | Settings | `2192:14720` | Restore Purchases | Done |
@@ -114,37 +114,37 @@ Every frame on the Figma page "UI Screens". Status is updated as screens are bui
 | Onboardig 2 | `2048:9638` | Android Compact - 3893 | Done |
 | Onboardig 3 | `2048:10167` | Android Compact - 3895 | Done |
 | No Connection | `2216:8516` | Android Compact - 39087 | Done (sheet) |
-| Thank you | `2181:6539` | Show this on Copy AI reply | To do |
+| Thank you | `2181:6539` | Show this on Copy AI reply | Done (review sheet) |
 | Splash Screen | `2197:8957` | Color | Done |
 | In App Purchase | `2048:10367` | Android Compact - 3894 | Done |
 | In App Purchase | `2048:10438` | Android Compact - 3895 | Done |
 | Scan & Solve | `2221:12218` | One Time Without Camera & Gallery Permission | Done (scan home) |
 | Scan & Solve | `2221:12293` | Android Compact - 39097 | Done (scan home) |
-| Scan & Solve | `2221:12371` | Android Compact - 39096 | To do |
+| Scan & Solve | `2221:12371` | Android Compact - 39096 | Done (system dialog) |
 | Scan & Solve | `2221:12449` | Android Compact - 39092 | Done (camera, Translate) |
 | Scan & Solve | `2221:12502` | Android Compact - 39093 | Done (camera, General) |
 | Scan & Solve | `2221:12555` | Android Compact - 39094 | Done (camera, Math) |
-| Translate | `2084:8218` | Android Compact - 38915 | To do |
-| Translate | `2132:10445` | Android Compact - 38930 | To do |
-| Translate | `2199:9607` | Android Compact - 39084 | To do |
-| Translate | `2185:16489` | Android Compact - 39059 | To do |
-| Translate | `2084:8854` | Android Compact - 38918 | To do |
-| Translate | `2218:9754` | Android Compact - 39088 | To do |
-| Translate | `2086:9241` | Android Compact - 38919 | To do |
-| Translate | `2094:11174` | Android Compact - 38921 | To do |
-| General | `2099:8401` | Android Compact - 38922 | To do |
-| General | `2099:8454` | Android Compact - 38923 | To do |
-| General | `2099:8506` | Android Compact - 38924 | To do |
-| General | `2099:8560` | Android Compact - 38925 | To do |
+| Translate | `2084:8218` | Android Compact - 38915 | Done |
+| Translate | `2132:10445` | Android Compact - 38930 | Done (language sheet) |
+| Translate | `2199:9607` | Android Compact - 39084 | Done (language sheet) |
+| Translate | `2185:16489` | Android Compact - 39059 | Done |
+| Translate | `2084:8854` | Android Compact - 38918 | Done (check the text) |
+| Translate | `2218:9754` | Android Compact - 39088 | Done (scanning) |
+| Translate | `2086:9241` | Android Compact - 38919 | Done (help sheet) |
+| Translate | `2094:11174` | Android Compact - 38921 | Done |
+| General | `2099:8401` | Android Compact - 38922 | Done |
+| General | `2099:8454` | Android Compact - 38923 | Done |
+| General | `2099:8506` | Android Compact - 38924 | Done |
+| General | `2099:8560` | Android Compact - 38925 | Done |
 | General | `2182:6758` | Liked chat | Done (chat) |
 | General | `2201:10095` | Dis-Like Chat | Done (chat) |
 | General | `2183:11222` | Chat saved toast | Done (chat) |
-| General | `2183:7311` | Listen Message | To do |
-| General | `2183:7675` | :issten message while scroll | To do |
-| General | `2183:10251` | Open On Chat long press | To do |
-| General | `2183:10716` | Android Compact - 39044 | To do |
+| General | `2183:7311` | Listen Message | Done (in-card player) |
+| General | `2183:7675` | :issten message while scroll | Done (in-card player) |
+| General | `2183:10251` | Open On Chat long press | Done (long-press menu) |
+| General | `2183:10716` | Android Compact - 39044 | Done (long-press menu) |
 | General | `2201:10239` | Dis-Like Chat | Done (chat) |
-| Maths | `2100:8867` | Android Compact - 38926 | To do |
-| Maths | `2100:8920` | Android Compact - 38927 | To do |
-| Maths | `2100:8972` | Android Compact - 38928 | To do |
-| Maths | `2100:9026` | Android Compact - 38929 | To do |
+| Maths | `2100:8867` | Android Compact - 38926 | Done |
+| Maths | `2100:8920` | Android Compact - 38927 | Done |
+| Maths | `2100:8972` | Android Compact - 38928 | Done |
+| Maths | `2100:9026` | Android Compact - 38929 | Done |

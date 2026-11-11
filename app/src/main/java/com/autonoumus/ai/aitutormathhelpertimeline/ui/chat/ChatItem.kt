@@ -24,6 +24,8 @@ sealed interface ChatItem {
         val fileName: String? = null,
         /** The question is shown as the card title, with no text below (Browsing, YouTube, File Upload). */
         val questionAsTitle: Boolean = false,
+        /** AI Tutor and Santa AI show the message as a right-aligned bubble. */
+        val bubble: Boolean = false,
     ) : ChatItem {
         override val key = "u$id"
     }

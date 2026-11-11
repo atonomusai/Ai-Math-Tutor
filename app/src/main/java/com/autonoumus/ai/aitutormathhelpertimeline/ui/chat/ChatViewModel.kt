@@ -138,7 +138,10 @@ class ChatViewModel @Inject constructor(
     }
 
     private fun userItem(id: Long, text: String, photo: String?, file: String?) =
-        ChatItem.User(id, if (questionAsTitle) text else userTitle, text, photo, file, questionAsTitle)
+        ChatItem.User(
+            id, if (questionAsTitle) text else userTitle, text, photo, file, questionAsTitle,
+            bubble = feature == Feature.AI_TUTOR || feature == Feature.SANTA,
+        )
 
     /** Sends a question (also used for the first question that opens the screen). */
     fun send(text: String) {

@@ -1,6 +1,10 @@
 package com.autonoumus.ai.aitutormathhelpertimeline.ui.form
 
 import android.content.Context
+import android.view.View
+import androidx.core.view.updateLayoutParams
+import com.autonoumus.ai.aitutormathhelpertimeline.core.util.AppLanguages
+import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemChoiceBinding
 import android.view.LayoutInflater
 import android.widget.EditText
 import android.widget.TextView
@@ -34,10 +38,30 @@ object OptionsSheet {
             b.options.removeAllViews()
             val items = options.filter { it.contains(filter, ignoreCase = true) } +
                 if (allowOther && filter.isEmpty()) listOf(context.getString(R.string.form_other)) else emptyList()
+            // Language lists use the Figma "Select Language" rows (2202:8740): flag, name, radio.
+            val flags = AppLanguages.ALL.associate { it.name to it.flag }
+            val languageList = options.any { it in flags }
             items.forEach { option ->
-                val row = LayoutInflater.from(context).inflate(R.layout.item_sheet_option, b.options, false) as TextView
-                row.text = option
-                row.setTextColor(context.getColor(if (option == selected) R.color.text_selected else R.color.text_title))
+                val row: View = if (languageList) {
+                    ItemChoiceBinding.inflate(LayoutInflater.from(context), b.options, false).apply {
+                        val on = option == selected
+                        val size = (36 * context.resources.displayMetrics.density).toInt()
+                        image.updateLayoutParams { width = size; height = size }
+                        image.clipToOutline = true
+                        val flag = flags[option]
+                        image.isVisible = flag != null
+                        flag?.let { image.setImageResource(it) }
+                        name.text = option
+                        name.setTextColor(context.getColor(if (on) R.color.text_selected else R.color.text_title))
+                        radio.setImageResource(if (on) R.drawable.ic_radio_on else R.drawable.ic_radio_off)
+                        root.setBackgroundResource(if (on) R.drawable.bg_choice_selected else 0)
+                    }.root
+                } else {
+                    (LayoutInflater.from(context).inflate(R.layout.item_sheet_option, b.options, false) as TextView).apply {
+                        text = option
+                        setTextColor(context.getColor(if (option == selected) R.color.text_selected else R.color.text_title))
+                    }
+                }
                 row.setOnClickListener {
                     if (allowOther && option == context.getString(R.string.form_other)) {
                         dialog.dismiss()

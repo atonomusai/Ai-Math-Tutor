@@ -286,4 +286,45 @@
         <item>Using the scanning feature to solve problems is simple:\n\n1. Tap \'Scan &amp; Solve\' in the bottom bar.\n2. Choose Translate, General or Maths.\n3. Point your camera at the question, or pick a photo from your gallery.\n4. Adjust the frame to cover the exact problem and tap the shutter.\n\nAI Tutor then reads the problem and gives you a step-by-step solution.</item>
         <item />
     </string-array>
+    <!-- Review prompt after copying an answer (Figma 2181:6539) -->
+    <string name="review_title">Thanks for using\nAI - Tutor &amp; Math\'s Helper</string>
+    <string name="review_body">Are you enjoying AI - Tutor &amp; Math\'s Helper? Please don\'t hesitate to leave a review!</string>
+    <string name="review_lets_go">Let\'s go</string>
+    <string name="review_later">Maybe later</string>
+    <!-- Scan & Solve: check, scanning, help (Figma Translate / General / Maths) -->
+    <string name="scan_check_text">Check the text</string>
+    <string name="scan_scanning">Scanning…</string>
+    <string name="scan_retake">Retake</string>
+    <string name="scan_rotate">Rotate</string>
+    <string name="scan_confirm">Use this photo</string>
+    <string name="scan_help">Help</string>
+    <string name="scan_help_body">Having trouble checking your answers? Explore guidelines for effectively asking questions.</string>
+    <string name="scan_help_tips_title">Tip for effective questions</string>
+    <string-array name="scan_tips">
+        <item>Pose just one full question at a time.</item>
+        <item>Touch the screen to focus on the question before taking a clear shot.</item>
+        <item>If the environment is too dark, consider turning on your flashlight.</item>
+        <item>Handwritten questions may not be interpreted accurately. Write clearly.</item>
+        <item>Make certain the question is upright and unblurred.</item>
+    </string-array>
+    <string name="scan_failed_title">Unable to detect the content</string>
+    <string name="scan_failed_body">Please try retaking the photo.</string>
+    <string name="scan_retake_photo">Retake photo</string>
+    <string name="scan_need_help">Need help?</string>
+    <string name="scan_select_language">Select Language</string>
+    <!-- Long-press menu on an answer -->
+    <string name="msg_great">Great!</string>
+    <string name="msg_nah">Nah!</string>
+    <string name="msg_copy">Copy message</string>
+    <string name="msg_share">Share message</string>
+    <string name="msg_export">Export message</string>
+    <string name="msg_regenerate">Regenerate</string>
+    <string name="msg_listen">Listen message</string>
+    <string name="msg_longer">Make it longer</string>
+    <string name="msg_shorter">Make it shorter</string>
+    <string name="msg_report">Report AI</string>
+    <string name="msg_prompt_longer">Make your last answer longer, with more detail and examples.</string>
+    <string name="msg_prompt_shorter">Make your last answer shorter, keeping only the key points.</string>
+    <string name="msg_exported">Saved</string>
+    <string name="cd_pause">Pause</string>
 </resources>

@@ -1,5 +1,23 @@
 package com.autonoumus.ai.aitutormathhelpertimeline.ui.scan
 
+import android.graphics.BitmapFactory
+import android.graphics.Color
+import android.graphics.Paint
+import android.widget.FrameLayout
+import androidx.activity.OnBackPressedCallback
+import androidx.core.view.updateLayoutParams
+import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemScanTipBinding
+import com.autonoumus.ai.aitutormathhelpertimeline.databinding.SheetScanFailedBinding
+import com.autonoumus.ai.aitutormathhelpertimeline.databinding.SheetScanHelpBinding
+import com.autonoumus.ai.aitutormathhelpertimeline.ui.form.OptionsSheet
+import com.autonoumus.ai.aitutormathhelpertimeline.ui.form.ToolConfigs
+import com.google.android.gms.tasks.Tasks
+import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.text.TextRecognition
+import com.google.mlkit.vision.text.latin.TextRecognizerOptions
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import android.Manifest
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
@@ -49,10 +67,11 @@ class ScanFragment : Fragment() {
         @StringRes val hint: Int,
         @DrawableRes val shutter: Int,
         @DrawableRes val icon: Int,
+        @StringRes val title: Int,
     ) {
-        TRANSLATE(Feature.SCAN_TRANSLATE, 0, R.drawable.bg_shutter_translate, R.drawable.ic_mode_translate),
-        GENERAL(Feature.SCAN_GENERAL, R.string.scan_hint_general, R.drawable.bg_shutter_general, R.drawable.ic_mode_general),
-        MATH(Feature.SCAN_MATH, R.string.scan_hint_math, R.drawable.bg_shutter_math, R.drawable.ic_mode_math),
+        TRANSLATE(Feature.SCAN_TRANSLATE, 0, R.drawable.bg_shutter_translate, R.drawable.ic_mode_translate, R.string.scan_mode_translate),
+        GENERAL(Feature.SCAN_GENERAL, R.string.scan_hint_general, R.drawable.bg_shutter_general, R.drawable.ic_mode_general, R.string.scan_mode_general),
+        MATH(Feature.SCAN_MATH, R.string.scan_hint_math, R.drawable.bg_shutter_math, R.drawable.ic_mode_math, R.string.scan_mode_math),
     }
 
     private var _binding: FragmentScanBinding? = null
@@ -70,7 +89,7 @@ class ScanFragment : Fragment() {
         if (uri != null) {
             viewLifecycleOwner.lifecycleScope.launch {
                 val path = withContext(Dispatchers.IO) { ImageUtils.saveForUpload(requireContext(), uri) }
-                if (path != null) openAnswer(path)
+                if (path != null) showReview(path)
             }
         }
     }
@@ -107,6 +126,12 @@ class ScanFragment : Fragment() {
         binding.shutter.setOnClickListener { capture() }
         binding.gallery.setOnClickListener { pickGallery() }
         binding.flash.setOnClickListener { cycleFlash() }
+        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, closeReview)
+        binding.reviewBack.setOnClickListener { hideReview() }
+        binding.retake.setOnClickListener { hideReview() }
+        binding.rotate.setOnClickListener { rotateReview() }
+        binding.confirm.setOnClickListener { confirmReview() }
+        binding.reviewHelp.setOnClickListener { showHelp() }
 
         binding.homeCamera.setOnClickListener { cameraPermission.launch(Manifest.permission.CAMERA) }
         binding.homeGallery.setOnClickListener { pickGallery() }
@@ -182,18 +207,19 @@ class ScanFragment : Fragment() {
         }
     }
 
+    /** "Select Language" sheet with flags and search (Figma 2132:10445). */
     private fun pickLanguage() {
-        val languages = arrayOf(
-            "English", "Urdu", "Arabic", "Hindi", "Spanish", "French", "German", "Chinese", "Japanese",
-            "Korean", "Turkish", "Russian", "Portuguese", "Italian", "Indonesian", "Bengali", "Persian",
-        )
-        AlertDialog.Builder(requireContext())
-            .setTitle(R.string.scan_target_language)
-            .setItems(languages) { _, which ->
-                targetLanguage = languages[which]
-                binding.hintText.text = languageLabel()
-            }
-            .show()
+        OptionsSheet.show(
+            context = requireContext(),
+            title = getString(R.string.scan_select_language),
+            options = ToolConfigs.LANGUAGES,
+            selected = targetLanguage,
+            searchable = true,
+            allowOther = false,
+        ) {
+            targetLanguage = it
+            _binding?.hintText?.text = languageLabel()
+        }
     }
 
     private fun cycleFlash() {
@@ -221,7 +247,7 @@ class ScanFragment : Fragment() {
                 viewLifecycleOwner.lifecycleScope.launch {
                     val path = withContext(Dispatchers.Default) { cropToFrame(bitmap, rotation) }
                     _binding?.shutter?.isEnabled = true
-                    openAnswer(path)
+                    showReview(path)
                 }
             }
 
@@ -247,6 +273,120 @@ class ScanFragment : Fragment() {
         val height = (frame.height() / scale).toInt().coerceIn(1, rotated.height - top)
         val cropped = Bitmap.createBitmap(rotated, left, top, width, height)
         return ImageUtils.saveBitmap(requireContext(), cropped)
+    }
+
+    // --- Check the text, Scanning..., Unable to detect ---
+
+    private var reviewPath: String? = null
+    private var scanJob: Job? = null
+    private val closeReview = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() = hideReview()
+    }
+
+    /** "Check the text" (Figma 2084:8854): the cropped photo with Retake, confirm and Rotate. */
+    private fun showReview(path: String) {
+        val b = _binding ?: return
+        reviewPath = path
+        closeReview.isEnabled = true
+        b.reviewGroup.isVisible = true
+        b.reviewTitle.setText(mode.title)
+        b.reviewPill.setText(R.string.scan_check_text)
+        b.reviewPill.setBackgroundResource(R.drawable.bg_toast)
+        b.reviewActions.isVisible = true
+        b.scanLine.isVisible = false
+        // Same place and size as the yellow frame on the camera.
+        val frame = b.overlay.frame
+        if (frame.width() > 0) {
+            b.reviewFrame.updateLayoutParams<FrameLayout.LayoutParams> {
+                width = frame.width().toInt()
+                height = frame.height().toInt()
+                topMargin = frame.top.toInt()
+            }
+        }
+        b.reviewImage.setImageBitmap(BitmapFactory.decodeFile(path))
+    }
+
+    private fun hideReview() {
+        scanJob?.cancel()
+        closeReview.isEnabled = false
+        _binding?.reviewGroup?.isVisible = false
+        _binding?.scanLine?.animate()?.cancel()
+    }
+
+    private fun rotateReview() {
+        val path = reviewPath ?: return
+        viewLifecycleOwner.lifecycleScope.launch {
+            val rotated = withContext(Dispatchers.Default) {
+                BitmapFactory.decodeFile(path)?.let { ImageUtils.saveBitmap(requireContext(), it, rotation = 90f) }
+            } ?: return@launch
+            showReview(rotated)
+        }
+    }
+
+    /** "Scanning..." (Figma 2218:9754): checks there is readable text before asking the AI. */
+    private fun confirmReview() {
+        val path = reviewPath ?: return
+        val b = _binding ?: return
+        b.reviewPill.setText(R.string.scan_scanning)
+        b.reviewPill.setBackgroundResource(R.drawable.bg_toast_red)
+        b.reviewActions.isVisible = false
+        b.scanLine.isVisible = true
+        b.scanLine.translationY = 0f
+        b.scanLine.animate().translationY(b.reviewFrame.height.toFloat() - b.scanLine.height)
+            .setDuration(900).withEndAction { _binding?.scanLine?.translationY = 0f }.start()
+
+        scanJob = viewLifecycleOwner.lifecycleScope.launch {
+            val started = System.currentTimeMillis()
+            val text = withContext(Dispatchers.Default) {
+                runCatching {
+                    val bitmap = BitmapFactory.decodeFile(path)
+                    val result = Tasks.await(
+                        TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(InputImage.fromBitmap(bitmap, 0)),
+                    )
+                    result.text
+                }.getOrNull()
+            }
+            delay((1200 - (System.currentTimeMillis() - started)).coerceAtLeast(0))
+            if (_binding == null) return@launch
+            // Recognition failing on the phone is not a reason to stop; the AI reads the photo too.
+            if (text != null && text.isBlank()) {
+                hideReview()
+                showScanFailed()
+            } else {
+                hideReview()
+                openAnswer(path)
+            }
+        }
+    }
+
+    /** "Unable to detect the content" (Figma 2185:16489). */
+    private fun showScanFailed() {
+        val dialog = BottomSheetDialog(requireContext())
+        val sheet = SheetScanFailedBinding.inflate(layoutInflater)
+        dialog.setContentView(sheet.root)
+        (sheet.root.parent as? View)?.setBackgroundColor(Color.TRANSPARENT)
+        sheet.retakePhoto.setOnClickListener { dialog.dismiss() }
+        sheet.needHelp.paintFlags = sheet.needHelp.paintFlags or Paint.UNDERLINE_TEXT_FLAG
+        sheet.needHelp.setOnClickListener {
+            dialog.dismiss()
+            showHelp()
+        }
+        dialog.show()
+    }
+
+    /** Help: tips for effective questions (Figma 2086:9241). */
+    private fun showHelp() {
+        val dialog = BottomSheetDialog(requireContext())
+        val sheet = SheetScanHelpBinding.inflate(layoutInflater)
+        dialog.setContentView(sheet.root)
+        (sheet.root.parent as? View)?.setBackgroundColor(Color.TRANSPARENT)
+        resources.getStringArray(R.array.scan_tips).forEachIndexed { i, tip ->
+            val row = ItemScanTipBinding.inflate(layoutInflater, sheet.tips, false)
+            row.number.text = (i + 1).toString()
+            row.text.text = tip
+            sheet.tips.addView(row.root)
+        }
+        dialog.show()
     }
 
     private fun openAnswer(path: String) {

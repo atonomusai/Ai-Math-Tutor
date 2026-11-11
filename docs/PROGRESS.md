@@ -1,6 +1,6 @@
 # AI Tutor & Math Helper: progress
 
-Last updated: 10 Nov 2026. Project: `D:\Client\Aitutormathhelpertimeline` (git). Design: Figma file
+Last updated: 11 Nov 2026. Project: `D:\Client\Aitutormathhelpertimeline` (git). Design: Figma file
 `1l0QY7UPrtk3uLw0QbuHn5` ("AI – Tutor – Maths Helper"), page "UI Screens" (`0:1`), components page `24:850`.
 
 ## Decisions (fixed)
@@ -29,18 +29,25 @@ Last updated: 10 Nov 2026. Project: `D:\Client\Aitutormathhelpertimeline` (git).
 | Backend | Worker: `/v1/chat` (streamed, all 14 AI features), `/v1/config`, `/v1/transcribe`; Gemini → Groq fallback; Tavily search; Firebase token check; daily limits in D1; 30-check local test passes | `backend/` |
 | App ↔ backend | `AiChatClient` (streamed answers as a Flow), `BackendApi`, auth interceptor | `core/network/` |
 | Docs | API keys and accounts setup (Claude doc), cost plan, 40-day timeline PDF | `docs/` |
+| Screens | All 142 Figma frames built (see `docs/SCREENS.md`) | `ui/` |
+| Screen | AI Tutor chat, tool chats, Scan results: streaming answers, See more/less, Explain it, Similar Question, long-press menu, read aloud with player | `ui/chat/` |
+| Screen | Scan & Solve: camera, gallery, Check the text, Rotate, Scanning..., Unable to detect, Help tips, Select Language | `ui/scan/` |
+| Screen | Six AI tool forms (chips, Advance Parameters, text from photo) | `ui/form/` |
+| Screen | Browsing Chat, YouTube Summary, File Upload start sheet (PDF/Word/text read on the phone), Santa AI, Listen Your Text | `ui/prompt/`, `ui/listen/`, `core/util/DocumentText.kt` |
+| Screen | History, Bookmarks, Elite Tools sheet, No Connection sheet, review sheet | `ui/history/`, `ui/common/Sheets.kt` |
+| Screen | Settings: Change Voice, Change Language, Request Feature, E-mail Support FAQ, Restore Purchases, Promo code (Play redeem), Delete Your Data, Cancel Subscription | `ui/settings/` |
+| Backend | `/v1/feedback` (Request Feature, support messages) into D1 `feedback`; 35-check test passes | `backend/` |
 
 ## Still to do
 
-- Screens from Figma: Scan & Solve camera + crop + result, AI Tutor chat, tool form screens
-  (Learning Assistant, Content Generator, Language, Essay Helper, Summarizer, Code Enhancer),
-  Browsing Chat, Listen Your Text, YouTube Summary, Santa AI, file upload, History, Bookmarks,
-  Settings, Elite Tools sheet, Notification permission, dialogs.
-- Hook screens to the backend (`AiChatClient`), save chats in Room.
+- Build in Android Studio and fix any compile errors (all code was written without a local Gradle build).
+- Google Play Billing on the Purchase screen; the backend `entitlements` table then marks PRO users
+  (Restore Purchases already reads `pro` from `/v1/config`).
 - Firebase: add `google-services.json`, switch `AuthModule` to a Firebase token provider, enable the
   Firebase lines in `app/build.gradle.kts`.
-- Deploy the backend (steps in `backend/README.md`) once the Gemini, Groq and Tavily keys exist.
-- Build in Android Studio and fix any compile errors (code was written without a local Gradle build).
+- Deploy the backend (steps in `backend/README.md`, includes migration 0002) once the Gemini, Groq and Tavily keys exist.
+- Real links for Privacy Policy, Terms and Community Guidelines (`privacy_url`, `terms_url`, `guidelines_url` in strings.xml).
+- Translations for the 8 app languages (only English text exists; the AI already replies in the chosen language).
 
 ## Figma access
 

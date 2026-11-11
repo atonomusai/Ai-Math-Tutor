@@ -26,6 +26,10 @@ import com.autonoumus.ai.aitutormathhelpertimeline.core.model.Feature
 import com.autonoumus.ai.aitutormathhelpertimeline.core.model.FeatureGroup
 import com.autonoumus.ai.aitutormathhelpertimeline.core.util.ImageUtils
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.FragmentChatBinding
+import com.autonoumus.ai.aitutormathhelpertimeline.databinding.SheetReviewBinding
+import com.autonoumus.ai.aitutormathhelpertimeline.databinding.SheetMessageActionsBinding
+import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemMessageActionBinding
+import kotlinx.coroutines.flow.first
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -152,7 +156,7 @@ class ChatFragment : Fragment(), ChatActions {
     private fun updateFollowUpChips(list: List<ChatItem>) {
         val feature = viewModel.feature
         val followUps = feature == Feature.BROWSING || feature == Feature.YOUTUBE ||
-            feature == Feature.FILE_UPLOAD || feature.group == FeatureGroup.AI_TOOLS
+            feature == Feature.FILE_UPLOAD || feature.group == FeatureGroup.AI_TOOLS || feature.group == FeatureGroup.SCAN
         val last = list.lastOrNull()
         val show = followUps && last is ChatItem.Ai && !last.streaming && !last.error
         binding.chipExplain.isVisible = show
@@ -163,13 +167,19 @@ class ChatFragment : Fragment(), ChatActions {
     private fun updateActionButton() {
         val hasText = !binding.input.text.isNullOrBlank()
         binding.action.setImageResource(if (hasText) R.drawable.ic_send_black else R.drawable.ic_mic_black)
-        // Santa AI's send button is a red pill (Figma 2183:11900).
-        if (viewModel.feature == Feature.SANTA) {
-            val density = resources.displayMetrics.density
-            binding.action.layoutParams = binding.action.layoutParams.apply { width = ((if (hasText) 68 else 40) * density).toInt() }
-            binding.action.setBackgroundResource(if (hasText) R.drawable.bg_send_santa else R.drawable.bg_circle_white)
-            if (hasText) binding.action.setColorFilter(requireContext().getColor(R.color.white)) else binding.action.clearColorFilter()
-        }
+        // While typing the send button becomes a wide pill: brand green (Figma 2190:10220),
+        // red for Santa AI (2183:11900).
+        val santa = viewModel.feature == Feature.SANTA
+        val density = resources.displayMetrics.density
+        binding.action.layoutParams = binding.action.layoutParams.apply { width = ((if (hasText) 68 else 40) * density).toInt() }
+        binding.action.setBackgroundResource(
+            when {
+                !hasText -> R.drawable.bg_circle_white
+                santa -> R.drawable.bg_send_santa
+                else -> R.drawable.bg_send_brand
+            },
+        )
+        if (hasText && santa) binding.action.setColorFilter(requireContext().getColor(R.color.white)) else binding.action.clearColorFilter()
         binding.action.contentDescription = getString(if (hasText) R.string.cd_send else R.string.cd_mic)
     }
 
@@ -181,18 +191,99 @@ class ChatFragment : Fragment(), ChatActions {
 
     // --- answer actions ---
 
+    /** Reads an answer aloud; tapping again (or Pause) stops it. The card shows a small player meanwhile. */
     override fun onListen(item: ChatItem.Ai) {
         val text = MarkdownLite.render(item.text).toString()
         val engine = tts
+        if (engine != null && adapter.speakingKey == item.key) {
+            engine.stop()
+            adapter.speakingKey = null
+            return
+        }
+        fun speak(e: TextToSpeech) {
+            Voices.apply(e, voiceId)
+            // Long answers are split into pieces the engine accepts.
+            val pieces = text.chunked(TextToSpeech.getMaxSpeechInputLength() - 1)
+            pieces.forEachIndexed { i, piece ->
+                val id = if (i == pieces.lastIndex) "${item.key}|end" else "${item.key}|$i"
+                e.speak(piece, if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, id)
+            }
+            adapter.speakingKey = item.key
+        }
         if (engine == null) {
             tts = TextToSpeech(requireContext()) { status ->
-                if (status == TextToSpeech.SUCCESS) tts?.let { Voices.apply(it, voiceId); it.speak(text, TextToSpeech.QUEUE_FLUSH, null, "answer") }
+                val created = tts ?: return@TextToSpeech
+                if (status != TextToSpeech.SUCCESS) return@TextToSpeech
+                created.setOnUtteranceProgressListener(object : android.speech.tts.UtteranceProgressListener() {
+                    override fun onStart(utteranceId: String?) = Unit
+                    override fun onDone(utteranceId: String?) {
+                        if (utteranceId?.endsWith("|end") == true) activity?.runOnUiThread { if (_binding != null) adapter.speakingKey = null }
+                    }
+                    @Deprecated("Deprecated in Java")
+                    override fun onError(utteranceId: String?) {
+                        activity?.runOnUiThread { if (_binding != null) adapter.speakingKey = null }
+                    }
+                })
+                speak(created)
             }
-        } else if (engine.isSpeaking) {
-            engine.stop()
         } else {
-            Voices.apply(engine, voiceId)
-            engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "answer")
+            speak(engine)
+        }
+    }
+
+    /** Long-press menu (Figma 2183:10251). */
+    override fun onLongPress(item: ChatItem.Ai) {
+        val context = requireContext()
+        val dialog = com.google.android.material.bottomsheet.BottomSheetDialog(context)
+        val sheet = SheetMessageActionsBinding.inflate(layoutInflater)
+        dialog.setContentView(sheet.root)
+        (sheet.root.parent as? View)?.setBackgroundColor(android.graphics.Color.TRANSPARENT)
+        fun paintFeedback(value: Int) {
+            sheet.great.setBackgroundResource(if (value == 1) R.drawable.bg_choice_selected else R.drawable.bg_round_12)
+            sheet.greatIcon.setImageResource(if (value == 1) R.drawable.ic_action_like_on else R.drawable.ic_action_like)
+            sheet.greatText.setTextColor(context.getColor(if (value == 1) R.color.text_selected else R.color.text_title))
+            sheet.nah.setBackgroundResource(if (value == -1) R.drawable.bg_choice_selected else R.drawable.bg_round_12)
+            sheet.nahIcon.setImageResource(if (value == -1) R.drawable.ic_action_dislike_on else R.drawable.ic_action_dislike)
+            sheet.nahText.setTextColor(context.getColor(if (value == -1) R.color.text_selected else R.color.text_title))
+        }
+        paintFeedback(item.feedback)
+        sheet.great.setOnClickListener { paintFeedback(1); onFeedback(item, 1); dialog.dismiss() }
+        sheet.nah.setOnClickListener { paintFeedback(-1); onFeedback(item, -1); dialog.dismiss() }
+        val rows = listOf(
+            Triple(R.drawable.ic_action_copy, R.string.msg_copy) { onCopy(item) },
+            Triple(R.drawable.ic_action_forward, R.string.msg_share) { onForward(item) },
+            Triple(R.drawable.ic_set_file, R.string.msg_export) {
+                pendingExport = MarkdownLite.render(item.text).toString()
+                exportAnswer.launch("${viewModel.feature.title.replace(' ', '_')}_answer.txt")
+            },
+            Triple(R.drawable.ic_action_reload, R.string.msg_regenerate) { onRegenerate(item) },
+            Triple(R.drawable.ic_volume, R.string.msg_listen) { onListen(item) },
+            Triple(R.drawable.ic_longer, R.string.msg_longer) { viewModel.send(getString(R.string.msg_prompt_longer)) },
+            Triple(R.drawable.ic_shorter, R.string.msg_shorter) { viewModel.send(getString(R.string.msg_prompt_shorter)) },
+            Triple(R.drawable.ic_action_flag, R.string.msg_report) { onReport(item) },
+        )
+        // Regenerate only applies to the latest answer.
+        rows.filter { it.second != R.string.msg_regenerate || item.isLast }.forEach { (icon, label, action) ->
+            val row = ItemMessageActionBinding.inflate(layoutInflater, sheet.actions, false)
+            row.icon.setImageResource(icon)
+            row.label.setText(label)
+            row.root.setOnClickListener {
+                dialog.dismiss()
+                action()
+            }
+            sheet.actions.addView(row.root)
+        }
+        dialog.show()
+    }
+
+    private var pendingExport: String? = null
+    private val exportAnswer = registerForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
+        val text = pendingExport ?: return@registerForActivityResult
+        pendingExport = null
+        if (uri != null) {
+            runCatching {
+                requireContext().contentResolver.openOutputStream(uri)?.use { it.write(text.toByteArray()) }
+            }.onSuccess { showToast(getString(R.string.msg_exported)) }
         }
     }
 
@@ -202,6 +293,29 @@ class ChatFragment : Fragment(), ChatActions {
         val clipboard = requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         clipboard.setPrimaryClip(ClipData.newPlainText("answer", MarkdownLite.render(item.text).toString()))
         showToast(getString(R.string.chat_copied))
+        askForReviewOnce()
+    }
+
+    /** "Thanks for using" sheet (Figma 2181:6539), shown the first time an answer is copied. */
+    private fun askForReviewOnce() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            if (preferences.reviewAsked.first()) return@launch
+            preferences.setReviewAsked()
+            val context = context ?: return@launch
+            val dialog = com.google.android.material.bottomsheet.BottomSheetDialog(context)
+            val b = SheetReviewBinding.inflate(layoutInflater)
+            dialog.setContentView(b.root)
+            (b.root.parent as? View)?.setBackgroundColor(android.graphics.Color.TRANSPARENT)
+            b.letsGo.setOnClickListener {
+                dialog.dismiss()
+                val id = context.packageName
+                runCatching { startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("market://details?id=$id"))) }
+                    .onFailure { runCatching { startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://play.google.com/store/apps/details?id=$id"))) } }
+            }
+            b.later.paintFlags = b.later.paintFlags or android.graphics.Paint.UNDERLINE_TEXT_FLAG
+            b.later.setOnClickListener { dialog.dismiss() }
+            dialog.show()
+        }
     }
 
     override fun onRegenerate(item: ChatItem.Ai) = viewModel.regenerate(item)
