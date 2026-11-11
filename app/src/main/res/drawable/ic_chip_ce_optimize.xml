@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- chip icon ce_optimize (tinted in code) (from Figma) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <group>
+        <path
+            android:pathData="M4.69667 16.1367C3.64778 15.0878 2.93349 13.7514 2.6441 12.2965C2.35472 10.8417 2.50325 9.33369 3.07091 7.96325C3.63857 6.59281 4.59987 5.42148 5.83323 4.59737C7.0666 3.77326 8.51664 3.3334 10 3.3334C11.4834 3.3334 12.9334 3.77326 14.1668 4.59737C15.4001 5.42148 16.3614 6.59281 16.9291 7.96325C17.4967 9.33369 17.6453 10.8417 17.3559 12.2965C17.0665 13.7514 16.3522 15.0878 15.3033 16.1367"
+            android:strokeColor="#FF88898D"
+            android:strokeWidth="1.25"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M13.3333 7.5L10 10.8333"
+            android:strokeColor="#FF88898D"
+            android:strokeWidth="1.25"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

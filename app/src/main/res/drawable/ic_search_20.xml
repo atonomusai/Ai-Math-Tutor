@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- search (same stroke style as the Figma icons) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <path
+        android:pathData="M14.583,14.583L18.333,18.333M16.667,9.167A7.5,7.5 0 1,0 1.667,9.167A7.5,7.5 0 1,0 16.667,9.167Z"
+        android:strokeColor="#FF88898D"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.5" />
+</vector>

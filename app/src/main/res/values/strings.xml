@@ -124,4 +124,22 @@
     <string name="scan_target_language">Target language:</string>
     <string name="cd_shutter">Take photo</string>
     <string name="cd_flash">Flash</string>
+    <!-- Tool forms (Figma: Learning Assistants, Content Generator, Language, Essay Helper, Summarizer, Code Enhancer) -->
+    <string name="form_question">Question:</string>
+    <string name="form_topic">Topic:</string>
+    <string name="form_text">Text:</string>
+    <string name="form_hint_ask">Ask anything</string>
+    <string name="form_hint_explain">Explain concept</string>
+    <string name="form_hint_write">Write here</string>
+    <string name="form_advance">Advance Parameters</string>
+    <string name="form_generate">Generate</string>
+    <string name="form_counter">%1$d/%2$d</string>
+    <string name="form_scan_photo">Scan photo</string>
+    <string name="form_take_photo">Take a photo</string>
+    <string name="form_photo_library">Photo library</string>
+    <string name="form_search">Search</string>
+    <string name="form_other">Other</string>
+    <string name="form_other_hint">Type your own</string>
+    <string name="form_no_text_found">No text found in the photo</string>
+    <string name="cd_add_text_from_photo">Add text from a photo</string>
 </resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- add-01 (input card) (from Figma) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="18dp"
+    android:height="18dp"
+    android:viewportWidth="18"
+    android:viewportHeight="18">
+    <group
+        android:translateX="2.4375"
+        android:translateY="2.4375">
+        <path
+            android:pathData="M6.5625 0.5625V12.5625"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.125"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M0.5625 6.5625H12.5625"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.125"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

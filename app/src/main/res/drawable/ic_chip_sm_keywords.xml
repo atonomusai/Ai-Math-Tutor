@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- chip icon sm_keywords (tinted in code) (from Figma) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <group
+        android:translateX="1.4582"
+        android:translateY="1.4583">
+        <path
+            android:pathData="M0.625115 5.36399C0.711833 3.61422 0.971253 2.52328 1.74732 1.74722C2.52338 0.971153 3.61432 0.711732 5.36409 0.625014M16.4584 5.36399C16.3717 3.61422 16.1123 2.52328 15.3362 1.74722C14.5602 0.971153 13.4692 0.711732 11.7195 0.625014M11.7195 16.4583C13.4692 16.3716 14.5602 16.1122 15.3362 15.3361C16.1123 14.5601 16.3717 13.4691 16.4584 11.7194M5.36408 16.4583C3.61432 16.3716 2.52338 16.1122 1.74732 15.3361C0.971253 14.5601 0.711833 13.4691 0.625115 11.7194"
+            android:strokeColor="#FF88898D"
+            android:strokeWidth="1.25"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M0.625 8.54168H16.4583"
+            android:strokeColor="#FF88898D"
+            android:strokeWidth="1.25"
+            android:strokeLineCap="round" />
+    </group>
+</vector>

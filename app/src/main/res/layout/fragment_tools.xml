@@ -290,7 +290,7 @@
     <!-- Fades the list out behind the bottom bar -->
     <View
         android:layout_width="0dp"
-        android:layout_height="120dp"
+        android:layout_height="171dp"
         android:background="@drawable/bg_bottom_fade"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

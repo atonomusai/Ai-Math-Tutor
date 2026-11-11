@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- chip icon eh_simplify (tinted in code) (from Figma) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <group
+        android:translateX="1.128"
+        android:translateY="3.5416">
+        <path
+            android:pathData="M0.625 5.625H2.25496C4.13484 5.625 5.65879 7.11738 5.65879 8.95833V10.6954C5.65879 11.577 6.38858 12.2917 7.28883 12.2917C8.18907 12.2917 8.91887 11.577 8.91887 10.6954V2.26286C8.91887 1.35829 9.66767 0.625 10.5914 0.625C11.5151 0.625 12.2639 1.35829 12.2639 2.26286V3.95833C12.2639 5.79928 13.7878 7.29167 15.6677 7.29167H16.875"
+            android:strokeColor="#FF88898D"
+            android:strokeWidth="1.25"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M15.625 8.95833L16.7024 7.88092C16.9802 7.60314 17.1191 7.46426 17.1191 7.29167C17.1191 7.11908 16.9802 6.98019 16.7024 6.70241L15.625 5.625"
+            android:strokeColor="#FF88898D"
+            android:strokeWidth="1.25"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- chip icon eh_expand (tinted in code) (from Figma) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <group
+        android:translateX="1.875"
+        android:translateY="1.875">
+        <path
+            android:pathData="M9.79166 6.45841L15.2083 1.04174M15.5426 4.79171L15.6207 1.47795C15.6302 1.07671 15.6349 0.876081 15.5118 0.750563C15.3888 0.625045 15.1873 0.625045 14.7845 0.625045H11.4583"
+            android:strokeColor="#FF88898D"
+            android:strokeWidth="1.25"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M6.45833 6.45841L1.04166 1.04174M4.7917 0.625015H1.45837C1.06553 0.625015 0.86911 0.625015 0.747071 0.747054C0.625032 0.869093 0.625032 1.06551 0.625032 1.45835V4.79168"
+            android:strokeColor="#FF88898D"
+            android:strokeWidth="1.25"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M6.45833 9.79174L1.04166 15.2084M0.625015 11.4584V14.7917C0.625015 15.1845 0.625015 15.381 0.747054 15.503C0.869093 15.625 1.06551 15.625 1.45835 15.625H4.79168"
+            android:strokeColor="#FF88898D"
+            android:strokeWidth="1.25"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M9.79166 9.79174L15.2083 15.2084M11.4584 15.625H14.7917C15.1845 15.625 15.381 15.625 15.503 15.503C15.625 15.3809 15.625 15.1845 15.625 14.7917V11.4583"
+            android:strokeColor="#FF88898D"
+            android:strokeWidth="1.25"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

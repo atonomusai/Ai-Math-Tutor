@@ -128,6 +128,7 @@ Quote short parts of the document where useful. If the answer is not in the docu
       blog: "Write a blog post with a catchy title, short sections with subheadings, and a closing line.",
       story: "Write a short story with a title, a clear beginning, middle and end.",
       email: "Write an email with a subject line, greeting, body and sign-off.",
+      script: "Write a script (video, play or presentation) with a title, scene or section headings, and speaker lines.",
       social_post: "Write a short social media post with a hook and up to 3 hashtags.",
     },
   },
@@ -153,6 +154,10 @@ Quote short parts of the document where useful. If the answer is not in the docu
         "Improve the essay's clarity, flow and vocabulary while keeping its meaning and the student's voice. Give the improved essay, then 3-5 bullet points on what changed.",
       paraphrase:
         "Rewrite the text in different words with the same meaning, so it reads naturally. Output only the paraphrased text.",
+      simplify: "Rewrite the text in simpler words and shorter sentences so a younger student understands it. Keep the meaning.",
+      continue: "Continue writing the text in the same voice and style, adding two or three paragraphs that follow on naturally. Output only the new part.",
+      shorten: "Make the text about half as long while keeping its key points and voice. Output only the shortened text.",
+      expand: "Expand the text with more detail, examples and explanation, about twice as long, keeping its voice. Output only the expanded text.",
       outline: "Make a clear outline for an essay on the topic: thesis, main points with supporting ideas, conclusion.",
     },
   },

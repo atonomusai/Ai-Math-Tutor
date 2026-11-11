@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- arrow-down (parameter value) (from Figma) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <group>
+        <path
+            android:pathData="M4.81509 7.77177L9.75758 13.6139C9.87023 13.747 9.92655 13.8136 10.0003 13.8136C10.074 13.8136 10.1303 13.747 10.243 13.6139L15.1855 7.77177"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.25"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

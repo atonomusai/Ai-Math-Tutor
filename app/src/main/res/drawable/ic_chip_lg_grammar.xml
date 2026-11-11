@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- chip icon lg_grammar (tinted in code) (from Figma) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <group
+        android:translateX="1.8749"
+        android:translateY="1.0417">
+        <path
+            android:pathData="M8.95833 13.9584C8.95833 13.9584 9.79167 13.9584 10.625 15.625C10.625 15.625 13.2721 11.4584 15.625 10.625"
+            android:strokeColor="#FFD4EA00"
+            android:strokeWidth="1.25"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M7.29167 17.2917H7.06439C4.34672 17.2917 2.98789 17.2917 2.04423 16.6268C1.77385 16.4363 1.53382 16.2104 1.33142 15.956C0.625 15.0678 0.625 13.7889 0.625 11.2311V9.10989C0.625 6.64058 0.625 5.40592 1.01578 4.41983C1.64401 2.83456 2.97261 1.58411 4.65697 0.992832C5.70469 0.625038 7.01651 0.625038 9.64015 0.625038C11.1394 0.625038 11.889 0.625038 12.4877 0.835205C13.4502 1.17308 14.2094 1.88762 14.5684 2.79349C14.7917 3.35697 14.7917 4.06249 14.7917 5.47352V7.2917"
+            android:strokeColor="#FFD4EA00"
+            android:strokeWidth="1.25"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M0.625 8.95837C0.625 7.42425 1.86865 6.18059 3.40278 6.18059C3.9576 6.18059 4.6117 6.27781 5.15114 6.13327C5.63043 6.00484 6.0048 5.63047 6.13323 5.15118C6.27777 4.61174 6.18056 3.95764 6.18056 3.40282C6.18056 1.86869 7.42421 0.625038 8.95833 0.625038"
+            android:strokeColor="#FFD4EA00"
+            android:strokeWidth="1.25"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

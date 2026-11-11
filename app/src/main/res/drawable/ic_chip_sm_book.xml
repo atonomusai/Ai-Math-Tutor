@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- chip icon sm_book (tinted in code) (from Figma) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <group
+        android:translateX="1.0417"
+        android:translateY="1.6336">
+        <path
+            android:pathData="M8.95834 16.1077C9.35606 15.3918 10.608 12.8308 12.8022 11.5949C13.4211 11.2463 13.7306 11.072 13.8445 10.8772C13.9583 10.6824 13.9583 10.4051 13.9583 9.85056V2.48395C13.9583 1.45742 13.9583 0.944155 13.506 0.711632C13.0536 0.47911 12.6973 0.734117 11.9847 1.24413C10.2933 2.45478 9.30373 4.23603 8.95834 4.85773V16.1077Z"
+            android:strokeColor="#FF88898D"
+            android:strokeWidth="1.25"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M8.95834 4.69569C8.38593 4.09442 6.72646 2.66639 3.94214 2.16571C2.53159 1.91206 1.82631 1.78524 1.22566 2.27134C0.625004 2.75744 0.625004 3.54679 0.625004 5.12551V10.7991C0.625004 12.2426 0.625004 12.9644 1.0105 13.415C1.396 13.8656 2.24471 14.0183 3.94214 14.3235C5.45528 14.5956 6.63621 15.0291 7.49099 15.4648C8.33199 15.8934 8.75251 16.1077 8.95834 16.1077C9.16417 16.1077 9.58469 15.8934 10.4257 15.4648C11.2805 15.0291 12.4614 14.5956 13.9745 14.3235H13.9745C15.672 14.0183 16.5207 13.8656 16.9062 13.415C17.2917 12.9644 17.2917 12.2426 17.2917 10.7991V5.12551C17.2917 3.54679 17.2917 2.75744 16.691 2.27134C16.0904 1.78524 14.7917 2.16571 13.9583 2.7744"
+            android:strokeColor="#FF88898D"
+            android:strokeWidth="1.25"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

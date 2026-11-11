@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- chip icon ce_check (tinted in code) (from Figma) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <group
+        android:translateX="1.0417"
+        android:translateY="3.125">
+        <path
+            android:pathData="M6.875 0.625H11.0417C13.7812 0.625 15.151 0.625 16.073 1.38163C16.2418 1.52015 16.3965 1.67491 16.535 1.84369C17.2917 2.76565 17.2917 4.13543 17.2917 6.875C17.2917 9.61457 17.2917 10.9844 16.535 11.9063C16.3965 12.0751 16.2418 12.2299 16.073 12.3684C15.151 13.125 13.7812 13.125 11.0417 13.125H6.875C4.13543 13.125 2.76565 13.125 1.84369 12.3684C1.67491 12.2299 1.52015 12.0751 1.38163 11.9063C0.625 10.9844 0.625 9.61457 0.625 6.875C0.625 4.13543 0.625 2.76565 1.38163 1.84369C1.52015 1.67491 1.67491 1.52015 1.84369 1.38163C2.76565 0.625 4.13543 0.625 6.875 0.625Z"
+            android:strokeColor="#FF88898D"
+            android:strokeWidth="1.25"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M4.79183 4.79171L5.62516 4.79171"
+            android:strokeColor="#FF88898D"
+            android:strokeWidth="1.25"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M8.54183 4.79171L9.37516 4.79171"
+            android:strokeColor="#FF88898D"
+            android:strokeWidth="1.25"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M12.2918 4.79171L13.1252 4.79171"
+            android:strokeColor="#FF88898D"
+            android:strokeWidth="1.25"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M4.79183 8.95837L13.1252 8.95838"
+            android:strokeColor="#FF88898D"
+            android:strokeWidth="1.25"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

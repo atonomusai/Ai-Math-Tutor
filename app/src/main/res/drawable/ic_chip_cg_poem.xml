@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- chip icon cg_poem (tinted in code) (from Figma) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <group
+        android:translateX="2.7084"
+        android:translateY="1.0418">
+        <path
+            android:pathData="M13.9362 0.811608C8.05189 -0.198451 0.699494 2.74565 1.52149 13.1248C4.67017 12.9402 7.16639 11.9584 9.32124 10.4016C10.3045 9.6912 10.7962 9.336 10.8801 8.61206C10.9981 7.59473 9.90444 6.78089 9.28553 6.13418C12.4907 5.53936 14.1738 4.25134 13.9362 0.811608Z"
+            android:strokeColor="#FF88898D"
+            android:strokeWidth="1.25"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M0.625 17.2915C0.625 11.8748 3.83207 9.10965 6.04167 7.29147"
+            android:strokeColor="#FF88898D"
+            android:strokeWidth="1.25"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

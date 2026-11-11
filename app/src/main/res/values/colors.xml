@@ -52,4 +52,7 @@
     <color name="chip_pink_text">#FFE451BA</color>
     <!-- Transparent BG/Transparent Text: white 40% -->
     <color name="text_transparent">#66FFFFFF</color>
+    <!-- CTA disabled (Figma cta/disable-cta-bg, disable-cta-text) -->
+    <color name="cta_disabled_bg">#FF282829</color>
+    <color name="cta_disabled_text">#FF414244</color>
 </resources>

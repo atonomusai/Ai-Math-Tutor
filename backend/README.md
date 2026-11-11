@@ -60,9 +60,9 @@ Ids match `Feature.kt` in the app. Sub-tasks:
 | `santa_ai`, `ai_tutor` | chat |
 | `file_upload` | `fileText` required |
 | `learning_assistant` | `ask`, `explain`, `trivia` |
-| `content_generator` | `essay`, `poem`, `blog`, `story`, `email`, `social_post` |
+| `content_generator` | `essay`, `poem`, `blog`, `script`, `story`, `email`, `social_post` |
 | `language` | `translate`, `grammar` |
-| `essay_helper` | `enhance`, `paraphrase`, `outline` |
+| `essay_helper` | `enhance`, `paraphrase`, `simplify`, `continue`, `shorten`, `expand`, `outline` |
 | `summarizer` | `text`, `book`, `keywords` |
 | `code_enhancer` | `analyze`, `check`, `optimize` |
 

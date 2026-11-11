@@ -90,11 +90,17 @@
             app:nullable="true" />
     </fragment>
 
-    <!-- Form screen for a tool (Day 22) -->
+    <!-- Form for the six AI tools -->
     <fragment
         android:id="@+id/toolFormFragment"
-        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.PlaceholderFragment"
-        android:label="Tool form · Day 22" />
+        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.form.ToolFormFragment"
+        android:label="Tool form"
+        tools:layout="@layout/fragment_tool_form">
+        <argument
+            android:name="featureId"
+            android:defaultValue="learning_assistant"
+            app:argType="string" />
+    </fragment>
 
     <fragment
         android:id="@+id/settingsFragment"

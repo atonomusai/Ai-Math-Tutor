@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Photos taken for text recognition live in the app cache only -->
+<paths>
+    <cache-path
+        name="photos"
+        path="." />
+</paths>
