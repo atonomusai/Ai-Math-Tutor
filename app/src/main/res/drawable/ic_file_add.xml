@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- file-add icon, Add file button (from Figma) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group
+        android:translateX="2.25"
+        android:translateY="1.25">
+        <path
+            android:pathData="M10.75 0.75H11.0227C14.2839 0.75 15.9145 0.75 17.0469 1.54784C17.3714 1.77643 17.6594 2.04753 17.9023 2.35289C18.75 3.41867 18.75 4.95336 18.75 8.02273V10.5682C18.75 13.5314 18.75 15.0129 18.2811 16.1962C17.5272 18.0986 15.9329 19.5991 13.9116 20.3086C12.6544 20.75 11.0802 20.75 7.93182 20.75C6.13275 20.75 5.23322 20.75 4.51478 20.4978C3.35979 20.0924 2.44875 19.2349 2.01796 18.1479C1.75 17.4717 1.75 16.6251 1.75 14.9318V10.75"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M18.75 10.75C18.75 12.5909 17.2576 14.0833 15.4167 14.0833C14.7509 14.0833 13.966 13.9667 13.3186 14.1401C12.7435 14.2942 12.2942 14.7435 12.1401 15.3186C11.9667 15.966 12.0833 16.7509 12.0833 17.4167C12.0833 19.2576 10.5909 20.75 8.75 20.75"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M8.75 4.75H4.75M4.75 4.75L0.75 4.75M4.75 4.75V0.75M4.75 4.75V8.75"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.5"
+            android:strokeLineCap="round" />
+    </group>
+</vector>

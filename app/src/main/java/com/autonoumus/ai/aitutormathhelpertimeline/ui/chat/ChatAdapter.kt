@@ -8,7 +8,11 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import com.autonoumus.ai.aitutormathhelpertimeline.R
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemChatAiBinding
+import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemChatSuggestionBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemChatUserBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemChatWelcomeBinding
 import java.io.File
@@ -21,6 +25,7 @@ interface ChatActions {
     fun onRegenerate(item: ChatItem.Ai)
     fun onFeedback(item: ChatItem.Ai, value: Int)
     fun onReport(item: ChatItem.Ai)
+    fun onSuggestion(text: String)
 }
 
 class ChatAdapter(private val actions: ChatActions) :
@@ -30,13 +35,18 @@ class ChatAdapter(private val actions: ChatActions) :
         is ChatItem.Welcome -> TYPE_WELCOME
         is ChatItem.User -> TYPE_USER
         is ChatItem.Ai -> TYPE_AI
+        is ChatItem.Suggestion -> TYPE_SUGGESTION
     }
+
+    /** Long answers start folded ("See more..."); keys of the ones the student opened. */
+    private val expanded = mutableSetOf<String>()
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         val inflater = LayoutInflater.from(parent.context)
         return when (viewType) {
             TYPE_WELCOME -> WelcomeHolder(ItemChatWelcomeBinding.inflate(inflater, parent, false))
             TYPE_USER -> UserHolder(ItemChatUserBinding.inflate(inflater, parent, false))
+            TYPE_SUGGESTION -> SuggestionHolder(ItemChatSuggestionBinding.inflate(inflater, parent, false))
             else -> AiHolder(ItemChatAiBinding.inflate(inflater, parent, false))
         }
     }
@@ -46,8 +56,15 @@ class ChatAdapter(private val actions: ChatActions) :
             is ChatItem.Welcome -> (holder as WelcomeHolder).b.text.text = item.text
             is ChatItem.User -> (holder as UserHolder).bind(item)
             is ChatItem.Ai -> (holder as AiHolder).bind(item)
+            is ChatItem.Suggestion -> (holder as SuggestionHolder).b.apply {
+                text.text = MarkdownLite.render(item.text)
+                root.setOnClickListener { actions.onSuggestion(item.text) }
+                text.setOnClickListener { actions.onSuggestion(item.text) }
+            }
         }
     }
+
+    class SuggestionHolder(val b: ItemChatSuggestionBinding) : RecyclerView.ViewHolder(b.root)
 
     class WelcomeHolder(val b: ItemChatWelcomeBinding) : RecyclerView.ViewHolder(b.root)
 
@@ -55,10 +72,12 @@ class ChatAdapter(private val actions: ChatActions) :
         fun bind(item: ChatItem.User) {
             b.title.text = item.title
             b.text.text = item.text
-            b.text.isVisible = item.text.isNotBlank()
+            b.text.isVisible = item.text.isNotBlank() && !item.questionAsTitle
             b.photo.isVisible = item.photoPath != null
             b.photo.clipToOutline = true
             item.photoPath?.let { b.photo.load(File(it)) }
+            b.fileChip.isVisible = item.fileName != null
+            b.fileName.text = item.fileName
         }
     }
 
@@ -67,10 +86,24 @@ class ChatAdapter(private val actions: ChatActions) :
             b.avatar.clipToOutline = true
             b.title.text = item.title
             val ctx = b.root.context
+            val rendered = if (item.text.isNotEmpty()) MarkdownLite.render(item.text) else null
+            val foldable = rendered != null && !item.streaming && !item.error && rendered.length > FOLD_AT
             b.text.text = when {
-                item.text.isNotEmpty() -> MarkdownLite.render(item.text)
-                item.streaming -> ctx.getString(R.string.chat_thinking)
-                else -> ""
+                rendered == null -> if (item.streaming) ctx.getString(R.string.chat_thinking) else ""
+                !foldable -> rendered
+                item.key in expanded -> withLink(rendered, ctx.getString(R.string.chat_see_less), ctx)
+                else -> withLink(rendered.subSequence(0, foldPoint(rendered)), ctx.getString(R.string.chat_see_more), ctx)
+            }
+            // Folded answers open and close on tap; others stay selectable for copying.
+            b.text.setTextIsSelectable(!foldable)
+            if (foldable) {
+                b.text.setOnClickListener {
+                    if (!expanded.remove(item.key)) expanded.add(item.key)
+                    notifyItemChanged(bindingAdapterPosition)
+                }
+            } else {
+                b.text.setOnClickListener(null)
+                b.text.isClickable = false
             }
             b.text.setTextColor(ctx.getColor(if (item.error) R.color.text_sub else R.color.text_title))
             b.listen.isVisible = !item.streaming && !item.error && item.text.isNotEmpty()
@@ -89,7 +122,24 @@ class ChatAdapter(private val actions: ChatActions) :
         }
     }
 
+    /** Text + " See more..." in the selected colour (Figma). */
+    private fun withLink(text: CharSequence, link: String, ctx: android.content.Context): CharSequence =
+        SpannableStringBuilder(text).append(' ').apply {
+            val start = length
+            append(link)
+            setSpan(ForegroundColorSpan(ctx.getColor(R.color.text_selected)), start, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
+
+    /** Folds at the end of a paragraph or sentence near [FOLD_AT] characters. */
+    private fun foldPoint(text: CharSequence): Int {
+        val window = text.subSequence(0, FOLD_AT).toString()
+        val end = maxOf(window.lastIndexOf("\n\n"), window.lastIndexOf(". ") + 1)
+        return if (end > FOLD_AT / 2) end else window.lastIndexOf(' ').coerceAtLeast(FOLD_AT / 2)
+    }
+
     private companion object {
+        const val FOLD_AT = 700
+        const val TYPE_SUGGESTION = 3
         const val TYPE_WELCOME = 0
         const val TYPE_USER = 1
         const val TYPE_AI = 2

@@ -9,12 +9,21 @@ sealed interface ChatItem {
         override val key = "welcome"
     }
 
+    /** A tappable suggested question (Santa AI). */
+    data class Suggestion(val text: String) : ChatItem {
+        override val key = "s$text"
+    }
+
     /** The student's question (title row, optional photo, text). */
     data class User(
         val id: Long,
         val title: String,
         val text: String,
         val photoPath: String? = null,
+        /** Name of the attached document (File Upload). */
+        val fileName: String? = null,
+        /** The question is shown as the card title, with no text below (Browsing, YouTube, File Upload). */
+        val questionAsTitle: Boolean = false,
     ) : ChatItem {
         override val key = "u$id"
     }

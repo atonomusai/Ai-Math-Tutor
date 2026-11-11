@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Start sheet for Browsing Chat, YouTube Summary and File Upload
+     (Figma 2183:12107, 2183:12416, 2184:13943): title, description, input card, Ask AI. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_sheet"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingHorizontal="16dp"
+    android:paddingTop="10dp"
+    android:paddingBottom="32dp">
+
+    <View
+        android:layout_width="48dp"
+        android:layout_height="4dp"
+        android:background="@drawable/bg_sheet_handle" />
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/dm_sans_medium"
+        android:textColor="@color/text_title"
+        android:textSize="20sp"
+        tools:text="Browsing Chat" />
+
+    <TextView
+        android:id="@+id/description"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:fontFamily="@font/dm_sans"
+        android:gravity="center"
+        android:textColor="@color/text_transparent"
+        android:textSize="16sp"
+        tools:text="@string/prompt_browsing_body" />
+
+    <!-- Input card (Figma 380 wide, transparent BG 2, radius 16) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_card_16"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/dm_sans"
+            android:includeFontPadding="false"
+            android:textColor="@color/text_title"
+            android:textSize="20sp"
+            tools:text="@string/prompt_text_label" />
+
+        <EditText
+            android:id="@+id/input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@null"
+            android:fontFamily="@font/dm_sans"
+            android:gravity="top|start"
+            android:importantForAutofill="no"
+            android:inputType="textCapSentences|textMultiLine"
+            android:maxLines="6"
+            android:minHeight="80dp"
+            android:padding="0dp"
+            android:textColor="@color/text_title"
+            android:textColorHint="@color/text_transparent"
+            android:textCursorDrawable="@null"
+            android:textSize="14sp"
+            tools:hint="@string/prompt_browsing_hint" />
+
+        <!-- File Upload: "Add file" button, replaced by the file chip once a file is picked -->
+        <LinearLayout
+            android:id="@+id/addFile"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_cta_disabled"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_file_add" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:fontFamily="@font/dm_sans_medium"
+                android:text="@string/prompt_add_file"
+                android:textColor="@color/text_title"
+                android:textSize="20sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/fileChip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_pill_soft"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingVertical="10dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="8dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_document_20" />
+
+            <TextView
+                android:id="@+id/fileName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:ellipsize="middle"
+                android:fontFamily="@font/dm_sans"
+                android:maxWidth="220dp"
+                android:singleLine="true"
+                android:textColor="@color/text_transparent"
+                android:textSize="16sp"
+                tools:text="Screen design test.pdf" />
+
+            <ProgressBar
+                android:id="@+id/fileProgress"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginStart="8dp"
+                android:indeterminateTint="@color/text_selected" />
+
+            <ImageButton
+                android:id="@+id/removeFile"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_marginStart="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_remove_file"
+                android:padding="4dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_close_white" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/error"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/dm_sans"
+            android:textColor="@color/chip_red_text"
+            android:textSize="12sp"
+            android:visibility="gone"
+            tools:text="@string/prompt_file_unreadable" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/ask"
+        android:layout_width="348dp"
+        android:layout_height="64dp"
+        android:layout_marginTop="28dp"
+        android:background="@drawable/bg_cta_disabled"
+        android:enabled="false"
+        android:fontFamily="@font/dm_sans_medium"
+        android:foreground="?attr/selectableItemBackground"
+        android:gravity="center"
+        android:text="@string/prompt_ask_ai"
+        android:textColor="@color/cta_disabled_text"
+        android:textSize="20sp" />
+</LinearLayout>

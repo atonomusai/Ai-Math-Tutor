@@ -63,7 +63,7 @@ class ToolsFragment : Fragment() {
         binding.eliteHeader.sectionTitle.setText(R.string.elite_tools)
         binding.eliteHeader.seeAll.isVisible = true
         binding.eliteHeader.seeAll.setOnClickListener {
-            Sheets.eliteTools(requireContext()) { feature -> nav.openFeature(feature) }
+            Sheets.eliteTools(requireContext()) { feature -> openFeature(feature) }
         }
         binding.aiHeader.sectionTitle.setText(R.string.ai_tools)
 
@@ -116,7 +116,7 @@ class ToolsFragment : Fragment() {
             }
             root.setOnClickListener {
                 // The feature id is passed with Safe Args when the chat and form screens are built.
-                findNavController().openFeature(tile.feature)
+                openFeature(tile.feature)
             }
         }
     }

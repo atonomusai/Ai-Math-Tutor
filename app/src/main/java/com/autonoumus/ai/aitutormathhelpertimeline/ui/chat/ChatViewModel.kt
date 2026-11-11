@@ -11,6 +11,8 @@ import com.autonoumus.ai.aitutormathhelpertimeline.core.database.dao.MessageDao
 import com.autonoumus.ai.aitutormathhelpertimeline.core.database.entity.ConversationEntity
 import com.autonoumus.ai.aitutormathhelpertimeline.core.database.entity.MessageEntity
 import com.autonoumus.ai.aitutormathhelpertimeline.core.model.Feature
+import com.autonoumus.ai.aitutormathhelpertimeline.core.model.FeatureGroup
+import com.autonoumus.ai.aitutormathhelpertimeline.ui.prompt.ToolPromptSheet
 import com.autonoumus.ai.aitutormathhelpertimeline.core.network.AiChatClient
 import com.autonoumus.ai.aitutormathhelpertimeline.core.network.ChatEvent
 import com.autonoumus.ai.aitutormathhelpertimeline.core.network.ChatMessageDto
@@ -53,12 +55,15 @@ class ChatViewModel @Inject constructor(
 
     val feature: Feature = Feature.fromId(state.get<String>("featureId").orEmpty()) ?: Feature.AI_TUTOR
     private val subtask: String? = state.get<String>("subtask")
-    private val youtubeUrl: String? = state.get<String>("youtubeUrl")
+    private var youtubeUrl: String? = state.get<String>("youtubeUrl")
     private val targetLanguage: String? = state.get<String>("targetLanguage")
     private val pendingInput = pending.take()
     private var fileText: String? = pendingInput.first
     private val options: Map<String, String>? = pendingInput.second
     private var photoPath: String? = state.get<String>("imagePath")
+    /** Attached document's name, shown on the first question (File Upload). */
+    private var fileName: String? = state.get<String>("fileName")
+    private val docsDir = File(app.filesDir, "documents")
 
     private val _items = MutableStateFlow<List<ChatItem>>(emptyList())
     val items: StateFlow<List<ChatItem>> = _items
@@ -77,22 +82,25 @@ class ChatViewModel @Inject constructor(
     private var tempId = -1L
 
     private val userTitle = feature.title
+
+    /** Browsing, YouTube and File Upload show the question itself as the card title (Figma). */
+    private val questionAsTitle = feature == Feature.BROWSING || feature == Feature.YOUTUBE || feature == Feature.FILE_UPLOAD
     private val aiTitle = app.getString(
         when (feature) {
             Feature.AI_TUTOR -> R.string.nav_ai_tutor
             Feature.SCAN_TRANSLATE -> R.string.chat_answer_title_translate
+            Feature.BROWSING, Feature.YOUTUBE, Feature.FILE_UPLOAD -> R.string.chat_answer_title_reply
+            Feature.SANTA -> R.string.tool_santa_title
             else -> R.string.chat_answer_title_default
         },
-    ).let { if (feature != Feature.AI_TUTOR && feature != Feature.SCAN_TRANSLATE) feature.title else it }
+    ).let { if (feature.group == FeatureGroup.SCAN && feature != Feature.SCAN_TRANSLATE || feature.group == FeatureGroup.AI_TOOLS) feature.title else it }
 
     init {
         viewModelScope.launch {
             if (conversationId > 0) {
                 loadSaved()
             } else {
-                if (feature == Feature.AI_TUTOR) {
-                    _items.value = listOf(ChatItem.Welcome(app.getString(R.string.chat_hello)))
-                }
+                _items.value = greeting(app)
                 val prompt = state.get<String>("prompt")
                 if (!prompt.isNullOrBlank() || photoPath != null || fileText != null || youtubeUrl != null) {
                     send(prompt.orEmpty())
@@ -101,15 +109,36 @@ class ChatViewModel @Inject constructor(
         }
     }
 
+    /** AI Tutor's hello, or Santa's greeting with suggestions (Figma 2183:11841). */
+    private fun greeting(app: Application): List<ChatItem> = when (feature) {
+        Feature.AI_TUTOR -> listOf(ChatItem.Welcome(app.getString(R.string.chat_hello)))
+        Feature.SANTA -> listOf(ChatItem.Welcome(app.getString(R.string.santa_hello))) +
+            app.resources.getStringArray(R.array.santa_suggestions).map { ChatItem.Suggestion(it) }
+        else -> emptyList()
+    }
+
     private suspend fun loadSaved() {
         val conversation = conversations.getById(conversationId) ?: return
         _bookmarked.value = conversation.isBookmarked
         val saved = messages.recent(conversationId, 500)
+        // The document and link stay with the chat so follow-up questions still work.
+        withContext(Dispatchers.IO) {
+            File(docsDir, "$conversationId.txt").takeIf { it.exists() }?.let { fileText = it.readText() }
+            File(docsDir, "$conversationId.name").takeIf { it.exists() }?.let { fileName = it.readText() }
+        }
+        if (youtubeUrl == null && feature == Feature.YOUTUBE) {
+            youtubeUrl = saved.firstNotNullOfOrNull { m -> ToolPromptSheet.normalizeYoutube(m.content).takeIf { m.role == "user" } }
+        }
+        val firstUser = saved.firstOrNull { it.role == "user" }?.id
         _items.value = saved.map { m ->
-            if (m.role == "user") ChatItem.User(m.id, userTitle, m.content)
+            if (m.role == "user") userItem(m.id, m.content, null, fileName.takeIf { m.id == firstUser })
             else ChatItem.Ai(m.id, aiTitle, m.content, feedback = m.feedback)
         }.markLast()
+        fileName = null
     }
+
+    private fun userItem(id: Long, text: String, photo: String?, file: String?) =
+        ChatItem.User(id, if (questionAsTitle) text else userTitle, text, photo, file, questionAsTitle)
 
     /** Sends a question (also used for the first question that opens the screen). */
     fun send(text: String) {
@@ -117,10 +146,19 @@ class ChatViewModel @Inject constructor(
         val question = text.trim()
         val photo = photoPath
         if (question.isEmpty() && photo == null && fileText == null && youtubeUrl == null) return
+        // YouTube Summary: a link typed in the chat becomes the video to talk about.
+        if (feature == Feature.YOUTUBE) ToolPromptSheet.normalizeYoutube(question)?.let { youtubeUrl = it }
+        if (feature == Feature.YOUTUBE && youtubeUrl == null) {
+            _events.tryEmit(ChatUiEvent.Toast(R.string.prompt_youtube_invalid))
+            return
+        }
+        val file = fileName
 
         viewModelScope.launch {
-            val id = save("user", question.ifEmpty { youtubeUrl.orEmpty() }, questionTitle = question)
-            _items.value = (_items.value + ChatItem.User(id, userTitle, question.ifEmpty { youtubeUrl.orEmpty() }, photo)).markLast()
+            val shown = question.ifEmpty { youtubeUrl.orEmpty() }
+            val id = save("user", shown, questionTitle = file ?: question)
+            _items.value = (_items.value.filterNot { it is ChatItem.Suggestion } + userItem(id, shown, photo, file)).markLast()
+            fileName = null
             ask(photo)
             photoPath = null
         }
@@ -141,7 +179,7 @@ class ChatViewModel @Inject constructor(
             when (it) {
                 is ChatItem.User -> ChatMessageDto("user", it.text)
                 is ChatItem.Ai -> if (!it.error && it.text.isNotEmpty()) ChatMessageDto("assistant", it.text) else null
-                is ChatItem.Welcome -> null
+                is ChatItem.Welcome, is ChatItem.Suggestion -> null
             }
         }.takeLast(20)
         val first = history.count { it.role == "user" } <= 1
@@ -156,7 +194,8 @@ class ChatViewModel @Inject constructor(
                 messages = history,
                 subtask = subtask,
                 image = photo?.let { encodePhoto(it) },
-                fileText = if (first) fileText else null,
+                // File Upload needs the document on every question; other tools only on the first.
+                fileText = if (first || feature == Feature.FILE_UPLOAD) fileText else null,
                 youtubeUrl = youtubeUrl,
                 targetLanguage = targetLanguage,
                 appLanguage = Locale.getDefault().getDisplayLanguage(Locale.ENGLISH),
@@ -212,7 +251,7 @@ class ChatViewModel @Inject constructor(
         when (it) {
             is ChatItem.User -> "Q: ${it.text}"
             is ChatItem.Ai -> it.text
-            is ChatItem.Welcome -> ""
+            is ChatItem.Welcome, is ChatItem.Suggestion -> ""
         }
     }.trim()
 
@@ -241,11 +280,23 @@ class ChatViewModel @Inject constructor(
                     ConversationEntity(featureId = feature.id, subtaskId = subtask, title = title, createdAt = now, updatedAt = now),
                 )
                 state["conversationId"] = conversationId
+                saveDocument()
             } else {
                 conversations.getById(conversationId)?.let { conversations.update(it.copy(updatedAt = now)) }
             }
             messages.insert(MessageEntity(conversationId = conversationId, role = role, content = content, createdAt = now))
         }
+
+    /** Keeps the document's text with the chat (on the phone only) for follow-ups and History. */
+    private fun saveDocument() {
+        val text = fileText ?: return
+        if (feature != Feature.FILE_UPLOAD) return
+        runCatching {
+            docsDir.mkdirs()
+            File(docsDir, "$conversationId.txt").writeText(text)
+            fileName?.let { File(docsDir, "$conversationId.name").writeText(it) }
+        }
+    }
 
     private suspend fun encodePhoto(path: String): ImageDto? = withContext(Dispatchers.IO) {
         runCatching {

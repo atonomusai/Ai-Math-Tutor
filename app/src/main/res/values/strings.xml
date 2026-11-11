@@ -179,4 +179,37 @@
     <string name="listen_speed">Speed</string>
     <string name="listen_play">Listen</string>
     <string name="listen_stop">Stop</string>
+    <!-- Start sheet: Browsing Chat, YouTube Summary, File Upload -->
+    <string name="prompt_browsing_body">You can ask AI - Tutor &amp; Math\'s Helper to search the web and prepare an answer for you.</string>
+    <string name="prompt_browsing_hint">e.g. Artificial Intelligence</string>
+    <string name="prompt_text_label">Text:</string>
+    <string name="prompt_youtube_body">Paste a YouTube link and AI - Tutor &amp; Math\'s Helper will summarize the video or answer your questions about it.</string>
+    <string name="prompt_link_label">Link:</string>
+    <string name="prompt_youtube_hint">e.g. https://youtu.be/…</string>
+    <string name="prompt_youtube_invalid">Please paste a valid YouTube link</string>
+    <string name="prompt_file_body">You can ask about or search anything in a document or let AI - Tutor &amp; Math\'s Helper summarize it.</string>
+    <string name="prompt_file_label">Your file</string>
+    <string name="prompt_add_file">Add file</string>
+    <string name="prompt_file_unreadable">Couldn\'t read this file. Try a PDF, Word (.docx) or text file.</string>
+    <string name="prompt_file_default_question">Summarize this document</string>
+    <string name="prompt_ask_ai">Ask AI</string>
+    <string name="cd_remove_file">Remove file</string>
+
+    <!-- Chat follow-ups -->
+    <string name="chat_answer_title_reply">AI reply</string>
+    <string name="chat_see_more">See more…</string>
+    <string name="chat_see_less">See less…</string>
+    <string name="chat_chip_explain">Explain it</string>
+    <string name="chat_chip_similar">Similar Question</string>
+    <string name="chat_prompt_explain">Explain your last answer more simply, step by step.</string>
+    <string name="chat_prompt_similar">Give me a similar question to practise, then its answer.</string>
+
+    <!-- Santa AI (Figma 2183:11841) -->
+    <string name="santa_hello">Ho ho ho! You can send your message or get help from suggestions, dear. 🎄</string>
+    <string-array name="santa_suggestions">
+        <item>🎁 Help me pick presents for my family</item>
+        <item>🎲 Games to play with family</item>
+        <item>📝 Solve for x: $2(x+3) = 5x - 6$</item>
+        <item>🍜 How do you say Happy New Year in Chinese?</item>
+    </string-array>
 </resources>

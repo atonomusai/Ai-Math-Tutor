@@ -2,7 +2,7 @@
 
 Every frame on the Figma page "UI Screens". Status is updated as screens are built.
 
-84 of 142 frames done.
+96 of 142 frames done.
 
 | Section | Frame id | Frame | Status |
 | --- | --- | --- | --- |
@@ -18,18 +18,18 @@ Every frame on the Figma page "UI Screens". Status is updated as screens are bui
 | History | `2189:7129` | Android Compact - 39061 | Done |
 | Bookmark | `2189:7836` | Android Compact - 39062 | Done |
 | Bookmark | `2189:8452` | Android Compact - 39063 | Done |
-| Browsing Chat | `2177:4909` | Android Compact - 39028 | To do |
-| Browsing Chat | `2183:12107` | Android Compact - 39048 | To do |
-| Browsing Chat | `2183:12416` | Android Compact - 39049 | To do |
-| Browsing Chat | `2178:5672` | Android Compact - 39030 | To do |
-| Browsing Chat | `2184:14951` | Android Compact - 39056 | To do |
-| File Upload | `2184:13820` | Android Compact - 39051 | To do |
-| File Upload | `2184:13943` | Android Compact - 39052 | To do |
-| File Upload | `2184:15133` | Android Compact - 39057 | To do |
-| File Upload | `2185:16169` | Android Compact - 39058 | To do |
-| Santa AI | `2183:11718` | Android Compact - 39045 | To do |
-| Santa AI | `2183:11841` | Android Compact - 39046 | To do |
-| Santa AI | `2183:11900` | Android Compact - 39047 | To do |
+| Browsing Chat | `2177:4909` | Android Compact - 39028 | Done (Elite sheet) |
+| Browsing Chat | `2183:12107` | Android Compact - 39048 | Done (start sheet) |
+| Browsing Chat | `2183:12416` | Android Compact - 39049 | Done (start sheet) |
+| Browsing Chat | `2178:5672` | Android Compact - 39030 | Done (See less) |
+| Browsing Chat | `2184:14951` | Android Compact - 39056 | Done (See more) |
+| File Upload | `2184:13820` | Android Compact - 39051 | Done (Elite sheet) |
+| File Upload | `2184:13943` | Android Compact - 39052 | Done (start sheet) |
+| File Upload | `2184:15133` | Android Compact - 39057 | Done (system file picker) |
+| File Upload | `2185:16169` | Android Compact - 39058 | Done |
+| Santa AI | `2183:11718` | Android Compact - 39045 | Done (Elite sheet) |
+| Santa AI | `2183:11841` | Android Compact - 39046 | Done |
+| Santa AI | `2183:11900` | Android Compact - 39047 | Done |
 | Learning Assistants | `2149:15252` | Android Compact - 38933 | Done (Tools, no tooltip) |
 | Learning Assistants | `2160:4937` | Android Compact - 38960 | Done(tool_form) |
 | Learning Assistants | `2149:15608` | Android Compact - 38936 | Done(tool_form) |

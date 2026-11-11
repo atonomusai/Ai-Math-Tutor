@@ -52,6 +52,39 @@
             android:scaleType="centerCrop"
             android:visibility="gone" />
 
+        <!-- Attached document (File Upload) -->
+        <LinearLayout
+            android:id="@+id/fileChip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="48dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_pill_soft"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="10dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_document_20" />
+
+            <TextView
+                android:id="@+id/fileName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:ellipsize="middle"
+                android:fontFamily="@font/dm_sans"
+                android:singleLine="true"
+                android:textColor="@color/text_transparent"
+                android:textSize="16sp"
+                tools:text="Screen design test.pdf" />
+        </LinearLayout>
+
         <TextView
             android:id="@+id/text"
             android:layout_width="match_parent"

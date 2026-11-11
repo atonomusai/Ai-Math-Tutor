@@ -68,12 +68,23 @@ class ChatFragment : Fragment(), ChatActions {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val feature = viewModel.feature
-        val isTutor = feature == Feature.AI_TUTOR
-        binding.headerTutor.isVisible = isTutor
-        binding.headerTool.isVisible = !isTutor
+        // AI Tutor and Santa AI use the avatar header; tools and scans the centred title.
+        val isPersona = feature == Feature.AI_TUTOR || feature == Feature.SANTA
+        binding.headerTutor.isVisible = isPersona
+        binding.headerTool.isVisible = !isPersona
         binding.toolTitle.text = feature.title
         binding.tutorAvatar.clipToOutline = true
+        if (feature == Feature.SANTA) {
+            binding.tutorAvatar.setImageResource(R.drawable.img_tool_santa)
+            binding.tutorAvatar.scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
+            val pad = (4 * resources.displayMetrics.density).toInt()
+            binding.tutorAvatar.setPadding(pad, pad, pad, pad)
+            binding.tutorName.setText(R.string.tool_santa_title)
+        }
+        binding.chipScanNew.isVisible = feature.group == FeatureGroup.SCAN
         binding.chips.isVisible = feature.group == FeatureGroup.SCAN
+        binding.chipExplain.setOnClickListener { viewModel.send(getString(R.string.chat_prompt_explain)) }
+        binding.chipSimilar.setOnClickListener { viewModel.send(getString(R.string.chat_prompt_similar)) }
 
         val back = View.OnClickListener { findNavController().navigateUp() }
         binding.backTutor.setOnClickListener(back)
@@ -104,6 +115,7 @@ class ChatFragment : Fragment(), ChatActions {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
                     viewModel.items.collect { list ->
+                        updateFollowUpChips(list)
                         val atBottom = !binding.messages.canScrollVertically(1)
                         adapter.submitList(list) {
                             if (atBottom || list.lastOrNull() is ChatItem.User) {
@@ -129,9 +141,28 @@ class ChatFragment : Fragment(), ChatActions {
         }
     }
 
+    /** "Explain it" / "Similar Question" appear under a finished answer (Figma Browsing Chat, File Upload). */
+    private fun updateFollowUpChips(list: List<ChatItem>) {
+        val feature = viewModel.feature
+        val followUps = feature == Feature.BROWSING || feature == Feature.YOUTUBE ||
+            feature == Feature.FILE_UPLOAD || feature.group == FeatureGroup.AI_TOOLS
+        val last = list.lastOrNull()
+        val show = followUps && last is ChatItem.Ai && !last.streaming && !last.error
+        binding.chipExplain.isVisible = show
+        binding.chipSimilar.isVisible = show
+        binding.chips.isVisible = show || feature.group == FeatureGroup.SCAN
+    }
+
     private fun updateActionButton() {
         val hasText = !binding.input.text.isNullOrBlank()
         binding.action.setImageResource(if (hasText) R.drawable.ic_send_black else R.drawable.ic_mic_black)
+        // Santa AI's send button is a red pill (Figma 2183:11900).
+        if (viewModel.feature == Feature.SANTA) {
+            val density = resources.displayMetrics.density
+            binding.action.layoutParams = binding.action.layoutParams.apply { width = ((if (hasText) 68 else 40) * density).toInt() }
+            binding.action.setBackgroundResource(if (hasText) R.drawable.bg_send_santa else R.drawable.bg_circle_white)
+            if (hasText) binding.action.setColorFilter(requireContext().getColor(R.color.white)) else binding.action.clearColorFilter()
+        }
         binding.action.contentDescription = getString(if (hasText) R.string.cd_send else R.string.cd_mic)
     }
 
@@ -170,6 +201,8 @@ class ChatFragment : Fragment(), ChatActions {
     override fun onFeedback(item: ChatItem.Ai, value: Int) = viewModel.setFeedback(item, value)
 
     override fun onReport(item: ChatItem.Ai) = showToast(getString(R.string.chat_reported))
+
+    override fun onSuggestion(text: String) = viewModel.send(text)
 
     private fun shareText(text: String) {
         if (text.isBlank()) return

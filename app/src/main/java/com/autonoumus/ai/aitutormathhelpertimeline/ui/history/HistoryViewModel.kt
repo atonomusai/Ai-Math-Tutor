@@ -1,5 +1,6 @@
 package com.autonoumus.ai.aitutormathhelpertimeline.ui.history
 
+import android.app.Application
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -11,7 +12,10 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
 import javax.inject.Inject
 
 /** History (all chats) or Bookmarks (saved chats), filtered by category. */
@@ -19,6 +23,7 @@ import javax.inject.Inject
 class HistoryViewModel @Inject constructor(
     state: SavedStateHandle,
     private val conversations: ConversationDao,
+    private val app: Application,
 ) : ViewModel() {
 
     val bookmarksOnly: Boolean = state.get<Boolean>("bookmarks") ?: false
@@ -34,6 +39,11 @@ class HistoryViewModel @Inject constructor(
     }
 
     fun delete(item: ConversationPreview) = viewModelScope.launch {
-        conversations.delete(item.conversation.id)
+        val id = item.conversation.id
+        conversations.delete(id)
+        // A File Upload chat also keeps its document text on the phone.
+        withContext(Dispatchers.IO) {
+            listOf("txt", "name").forEach { File(app.filesDir, "documents/$id.$it").delete() }
+        }
     }
 }
