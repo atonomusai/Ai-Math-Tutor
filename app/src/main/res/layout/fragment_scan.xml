@@ -443,15 +443,14 @@
             android:layout_height="348dp"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="201dp"
-            android:background="@drawable/bg_round_12"
-            android:foreground="@drawable/bg_scan_frame_stroke">
+            android:background="@drawable/bg_round_12">
 
-            <ImageView
+            <!-- Drag the corners or edges to keep only the question -->
+            <com.autonoumus.ai.aitutormathhelpertimeline.ui.scan.CropImageView
                 android:id="@+id/reviewImage"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:importantForAccessibility="no"
-                android:scaleType="fitCenter" />
+                android:contentDescription="@string/scan_crop_hint" />
 
             <View
                 android:id="@+id/scanLine"

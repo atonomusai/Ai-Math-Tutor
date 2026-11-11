@@ -303,7 +303,7 @@ class ScanFragment : Fragment() {
                 topMargin = frame.top.toInt()
             }
         }
-        b.reviewImage.setImageBitmap(BitmapFactory.decodeFile(path))
+        b.reviewImage.setBitmap(BitmapFactory.decodeFile(path))
     }
 
     private fun hideReview() {
@@ -325,8 +325,10 @@ class ScanFragment : Fragment() {
 
     /** "Scanning..." (Figma 2218:9754): checks there is readable text before asking the AI. */
     private fun confirmReview() {
-        val path = reviewPath ?: return
         val b = _binding ?: return
+        // Keep only what is inside the crop frame.
+        val path = b.reviewImage.croppedBitmap()?.let { ImageUtils.saveBitmap(requireContext(), it) } ?: reviewPath ?: return
+        b.reviewImage.locked = true
         b.reviewPill.setText(R.string.scan_scanning)
         b.reviewPill.setBackgroundResource(R.drawable.bg_toast_red)
         b.reviewActions.isVisible = false
