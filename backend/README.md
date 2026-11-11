@@ -10,7 +10,7 @@ All `/v1` calls need `Authorization: Bearer <Firebase ID token>` (from Anonymous
 
 | Method | Path | What it does |
 | --- | --- | --- |
-| GET | `/health` | `{"ok":true}`, no sign-in |
+| GET | `/health` | `{"ok":true}`, no sign-in. `/health?keys=1` also checks each API key and model name with a free lookup (no tokens used; cached 5 min) |
 | GET | `/v1/config` | Features, today's limit, used today, reset time |
 | POST | `/v1/chat` | Every AI feature, streamed as Server-Sent Events |
 | POST | `/v1/transcribe` | Voice to text (multipart `file`, optional `language`) |
@@ -133,7 +133,7 @@ curl -N http://localhost:8787/v1/chat -H "content-type: application/json" \
 ## Test
 
 `npm test` starts the Worker locally against fake Gemini/Groq/Tavily servers and checks
-sign-in, all feature rules, Gemini-to-Groq fallback, daily limits and voice (35 checks).
+sign-in, all feature rules, Gemini-to-Groq fallback, daily limits and voice (36 checks).
 No keys or internet needed.
 
 ## Watching the free tier

@@ -1,3 +1,4 @@
+import { healthReport } from "./health";
 import { Hono } from "hono";
 import { AuthError, userIdFromRequest } from "./auth";
 import { BadRequest, prepare, streamAnswer } from "./chat";
@@ -8,7 +9,7 @@ import { dailyLimit, resetAt, take, used } from "./usage";
 
 /**
  * AI Tutor & Math Helper backend (Cloudflare Worker).
- *   GET  /health          no sign-in
+ *   GET  /health          no sign-in (?keys=1 also checks the API keys and model names)
  *   GET  /v1/config       features, today's limit and usage
  *   POST /v1/chat         every AI feature, streamed (text/event-stream)
  *   POST /v1/transcribe   voice to text (multipart "file")
@@ -25,7 +26,7 @@ app.onError((err, c) => {
   return c.json({ error: "server" }, 500);
 });
 
-app.get("/health", (c) => c.json({ ok: true }));
+app.get("/health", async (c) => c.json(await healthReport(c.env, c.req.query("keys") === "1")));
 
 app.use("/v1/*", async (c, next) => {
   c.set("userId", await userIdFromRequest(c.req.raw, c.env));

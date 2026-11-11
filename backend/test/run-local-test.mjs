@@ -95,6 +95,8 @@ try {
   const alice = await token("alice");
 
   check("health", (await (await fetch(`${BASE}/health`)).json()).ok === true);
+  const keys = await (await fetch(`${BASE}/health?keys=1`)).json();
+  check("health?keys=1 reports keys and models", keys.tavily === "ok" && Object.values(keys.groq).every((v) => v === "ok") && Object.keys(keys.gemini).length > 0, JSON.stringify(keys));
 
   check("no token -> 401", (await fetch(`${BASE}/v1/config`)).status === 401);
   const wrongIss = await token("eve", { iss: "https://securetoken.google.com/other" });

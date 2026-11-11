@@ -20,6 +20,20 @@ export function startMock(port, publicJwk) {
       return res.end(JSON.stringify({ keys: [publicJwk] }));
     }
 
+    // Key checks for /health?keys=1: model lookups and Tavily usage.
+    if (req.method === "GET" && /^\/v1beta\/models\/[^:]+$/.test(url.pathname)) {
+      const ok = req.headers["x-goog-api-key"] === "test-gemini";
+      res.writeHead(ok ? 200 : 400, { "content-type": "application/json" });
+      return res.end("{}");
+    }
+    if (req.method === "GET" && url.pathname.startsWith("/openai/v1/models/")) {
+      res.writeHead(200, { "content-type": "application/json" });
+      return res.end("{}");
+    }
+    if (req.method === "GET" && url.pathname === "/usage") {
+      res.writeHead(200, { "content-type": "application/json" });
+      return res.end("{}");
+    }
     const m = url.pathname.match(/^\/v1beta\/models\/(.+):streamGenerateContent$/);
     if (m) {
       const model = decodeURIComponent(m[1]);
