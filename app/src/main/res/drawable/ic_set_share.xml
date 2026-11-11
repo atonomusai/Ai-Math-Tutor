@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings row icon: share (from Figma) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group
+        android:translateX="1.25"
+        android:translateY="1.25">
+        <path
+            android:pathData="M7.75 3.25C4.25442 4.45104 1.75 7.69175 1.75 11.5011C1.75 12.7079 2.00134 13.8576 2.45591 14.9034M13.75 3.25C17.2456 4.45104 19.75 7.69175 19.75 11.5011C19.75 12.5236 19.5695 13.5052 19.2379 14.4174M15.25 19.0796C13.9262 19.824 12.3893 20.25 10.75 20.25C9.11071 20.25 7.57378 19.824 6.25 19.0796"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.5" />
+        <path
+            android:pathData="M13.75 3.75C13.75 5.40685 12.4069 6.75 10.75 6.75C9.09315 6.75 7.75 5.40685 7.75 3.75C7.75 2.09315 9.09315 0.75 10.75 0.75C12.4069 0.75 13.75 2.09315 13.75 3.75Z"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.5" />
+        <path
+            android:pathData="M0.75,17.75a3,3 0 1,0 6,0a3,3 0 1,0 -6,0Z"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.5" />
+        <path
+            android:pathData="M14.75,17.75a3,3 0 1,0 6,0a3,3 0 1,0 -6,0Z"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.5" />
+    </group>
+</vector>

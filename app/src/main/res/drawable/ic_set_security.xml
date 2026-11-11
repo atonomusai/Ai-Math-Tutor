@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings row icon: security (from Figma) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group
+        android:translateX="1.7511"
+        android:translateY="1.25">
+        <path
+            android:pathData="M2.9826 3.5049C5.28907 2.76899 7.23932 0.75 10.2471 0.75C13.255 0.75 15.2074 2.76915 17.5148 3.50499C18.4526 3.80405 18.9215 3.95358 19.1113 4.16449C19.3011 4.3754 19.3567 4.68364 19.4679 5.30013C20.6575 11.896 18.0605 17.9939 11.8615 20.3675C11.1955 20.6225 10.8624 20.75 10.2504 20.75C9.63832 20.75 9.30527 20.6225 8.63918 20.3675C2.43979 17.994 -0.159676 11.896 1.02961 5.30013C1.14075 4.68375 1.19632 4.37556 1.38609 4.16465C1.57586 3.95374 2.04478 3.80413 2.9826 3.5049Z"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M7.24889 11.75C7.24889 11.75 8.24889 11.75 9.24889 13.75C9.24889 13.75 12.4254 8.75 15.2489 7.75"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

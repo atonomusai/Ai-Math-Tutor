@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings row icon: comment (from Figma) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group
+        android:translateX="1.25"
+        android:translateY="1.75">
+        <path
+            android:pathData="M6.75 11.75H14.75M6.75 6.75H10.75"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M4.84882 17.25C3.5487 17.1221 2.57476 16.7316 1.92157 16.0784C0.750001 14.9069 0.750001 13.0212 0.750001 9.25V8.75C0.750001 4.97876 0.750001 3.09315 1.92157 1.92157C3.09315 0.750001 4.97876 0.750001 8.75 0.750001H12.75C16.5212 0.750001 18.4069 0.750001 19.5784 1.92157C20.75 3.09315 20.75 4.97876 20.75 8.75V9.25C20.75 13.0212 20.75 14.9069 19.5784 16.0784C18.4069 17.25 16.5212 17.25 12.75 17.25C12.1895 17.2625 11.7431 17.3051 11.3046 17.405C10.1062 17.6809 8.99652 18.2941 7.89987 18.8289C6.33729 19.5908 5.556 19.9718 5.0657 19.6151C4.4838 19.1817 4.61573 18.1842 4.84882 17.25ZM4.84882 17.25C4.99146 16.6783 5.172 16.1304 5.25 15.75"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.5"
+            android:strokeLineCap="round" />
+    </group>
+</vector>

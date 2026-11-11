@@ -121,10 +121,29 @@
         android:label="Listen Your Text"
         tools:layout="@layout/fragment_tool_form" />
 
+    <!-- Settings and its screens (Figma "Settings") -->
     <fragment
         android:id="@+id/settingsFragment"
-        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.PlaceholderFragment"
-        android:label="Settings · Days 36–37" />
+        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.settings.SettingsFragment"
+        android:label="Settings"
+        tools:layout="@layout/fragment_settings" />
+
+    <fragment
+        android:id="@+id/requestFeatureFragment"
+        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.settings.RequestFeatureFragment"
+        android:label="Request Feature"
+        tools:layout="@layout/fragment_request_feature">
+        <argument
+            android:name="mode"
+            android:defaultValue="feature"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/supportFragment"
+        android:name="com.autonoumus.ai.aitutormathhelpertimeline.ui.settings.SupportFragment"
+        android:label="E-mail Support"
+        tools:layout="@layout/fragment_support" />
 
     <fragment
         android:id="@+id/purchaseFragment"

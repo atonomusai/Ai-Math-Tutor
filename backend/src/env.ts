@@ -16,6 +16,8 @@ export interface Env {
   FREE_DAILY_LIMIT: string;
   PRO_DAILY_LIMIT: string;
   VOICE_DAILY_LIMIT: string;
+  /** Feature requests and support messages per user per day (default 10). */
+  FEEDBACK_DAILY_LIMIT?: string;
   MAX_OUTPUT_TOKENS: string;
   MAX_INPUT_CHARS: string;
 

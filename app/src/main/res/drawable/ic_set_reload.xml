@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings row icon: reload (from Figma) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group
+        android:translateX="1.75"
+        android:translateY="0.2499">
+        <path
+            android:pathData="M13.4167 0.750147L14.0146 1.86792C14.4189 2.62361 14.621 3.00146 14.4874 3.16328C14.3537 3.3251 13.9135 3.19441 13.0331 2.93303C12.1529 2.67171 11.2184 2.5311 10.25 2.5311C5.00329 2.5311 0.75 6.65861 0.75 11.7501C0.75 13.4293 1.21262 15.0037 2.02093 16.3597M7.08333 22.7501L6.48536 21.6324C6.08108 20.8767 5.87894 20.4988 6.0126 20.337C6.14627 20.1752 6.58649 20.3059 7.46689 20.5673C8.34709 20.8286 9.28162 20.9692 10.25 20.9692C15.4967 20.9692 19.75 16.8417 19.75 11.7501C19.75 10.071 19.2874 8.49662 18.4791 7.14062"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

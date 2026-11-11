@@ -13,6 +13,7 @@ import com.autonoumus.ai.aitutormathhelpertimeline.core.database.entity.MessageE
 import com.autonoumus.ai.aitutormathhelpertimeline.core.model.Feature
 import com.autonoumus.ai.aitutormathhelpertimeline.core.model.FeatureGroup
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.prompt.ToolPromptSheet
+import com.autonoumus.ai.aitutormathhelpertimeline.core.util.AppLanguages
 import com.autonoumus.ai.aitutormathhelpertimeline.core.network.AiChatClient
 import com.autonoumus.ai.aitutormathhelpertimeline.core.network.ChatEvent
 import com.autonoumus.ai.aitutormathhelpertimeline.core.network.ChatMessageDto
@@ -29,7 +30,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
-import java.util.Locale
 import javax.inject.Inject
 
 /** One-off things the screen should do. */
@@ -198,7 +198,7 @@ class ChatViewModel @Inject constructor(
                 fileText = if (first || feature == Feature.FILE_UPLOAD) fileText else null,
                 youtubeUrl = youtubeUrl,
                 targetLanguage = targetLanguage,
-                appLanguage = Locale.getDefault().getDisplayLanguage(Locale.ENGLISH),
+                appLanguage = AppLanguages.replyLanguage(),
                 options = options,
             )
             val answer = StringBuilder()

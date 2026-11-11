@@ -170,6 +170,15 @@ try {
   const tr = await fetch(`${BASE}/v1/transcribe`, { method: "POST", headers: { authorization: `Bearer ${alice}` }, body: form });
   const trJson = await tr.json();
   check("transcribe returns text", tr.status === 200 && trJson.text === "hello world", JSON.stringify(trJson));
+
+  const fb = (tok, body) =>
+    fetch(`${BASE}/v1/feedback`, { method: "POST", headers: { authorization: `Bearer ${tok}`, "content-type": "application/json" }, body: JSON.stringify(body) });
+  check("feature request saved", (await fb(alice, { kind: "feature", title: "Dark mode", text: "Please add flashcards export" })).status === 200);
+  check("support message saved", (await fb(alice, { kind: "support", text: "App is great", contact: "a@b.c" })).status === 200);
+  check("feedback without text -> 400", (await fb(alice, { kind: "feature", text: " " })).status === 400);
+  check("feedback wrong kind -> 400", (await fb(alice, { kind: "spam", text: "x" })).status === 400);
+  const rows = execSync(`npx wrangler d1 execute ai_tutor --local --json --command "SELECT kind, title, body FROM feedback ORDER BY id"`, { encoding: "utf8" });
+  check("feedback rows in D1", rows.includes("Please add flashcards export") && rows.includes("App is great"), rows.slice(0, 200));
 } catch (e) {
   failures.push(String(e?.stack || e));
   console.log(e);

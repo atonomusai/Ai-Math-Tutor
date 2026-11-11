@@ -30,6 +30,9 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import javax.inject.Inject
+import com.autonoumus.ai.aitutormathhelpertimeline.core.datastore.AppPreferences
+import com.autonoumus.ai.aitutormathhelpertimeline.core.util.Voices
 
 /**
  * Chat screen for AI Tutor, Scan & Solve results and every tool (Figma "AI - Tutor & Maths Helper"
@@ -41,6 +44,9 @@ class ChatFragment : Fragment(), ChatActions {
     private var _binding: FragmentChatBinding? = null
     private val binding get() = _binding!!
     private val viewModel: ChatViewModel by viewModels()
+    @Inject lateinit var preferences: AppPreferences
+    /** Reading voice chosen in Settings > Change Voice. */
+    private var voiceId: String? = null
     private lateinit var adapter: ChatAdapter
     private var tts: TextToSpeech? = null
     private var toastJob: Job? = null
@@ -124,6 +130,7 @@ class ChatFragment : Fragment(), ChatActions {
                         }
                     }
                 }
+                launch { preferences.defaultVoice.collect { voiceId = it } }
                 launch {
                     viewModel.bookmarked.collect { saved ->
                         binding.bookmark.setColorFilter(requireContext().getColor(if (saved) R.color.text_selected else R.color.icon_default))
@@ -179,11 +186,12 @@ class ChatFragment : Fragment(), ChatActions {
         val engine = tts
         if (engine == null) {
             tts = TextToSpeech(requireContext()) { status ->
-                if (status == TextToSpeech.SUCCESS) tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "answer")
+                if (status == TextToSpeech.SUCCESS) tts?.let { Voices.apply(it, voiceId); it.speak(text, TextToSpeech.QUEUE_FLUSH, null, "answer") }
             }
         } else if (engine.isSpeaking) {
             engine.stop()
         } else {
+            Voices.apply(engine, voiceId)
             engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "answer")
         }
     }

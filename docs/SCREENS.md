@@ -2,7 +2,7 @@
 
 Every frame on the Figma page "UI Screens". Status is updated as screens are built.
 
-96 of 142 frames done.
+115 of 142 frames done.
 
 | Section | Frame id | Frame | Status |
 | --- | --- | --- | --- |
@@ -71,25 +71,25 @@ Every frame on the Figma page "UI Screens". Status is updated as screens are bui
 | AI - Tutor & Maths Helper | `2190:9519` | Hello | Done (chat) |
 | AI - Tutor & Maths Helper | `2190:10220` | Keyboard open | To do |
 | AI - Tutor & Maths Helper | `2190:10132` | Loading answer | To do |
-| Settings | `2191:10562` | Android Compact - 39067 | To do |
-| Settings | `2192:14046` | Restore Purchases | To do |
-| Settings | `2192:14720` | Restore Purchases | To do |
-| Settings | `2192:14343` | Restore Purchases | To do |
-| Settings | `2192:14537` | Delete Your Data | To do |
-| Settings | `2192:12065` | Android Compact - 39069 | To do |
-| Settings | `2192:12482` | Android Compact - 39070 | To do |
-| Settings | `2192:11468` | Android Compact - 39068 | To do |
-| Settings | `2192:12834` | Android Compact - 39071 | To do |
-| Settings | `2192:13105` | Android Compact - 39073 | To do |
-| Settings | `2192:13317` | Android Compact - 39074 | To do |
-| Settings | `2192:13437` | Android Compact - 39075 | To do |
-| Settings | `2192:13498` | Android Compact - 39076 | To do |
-| Settings | `2192:13670` | Android Compact - 39078 | To do |
-| Settings | `2192:13731` | Android Compact - 39079 | To do |
-| Settings | `2192:13792` | Android Compact - 39080 | To do |
-| Settings | `2192:13853` | Android Compact - 39081 | To do |
-| Settings | `2192:13980` | Android Compact - 39083 | To do |
-| Settings | `2192:13914` | Android Compact - 39082 | To do |
+| Settings | `2191:10562` | Android Compact - 39067 | Done |
+| Settings | `2192:14046` | Restore Purchases | Done (loading) |
+| Settings | `2192:14720` | Restore Purchases | Done |
+| Settings | `2192:14343` | Restore Purchases | Done |
+| Settings | `2192:14537` | Delete Your Data | Done (confirm) |
+| Settings | `2192:12065` | Android Compact - 39069 | Done (sheet) |
+| Settings | `2192:12482` | Android Compact - 39070 | Done (sheet) |
+| Settings | `2192:11468` | Android Compact - 39068 | Done |
+| Settings | `2192:12834` | Android Compact - 39071 | Done |
+| Settings | `2192:13105` | Android Compact - 39073 | Done (answer) |
+| Settings | `2192:13317` | Android Compact - 39074 | Done (answer) |
+| Settings | `2192:13437` | Android Compact - 39075 | Done (answer) |
+| Settings | `2192:13498` | Android Compact - 39076 | Done (answer) |
+| Settings | `2192:13670` | Android Compact - 39078 | Done (answer) |
+| Settings | `2192:13731` | Android Compact - 39079 | Done (answer) |
+| Settings | `2192:13792` | Android Compact - 39080 | Done (answer) |
+| Settings | `2192:13853` | Android Compact - 39081 | Done (answer) |
+| Settings | `2192:13980` | Android Compact - 39083 | Done (answer) |
+| Settings | `2192:13914` | Android Compact - 39082 | Done (answer) |
 | Code Enhancer | `2171:10524` | Android Compact - 39023 | Done(Tools) |
 | Code Enhancer | `2171:10648` | Android Compact - 39024 | Done(tool_form) |
 | Code Enhancer | `2171:10724` | Android Compact - 39025 | Done(tool_form) |

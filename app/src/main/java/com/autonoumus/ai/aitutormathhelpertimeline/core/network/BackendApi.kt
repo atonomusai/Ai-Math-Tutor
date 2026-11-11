@@ -2,6 +2,7 @@ package com.autonoumus.ai.aitutormathhelpertimeline.core.network
 
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
+import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.Multipart
 import retrofit2.http.POST
@@ -20,4 +21,8 @@ interface BackendApi {
         @Part file: MultipartBody.Part,
         @Part("language") language: RequestBody? = null,
     ): TranscribeResponse
+
+    /** Feature request or support message from Settings. */
+    @POST("v1/feedback")
+    suspend fun feedback(@Body body: FeedbackRequest): OkResponse
 }

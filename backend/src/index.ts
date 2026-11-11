@@ -12,6 +12,7 @@ import { dailyLimit, resetAt, take, used } from "./usage";
  *   GET  /v1/config       features, today's limit and usage
  *   POST /v1/chat         every AI feature, streamed (text/event-stream)
  *   POST /v1/transcribe   voice to text (multipart "file")
+ *   POST /v1/feedback     feature request or support message from Settings
  * Every /v1 call needs "Authorization: Bearer <Firebase ID token>".
  */
 type Vars = { userId: string };
@@ -85,6 +86,29 @@ app.post("/v1/transcribe", async (c) => {
   }
   const json: any = await res.json();
   return c.json({ text: String(json?.text ?? "").trim() });
+});
+
+app.post("/v1/feedback", async (c) => {
+  const userId = c.get("userId");
+  const body: any = await c.req.json().catch(() => {
+    throw new BadRequest("body must be JSON");
+  });
+  const kind = body?.kind;
+  if (kind !== "feature" && kind !== "support") throw new BadRequest("kind must be 'feature' or 'support'");
+  const text = typeof body.text === "string" ? body.text.trim() : "";
+  if (!text || text.length > 3000) throw new BadRequest("text is required (max 3000 characters)");
+  const short = (v: unknown, max: number) => (typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null);
+
+  // A few messages a day per user is plenty; this stops spam.
+  if ((await take(c.env, `fb:${userId}`, int(c.env.FEEDBACK_DAILY_LIMIT, 10))) === null) {
+    return c.json({ error: "limit_reached", resetAt: resetAt() }, 429);
+  }
+  await c.env.DB.prepare(
+    "INSERT INTO feedback (user_id, kind, title, body, contact, app_version) VALUES (?, ?, ?, ?, ?, ?)",
+  )
+    .bind(userId, kind, short(body.title, 200), text, short(body.contact, 200), short(body.appVersion, 40))
+    .run();
+  return c.json({ ok: true });
 });
 
 app.notFound((c) => c.json({ error: "not_found" }, 404));

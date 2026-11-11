@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings row icon: mail (from Figma) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group
+        android:translateX="1.25"
+        android:translateY="2.75">
+        <path
+            android:pathData="M0.750003 3.25002L7.66303 7.16699C10.2116 8.61103 11.2884 8.61103 13.837 7.16699L20.75 3.25002"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.5"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M7.84882 0.786562C9.78931 0.73781 11.7107 0.737813 13.6512 0.786569C16.7997 0.865677 18.3739 0.905231 19.5051 2.04066C20.6362 3.17609 20.6689 4.70886 20.7342 7.77439C20.7553 8.76008 20.7553 9.73994 20.7342 10.7256C20.6689 13.7912 20.6362 15.3239 19.5051 16.4594C18.3739 17.5948 16.7997 17.6343 13.6512 17.7134C11.7107 17.7622 9.78931 17.7622 7.84883 17.7134C4.70033 17.6343 3.12608 17.5948 1.99496 16.4594C0.863829 15.3239 0.831141 13.7912 0.765766 10.7256C0.744745 9.73994 0.744745 8.76007 0.765764 7.77438C0.831137 4.70885 0.863823 3.17608 1.99495 2.04065C3.12608 0.905215 4.70033 0.865664 7.84882 0.786562Z"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.5"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

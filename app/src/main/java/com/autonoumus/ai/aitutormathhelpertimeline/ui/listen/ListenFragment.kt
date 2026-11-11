@@ -18,6 +18,12 @@ import com.autonoumus.ai.aitutormathhelpertimeline.ui.form.OptionsSheet
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.form.ToolConfigs
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.Locale
+import javax.inject.Inject
+import androidx.lifecycle.lifecycleScope
+import com.autonoumus.ai.aitutormathhelpertimeline.core.datastore.AppPreferences
+import com.autonoumus.ai.aitutormathhelpertimeline.core.util.Voices
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 /**
  * Listen Your Text (Elite tool). Figma has only its tile, so it uses the tool form layout:
@@ -33,6 +39,8 @@ class ListenFragment : Fragment() {
     private var speaking = false
     private var language = "English"
     private var speed = "1x"
+    @Inject lateinit var preferences: AppPreferences
+    private var voiceId: String? = null
 
     private val languageTags = mapOf(
         "English" to "en", "Spanish" to "es", "German" to "de", "French" to "fr", "Italian" to "it",
@@ -62,6 +70,7 @@ class ListenFragment : Fragment() {
         binding.generate.setOnClickListener { if (speaking) stop() else speak() }
         renderParams()
         updateButton()
+        viewLifecycleOwner.lifecycleScope.launch { voiceId = preferences.defaultVoice.first() }
 
         tts = TextToSpeech(requireContext()) { status ->
             if (status != TextToSpeech.SUCCESS) return@TextToSpeech
@@ -98,7 +107,7 @@ class ListenFragment : Fragment() {
         val text = binding.input.text?.toString()?.trim().orEmpty()
         if (text.isEmpty()) return
         engine.language = Locale.forLanguageTag(languageTags[language] ?: "en")
-        engine.setSpeechRate(speed.removeSuffix("x").toFloatOrNull() ?: 1f)
+        Voices.apply(engine, voiceId, speed.removeSuffix("x").toFloatOrNull() ?: 1f)
         // Long text is split into chunks the engine accepts.
         text.chunked(TextToSpeech.getMaxSpeechInputLength() - 1).forEachIndexed { i, part ->
             engine.speak(part, if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, "listen_$i")

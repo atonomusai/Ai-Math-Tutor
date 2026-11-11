@@ -212,4 +212,78 @@
         <item>📝 Solve for x: $2(x+3) = 5x - 6$</item>
         <item>🍜 How do you say Happy New Year in Chinese?</item>
     </string-array>
+    <!-- Settings (Figma 2191:10562) -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_share">Share AI Tutor</string>
+    <string name="settings_share_text">I\'m learning with AI Tutor &amp; Math Helper. Try it: %1$s</string>
+    <string name="settings_rate">Like Us, Rate Us</string>
+    <string name="settings_request_feature">Request Feature</string>
+    <string name="settings_change_voice">Change Voice</string>
+    <string name="settings_change_language">Change Language</string>
+    <string name="settings_email_support">E-mail Support</string>
+    <string name="settings_restore">Restore Purchases</string>
+    <string name="settings_promo">Enter Promo Code</string>
+    <string name="settings_privacy">Privacy Policy</string>
+    <string name="settings_terms">Term Of Use</string>
+    <string name="settings_guidelines">Community Guidelines</string>
+    <string name="settings_delete_data">Delete Your Data</string>
+    <string name="settings_cancel_subscription">Cancel Subscription</string>
+    <string name="settings_save">Save</string>
+    <string name="settings_done">Done</string>
+    <string name="settings_ok">OK</string>
+    <string name="settings_search_language">Search language</string>
+    <string name="settings_loading">Loading…</string>
+    <string name="settings_please_wait">Please wait</string>
+    <string name="settings_voice_sample">Hi, I\'m %1$s. I will read your answers aloud.</string>
+    <string name="settings_delete_body">Your work history will be deleted permanently if you proceed.</string>
+    <string name="settings_delete_yes">Yes</string>
+    <string name="settings_deleted">Your data has been deleted</string>
+    <string name="settings_no_app">No app found to open this</string>
+    <string name="guidelines_url" translatable="false">https://example.com/guidelines</string>
+    <string name="restore_pro">Now you are a PRO\nsubscriber</string>
+    <string name="restore_none">Ohh! no subscription found.</string>
+
+    <!-- Request Feature / support message (Figma 2192:11468) -->
+    <string name="request_title_label">Title:</string>
+    <string name="request_title_hint">Title of your idea (Optional)</string>
+    <string name="request_info_label">Information:</string>
+    <string name="request_info_hint">Describe your idea in detail</string>
+    <string name="request_submit">Submit</string>
+    <string name="request_sent">Thanks! We received your message.</string>
+    <string name="request_failed">Couldn\'t send. Check your connection and try again.</string>
+    <string name="request_limit">You\'ve sent many messages today. Please try again tomorrow.</string>
+    <string name="support_message_title">Message</string>
+    <string name="support_subject_hint">Subject (Optional)</string>
+    <string name="support_message_hint">Tell us how we can help</string>
+    <string name="support_contact_label">E-mail:</string>
+    <string name="support_contact_hint">Your e-mail, so we can reply (Optional)</string>
+
+    <!-- E-mail Support questions and answers (Figma 2192:12834 to 2192:13914) -->
+    <string name="support_choose">Please choose a request from the list below.</string>
+    <string-array name="support_questions">
+        <item>How to start a subscription?</item>
+        <item>What are the subscription benefits?</item>
+        <item>What subjects can AI Tutor help me? Is there any limit?</item>
+        <item>Can I use my subscription on multiple devices?</item>
+        <item>Do I need to create an account to use the app or purchase a subscription?</item>
+        <item>How do I report a bug or make suggestions?</item>
+        <item>Is my personal information secure?</item>
+        <item>How can I access my conversation history?</item>
+        <item>Can I delete my conversation history?</item>
+        <item>How can I use the scanning feature to solve problems?</item>
+        <item>Something Else</item>
+    </string-array>
+    <string-array name="support_answers">
+        <item>Starting a subscription is easy! Tap the \'PRO\' button at the top of the Tools screen to open the subscription screen, choose a plan and confirm with Google Play. Enjoy the benefits of our premium features!</item>
+        <item>Being a subscribed member comes with several benefits. These include:\n\n• Scan &amp; Solve instantly\n• Solve problems with one tap\n• Higher word limit when typing messages\n• Many more questions every day\n• Faster response times\n• Full access to every tool</item>
+        <item>Sky is the limit! AI Tutor can assist you on every topic you can think of. From maths to history, from programming to grammar, AI Tutor is here to help you learn. Free users get a set number of questions each day; PRO users get many more.</item>
+        <item>Yes! If you already have AI Tutor PRO, open Settings and tap \'Restore Purchases\' on your other device. Both devices must use the same Google Play account.</item>
+        <item>No, you do not need to create an account to use our app or purchase a subscription. The app works without sign-up and your purchase is linked to your Google Play account.</item>
+        <item>If you have any questions, concerns, or need assistance with our app, our support team is here to help. Choose \'Something Else\' below to send us a message, or use \'Request Feature\' in Settings to share an idea.\n\nPlease provide as much detail as possible about your question or concern. This helps us understand your situation and give you accurate, helpful support.</item>
+        <item>Yes! Protecting your personal information is of utmost importance to us. Your chat history is kept on your phone, and we only send the questions you ask to answer them.</item>
+        <item>Accessing your conversation history is straightforward. Tap \'History\' in the bottom bar to see all your chats, filter them by tool, and open any chat to continue it. Chats you save with the bookmark icon appear in Bookmarks.</item>
+        <item>Yes, you can delete your conversation history.\n\n1. To delete one chat, swipe it left in History and confirm.\n2. To delete everything, open History, tap the Settings icon and choose \'Delete Your Data\'.\n\nPlease note, once you delete your conversation history, it cannot be recovered.</item>
+        <item>Using the scanning feature to solve problems is simple:\n\n1. Tap \'Scan &amp; Solve\' in the bottom bar.\n2. Choose Translate, General or Maths.\n3. Point your camera at the question, or pick a photo from your gallery.\n4. Adjust the frame to cover the exact problem and tap the shutter.\n\nAI Tutor then reads the problem and gives you a step-by-step solution.</item>
+        <item />
+    </string-array>
 </resources>

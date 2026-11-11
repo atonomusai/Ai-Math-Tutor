@@ -14,6 +14,7 @@ All `/v1` calls need `Authorization: Bearer <Firebase ID token>` (from Anonymous
 | GET | `/v1/config` | Features, today's limit, used today, reset time |
 | POST | `/v1/chat` | Every AI feature, streamed as Server-Sent Events |
 | POST | `/v1/transcribe` | Voice to text (multipart `file`, optional `language`) |
+| POST | `/v1/feedback` | Feature request or support message from Settings: `{kind: "feature"\|"support", title?, text, contact?, appVersion?}`. Stored in the D1 `feedback` table; read them with `npx wrangler d1 execute ai_tutor --remote --command "SELECT * FROM feedback ORDER BY id DESC LIMIT 50"` |
 
 ### POST /v1/chat
 
@@ -60,9 +61,9 @@ Ids match `Feature.kt` in the app. Sub-tasks:
 | `santa_ai`, `ai_tutor` | chat |
 | `file_upload` | `fileText` required |
 | `learning_assistant` | `ask`, `explain`, `trivia` |
-| `content_generator` | `essay`, `poem`, `blog`, `script`, `story`, `email`, `social_post` |
+| `content_generator` | `essay`, `poem`, `blog`, `story`, `email`, `social_post` |
 | `language` | `translate`, `grammar` |
-| `essay_helper` | `enhance`, `paraphrase`, `simplify`, `continue`, `shorten`, `expand`, `outline` |
+| `essay_helper` | `enhance`, `paraphrase`, `outline` |
 | `summarizer` | `text`, `book`, `keywords` |
 | `code_enhancer` | `analyze`, `check`, `optimize` |
 
@@ -118,7 +119,7 @@ curl -N http://localhost:8787/v1/chat -H "content-type: application/json" \
 ## Test
 
 `npm test` starts the Worker locally against fake Gemini/Groq/Tavily servers and checks
-sign-in, all feature rules, Gemini-to-Groq fallback, daily limits and voice (30 checks).
+sign-in, all feature rules, Gemini-to-Groq fallback, daily limits and voice (35 checks).
 No keys or internet needed.
 
 ## Watching the free tier

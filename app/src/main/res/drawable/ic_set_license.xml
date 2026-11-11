@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings row icon: license (from Figma) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group
+        android:translateX="1.25"
+        android:translateY="1.25">
+        <path
+            android:pathData="M10.2794 20.75H9.22059C5.22752 20.75 3.23098 20.75 1.99049 19.5784C0.750001 18.4069 0.750001 16.5212 0.750001 12.75V8.75C0.750001 4.97876 0.750001 3.09315 1.99049 1.92157C3.23098 0.75 5.22752 0.75 9.22059 0.75H10.2794C14.2725 0.75 16.269 0.75 17.5095 1.92157C18.75 3.09315 18.75 4.97877 18.75 8.75V9.25"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.5"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M5.75 5.75H13.75"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.5"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M5.75 10.75H10.75"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.5"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M16.75 19.4643V20.75M16.75 13.0357C15.5931 13.0357 14.5739 13.604 13.9762 14.4669C13.6227 14.9771 13.4167 15.5903 13.4167 16.25C13.4167 16.9097 13.6228 17.523 13.9763 18.0333C14.5741 18.8961 15.5932 19.4643 16.75 19.4643M19.5238 14.4669C19.8773 14.9771 20.0833 15.5903 20.0833 16.25C20.0833 16.9097 19.8772 17.523 19.5237 18.0333C18.9259 18.8961 17.9068 19.4643 16.75 19.4643M20.75 13.6786L19.5238 14.4669M19.5238 14.4669C18.9261 13.604 17.9069 13.0357 16.75 13.0357M16.75 13.0357V11.75M12.75 13.6786L13.9762 14.4669M13.9763 18.0333L12.7504 18.8214M19.5237 18.0333L20.7496 18.8214"
+            android:strokeColor="#FFFAFAFA"
+            android:strokeWidth="1.5"
+            android:strokeLineCap="round" />
+    </group>
+</vector>

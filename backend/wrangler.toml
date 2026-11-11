@@ -27,6 +27,7 @@ GROQ_STT_MODEL = "whisper-large-v3-turbo"
 FREE_DAILY_LIMIT = "15"
 PRO_DAILY_LIMIT = "300"
 VOICE_DAILY_LIMIT = "30"
+FEEDBACK_DAILY_LIMIT = "10"
 MAX_OUTPUT_TOKENS = "4096"
 # Largest request text, in characters (history + file text).
 MAX_INPUT_CHARS = "60000"

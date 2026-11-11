@@ -96,3 +96,17 @@ sealed interface ChatEvent {
      */
     data class Error(val code: String, val message: String, val resetAt: String? = null) : ChatEvent
 }
+
+/** Body of POST /v1/feedback (Request Feature, E-mail Support). */
+@Serializable
+data class FeedbackRequest(
+    /** "feature" or "support" */
+    val kind: String,
+    val text: String,
+    val title: String? = null,
+    val contact: String? = null,
+    val appVersion: String? = null,
+)
+
+@Serializable
+data class OkResponse(val ok: Boolean = false)
