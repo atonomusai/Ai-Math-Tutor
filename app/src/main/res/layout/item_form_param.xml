@@ -1,37 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One Advance Parameters row: label (14, grey) and the chosen value (16) with an arrow. -->
+<!-- One Advance Parameters row: label (14, grey), chosen value (16) and arrow. Tapping opens the
+     choices inline as small chips (Figma 2149:15608 / Learning Assistant "Language" open). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?attr/selectableItemBackground"
-    android:gravity="center_vertical"
-    android:orientation="horizontal"
-    android:paddingVertical="16dp">
+    android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/label"
-        android:layout_width="0dp"
+    <LinearLayout
+        android:id="@+id/row"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:fontFamily="@font/dm_sans"
-        android:textColor="@color/text_transparent"
-        android:textSize="14sp"
-        tools:text="Language" />
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingVertical="14dp">
 
-    <TextView
-        android:id="@+id/value"
-        android:layout_width="wrap_content"
+        <TextView
+            android:id="@+id/label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/dm_sans"
+            android:textColor="@color/text_transparent"
+            android:textSize="14sp"
+            tools:text="Language" />
+
+        <TextView
+            android:id="@+id/value"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/dm_sans"
+            android:textColor="@color/text_title"
+            android:textSize="16sp"
+            tools:text="English" />
+
+        <ImageView
+            android:id="@+id/arrow"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginStart="4dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_chevron_down_20" />
+    </LinearLayout>
+
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/options"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:fontFamily="@font/dm_sans"
-        android:textColor="@color/text_title"
-        android:textSize="16sp"
-        tools:text="English" />
-
-    <ImageView
-        android:layout_width="20dp"
-        android:layout_height="20dp"
-        android:layout_marginStart="4dp"
-        android:importantForAccessibility="no"
-        android:src="@drawable/ic_chevron_down_20" />
+        android:layout_marginBottom="8dp"
+        android:visibility="gone"
+        app:chipSpacingHorizontal="8dp"
+        app:chipSpacingVertical="8dp"
+        tools:visibility="visible" />
 </LinearLayout>

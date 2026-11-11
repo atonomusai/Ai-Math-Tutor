@@ -112,6 +112,11 @@
             android:name="featureId"
             android:defaultValue="learning_assistant"
             app:argType="string" />
+        <argument
+            android:name="subtask"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
     </fragment>
 
     <!-- Listen Your Text (Elite tool, reads aloud on the phone) -->

@@ -25,6 +25,8 @@ data class FormChip(
     @StringRes val inputLabel: Int,
     @StringRes val hint: Int,
     val params: List<FormParam>,
+    /** Shows "Add file" under the text box (Explain Concept, Figma 2161:5573). */
+    val allowFile: Boolean = false,
 )
 
 data class ToolConfig(val feature: Feature, val chips: List<FormChip>, val maxChars: Int = 1500)
@@ -60,7 +62,7 @@ object ToolConfigs {
             Feature.LEARNING,
             listOf(
                 FormChip("ask", "Ask Anything", R.drawable.ic_chip_la_ask, q, R.string.form_hint_ask, listOf(language)),
-                FormChip("explain", "Explain Concept", R.drawable.ic_chip_la_explain, q, R.string.form_hint_explain, listOf(language)),
+                FormChip("explain", "Explain Concept", R.drawable.ic_chip_la_explain, q, R.string.form_hint_explain, listOf(language), allowFile = true),
                 FormChip("trivia", "Interactive Trivia", R.drawable.ic_chip_la_trivia, q, write, listOf(difficulty, language)),
             ),
         ),

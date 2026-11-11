@@ -327,4 +327,7 @@
     <string name="msg_prompt_shorter">Make your last answer shorter, keeping only the key points.</string>
     <string name="msg_exported">Saved</string>
     <string name="cd_pause">Pause</string>
+    <string name="cd_clear">Clear text</string>
+    <string name="form_search">Search</string>
+    <string name="form_reading_file">Reading file…</string>
 </resources>

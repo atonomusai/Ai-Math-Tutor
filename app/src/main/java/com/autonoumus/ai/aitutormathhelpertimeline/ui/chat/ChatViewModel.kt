@@ -112,7 +112,7 @@ class ChatViewModel @Inject constructor(
     /** AI Tutor's hello, or Santa's greeting with suggestions (Figma 2183:11841). */
     private fun greeting(app: Application): List<ChatItem> = when (feature) {
         Feature.AI_TUTOR -> listOf(ChatItem.Welcome(app.getString(R.string.chat_hello)))
-        Feature.SANTA -> listOf(ChatItem.Welcome(app.getString(R.string.santa_hello))) +
+        Feature.SANTA -> listOf(ChatItem.Welcome(app.getString(R.string.santa_hello), fullWidth = true)) +
             app.resources.getStringArray(R.array.santa_suggestions).map { ChatItem.Suggestion(it) }
         else -> emptyList()
     }

@@ -5,7 +5,7 @@ sealed interface ChatItem {
     val key: String
 
     /** AI Tutor's greeting bubble. */
-    data class Welcome(val text: String) : ChatItem {
+    data class Welcome(val text: String, val fullWidth: Boolean = false) : ChatItem {
         override val key = "welcome"
     }
 

@@ -58,7 +58,8 @@ class ToolsFragment : Fragment() {
         binding.flashcardCard.clipToOutline = true
         binding.proButton.clipToOutline = true // the mascot is cut off by the button's shape
         binding.proButton.setOnClickListener { nav.navigate(R.id.purchaseFragment) }
-        binding.startLearning.setOnClickListener { nav.navigate(R.id.chatFragment, bundleOf("featureId" to Feature.LEARNING.id, "subtask" to "trivia")) }
+        // Opens Learning Assistant on Interactive Trivia, ready for a topic.
+        binding.startLearning.setOnClickListener { nav.navigate(R.id.toolFormFragment, bundleOf("featureId" to Feature.LEARNING.id, "subtask" to "trivia")) }
 
         binding.eliteHeader.sectionTitle.setText(R.string.elite_tools)
         binding.eliteHeader.seeAll.isVisible = true

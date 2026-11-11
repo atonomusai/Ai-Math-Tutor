@@ -4,6 +4,7 @@ import android.content.Context
 import android.view.View
 import androidx.core.view.updateLayoutParams
 import com.autonoumus.ai.aitutormathhelpertimeline.core.util.AppLanguages
+import com.autonoumus.ai.aitutormathhelpertimeline.ui.settings.ChoiceSheets
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemChoiceBinding
 import android.view.LayoutInflater
 import android.widget.EditText
@@ -27,6 +28,11 @@ object OptionsSheet {
         allowOther: Boolean,
         onPick: (String) -> Unit,
     ) {
+        // Language lists use the Figma "Select Language" sheet (flags, search pill, Done).
+        if (options.any { option -> AppLanguages.ALL.any { it.name == option } }) {
+            ChoiceSheets.languageList(context, context.getString(R.string.scan_select_language), options, selected, onPick)
+            return
+        }
         val dialog = BottomSheetDialog(context)
         val b = SheetOptionsBinding.inflate(LayoutInflater.from(context))
         dialog.setContentView(b.root)
@@ -79,7 +85,7 @@ object OptionsSheet {
         dialog.show()
     }
 
-    private fun askOther(context: Context, title: String, onPick: (String) -> Unit) {
+    fun askOther(context: Context, title: String, onPick: (String) -> Unit) {
         val input = EditText(context).apply { hint = context.getString(R.string.form_other_hint) }
         AlertDialog.Builder(context)
             .setTitle(title)

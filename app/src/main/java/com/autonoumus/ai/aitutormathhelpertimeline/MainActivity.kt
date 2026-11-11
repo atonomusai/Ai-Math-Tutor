@@ -1,6 +1,8 @@
 package com.autonoumus.ai.aitutormathhelpertimeline
 
+import android.content.Context
 import android.graphics.Color
+import com.autonoumus.ai.aitutormathhelpertimeline.core.util.DesignScale
 import android.os.Bundle
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
@@ -14,6 +16,11 @@ import dagger.hilt.android.AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
+
+    /** Same proportions as Figma on every screen size (see DesignScale). */
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(DesignScale.wrap(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // The design is dark-only: light system bar icons on a black background.

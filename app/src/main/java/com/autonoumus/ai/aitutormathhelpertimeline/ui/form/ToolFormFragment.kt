@@ -1,5 +1,13 @@
 package com.autonoumus.ai.aitutormathhelpertimeline.ui.form
 
+import androidx.lifecycle.lifecycleScope
+import com.autonoumus.ai.aitutormathhelpertimeline.core.util.DocumentText
+import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemParamOptionBinding
+import com.autonoumus.ai.aitutormathhelpertimeline.databinding.SheetScanPhotoBinding
+import com.google.android.material.bottomsheet.BottomSheetDialog
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import android.net.Uri
 import android.os.Bundle
 import android.text.InputFilter
@@ -44,6 +52,13 @@ class ToolFormFragment : Fragment() {
     /** Chosen parameter values per chip: chipIndex -> (key -> value). */
     private val values = mutableMapOf<Int, MutableMap<String, String>>()
     private var photoUri: Uri? = null
+    /** Key of the Advance Parameters row whose choices are open. */
+    private var openParam: String? = null
+    private var fileName: String? = null
+
+    private val pickFile = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) readFile(uri)
+    }
 
     private val pickPhoto = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) recognize(uri)
@@ -61,12 +76,15 @@ class ToolFormFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         val feature = Feature.fromId(arguments?.getString("featureId").orEmpty()) ?: Feature.LEARNING
         config = ToolConfigs.ALL[feature] ?: ToolConfigs.ALL.getValue(Feature.LEARNING)
-        chipIndex = savedInstanceState?.getInt("chip") ?: 0
+        val startChip = config.chips.indexOfFirst { it.subtask == arguments?.getString("subtask") }.coerceAtLeast(0)
+        chipIndex = savedInstanceState?.getInt("chip") ?: startChip
 
         binding.title.text = feature.title
         binding.back.setOnClickListener { findNavController().navigateUp() }
         binding.input.filters = arrayOf(InputFilter.LengthFilter(config.maxChars))
         binding.input.doAfterTextChanged { updateCounter() }
+        binding.clear.setOnClickListener { binding.input.text = null }
+        binding.addFile.setOnClickListener { pickFile.launch(DocumentText.PICKER_TYPES) }
         binding.addFromPhoto.setOnClickListener { choosePhotoSource() }
         binding.generate.setOnClickListener { generate(feature) }
 
@@ -97,6 +115,8 @@ class ToolFormFragment : Fragment() {
         }
         binding.inputLabel.setText(chip.inputLabel)
         binding.input.setHint(chip.hint)
+        binding.addFile.isVisible = chip.allowFile
+        openParam = null
         renderParams()
     }
 
@@ -108,45 +128,101 @@ class ToolFormFragment : Fragment() {
         chip.params.forEach { param ->
             val value = chosen.getOrPut(param.key) { param.options.first() }
             val row = ItemFormParamBinding.inflate(layoutInflater, binding.params, false)
+            val open = openParam == param.key
             row.label.text = param.label
             row.value.text = value
-            row.root.setOnClickListener {
-                OptionsSheet.show(requireContext(), param.label, param.options, value, param.searchable, param.allowOther) { picked ->
+            row.arrow.rotation = if (open) 180f else 0f
+            row.row.setOnClickListener {
+                openParam = if (open) null else param.key
+                renderParams()
+            }
+            row.options.isVisible = open
+            if (open) {
+                val pick = { picked: String ->
                     chosen[param.key] = picked
+                    openParam = null
                     renderParams()
+                }
+                // Long lists (languages) show the first few; Search opens the full list.
+                val shown = if (param.searchable) {
+                    (param.options.take(LANGUAGE_CHIPS) + value).distinct()
+                } else {
+                    (param.options + value).distinct()
+                }
+                shown.forEach { option -> row.options.addView(optionChip(option, option == value) { pick(option) }) }
+                when {
+                    param.searchable -> row.options.addView(optionChip(getString(R.string.form_search), false, search = true) {
+                        OptionsSheet.show(requireContext(), param.label, param.options, value, true, param.allowOther) { pick(it) }
+                    })
+                    param.allowOther -> row.options.addView(optionChip(getString(R.string.form_other), false) {
+                        OptionsSheet.askOther(requireContext(), param.label) { pick(it) }
+                    })
                 }
             }
             binding.params.addView(row.root)
         }
     }
 
+    private fun optionChip(text: String, selected: Boolean, search: Boolean = false, onClick: () -> Unit): View {
+        val b = ItemParamOptionBinding.inflate(layoutInflater, null, false)
+        b.text.text = text
+        b.text.setTextColor(requireContext().getColor(if (selected) R.color.text_selected else R.color.text_transparent))
+        b.root.setBackgroundResource(if (selected) R.drawable.bg_param_option_selected else R.drawable.bg_param_option)
+        b.icon.isVisible = search
+        b.root.setOnClickListener { onClick() }
+        return b.root
+    }
+
+    /** Explain Concept: the document's text is added to the question box. */
+    private fun readFile(uri: Uri) {
+        val context = requireContext().applicationContext
+        binding.addFileText.setText(R.string.form_reading_file)
+        viewLifecycleOwner.lifecycleScope.launch {
+            val name = withContext(Dispatchers.IO) { DocumentText.displayName(context, uri) }
+            val text = withContext(Dispatchers.IO) { DocumentText.read(context, uri) }
+            val b = _binding ?: return@launch
+            if (text == null) {
+                b.addFileText.setText(R.string.prompt_add_file)
+                Toast.makeText(context, R.string.prompt_file_unreadable, Toast.LENGTH_SHORT).show()
+                return@launch
+            }
+            fileName = name
+            b.addFileText.text = name
+            val current = b.input.text?.toString().orEmpty()
+            val joined = if (current.isBlank()) text else "$current\n\n$text"
+            b.input.setText(joined.take(config.maxChars))
+            b.input.setSelection(b.input.text?.length ?: 0)
+        }
+    }
+
     private fun updateCounter() {
         val length = binding.input.text?.length ?: 0
         binding.counter.text = getString(R.string.form_counter, length, config.maxChars)
+        binding.clear.isVisible = length > 0
         val enabled = binding.input.text?.isNotBlank() == true
         binding.generate.isEnabled = enabled
         binding.generate.setBackgroundResource(if (enabled) R.drawable.bg_cta_primary else R.drawable.bg_cta_disabled)
         binding.generate.setTextColor(requireContext().getColor(if (enabled) R.color.black else R.color.cta_disabled_text))
     }
 
+    /** "Scan photo" sheet (Figma 2148:12236): camera or photo library. */
     private fun choosePhotoSource() {
-        OptionsSheet.show(
-            requireContext(),
-            getString(R.string.form_scan_photo),
-            listOf(getString(R.string.form_take_photo), getString(R.string.form_photo_library)),
-            selected = null,
-            searchable = false,
-            allowOther = false,
-        ) { picked ->
-            if (picked == getString(R.string.form_take_photo)) {
-                val file = File(requireContext().cacheDir, "form_photo_${System.currentTimeMillis()}.jpg")
-                val uri = FileProvider.getUriForFile(requireContext(), "${requireContext().packageName}.files", file)
-                photoUri = uri
-                takePhoto.launch(uri)
-            } else {
-                pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-            }
+        val dialog = BottomSheetDialog(requireContext())
+        val sheet = SheetScanPhotoBinding.inflate(layoutInflater)
+        dialog.setContentView(sheet.root)
+        (sheet.root.parent as? View)?.setBackgroundColor(android.graphics.Color.TRANSPARENT)
+        sheet.takePhoto.setOnClickListener {
+            dialog.dismiss()
+            val file = File(requireContext().cacheDir, "form_photo_${System.currentTimeMillis()}.jpg")
+            val uri = FileProvider.getUriForFile(requireContext(), "${requireContext().packageName}.files", file)
+            photoUri = uri
+            takePhoto.launch(uri)
         }
+        sheet.photoLibrary.setOnClickListener {
+            dialog.dismiss()
+            pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        }
+        dialog.show()
     }
 
     /** Reads the text in the photo on the phone (ML Kit) and adds it to the input. */
@@ -181,6 +257,10 @@ class ToolFormFragment : Fragment() {
                 "targetLanguage" to options["target_language"],
             ),
         )
+    }
+
+    private companion object {
+        const val LANGUAGE_CHIPS = 7
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

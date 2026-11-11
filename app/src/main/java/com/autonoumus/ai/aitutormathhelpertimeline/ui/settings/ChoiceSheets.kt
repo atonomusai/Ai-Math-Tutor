@@ -28,7 +28,7 @@ object ChoiceSheets {
         tts = TextToSpeech(context.applicationContext) { status -> ready = status == TextToSpeech.SUCCESS }
         show(
             context = context,
-            title = R.string.settings_change_voice,
+            title = context.getString(R.string.settings_change_voice),
             button = R.string.settings_save,
             options = Voices.ALL.map { Option(it.id, it.name, it.image) },
             selected = Voices.byId(current).id,
@@ -52,7 +52,7 @@ object ChoiceSheets {
 
     fun languages(context: Context, current: String, onDone: (String) -> Unit) = show(
         context = context,
-        title = R.string.settings_change_language,
+        title = context.getString(R.string.settings_change_language),
         button = R.string.settings_done,
         options = AppLanguages.ALL.map { Option(it.code, it.name, it.flag) },
         selected = AppLanguages.ALL.firstOrNull { it.code == current }?.code ?: "en",
@@ -64,9 +64,30 @@ object ChoiceSheets {
         onClosed = {},
     )
 
+    /**
+     * "Select Language" sheet (Figma 2132:10445) for any list of language names: flag when we have
+     * one, search, radio rows, Done.
+     */
+    fun languageList(context: Context, title: String, options: List<String>, selected: String?, onDone: (String) -> Unit) {
+        val flags = AppLanguages.ALL.associate { it.name to it.flag }
+        show(
+            context = context,
+            title = title,
+            button = R.string.settings_done,
+            options = options.map { Option(it, it, flags[it] ?: 0) },
+            selected = selected ?: options.first(),
+            imageDp = 36,
+            showWave = false,
+            searchable = true,
+            onTap = {},
+            onDone = onDone,
+            onClosed = {},
+        )
+    }
+
     private fun show(
         context: Context,
-        title: Int,
+        title: CharSequence,
         button: Int,
         options: List<Option>,
         selected: String,
@@ -83,7 +104,7 @@ object ChoiceSheets {
         (b.root.parent as? View)?.setBackgroundColor(Color.TRANSPARENT)
         dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
         dialog.behavior.skipCollapsed = true
-        b.title.setText(title)
+        b.title.text = title
         b.done.setText(button)
         b.searchBox.isVisible = searchable
 
@@ -101,7 +122,9 @@ object ChoiceSheets {
                 val row = ItemChoiceBinding.inflate(LayoutInflater.from(context), b.list, false)
                 val on = option.id == choice
                 row.root.setBackgroundResource(if (on) R.drawable.bg_choice_selected else 0)
-                row.image.setImageResource(option.image)
+                // Languages without a flag keep the same text position.
+                row.image.visibility = if (option.image == 0) View.INVISIBLE else View.VISIBLE
+                if (option.image != 0) row.image.setImageResource(option.image)
                 row.image.clipToOutline = true
                 row.image.updateLayoutParams { width = (imageDp * density).toInt(); height = (imageDp * density).toInt() }
                 row.name.text = option.name

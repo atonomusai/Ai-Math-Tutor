@@ -66,7 +66,15 @@ class ChatAdapter(private val actions: ChatActions) :
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         when (val item = getItem(position)) {
-            is ChatItem.Welcome -> (holder as WelcomeHolder).b.text.text = item.text
+            is ChatItem.Welcome -> (holder as WelcomeHolder).b.apply {
+                text.text = item.text
+                // Santa AI's greeting spans the width like its suggestions (Figma 2183:11841).
+                val density = root.resources.displayMetrics.density
+                root.setPaddingRelative(root.paddingStart, root.paddingTop, ((if (item.fullWidth) 16 else 48) * density).toInt(), root.paddingBottom)
+                text.layoutParams = text.layoutParams.apply {
+                    width = if (item.fullWidth) ViewGroup.LayoutParams.MATCH_PARENT else ViewGroup.LayoutParams.WRAP_CONTENT
+                }
+            }
             is ChatItem.User -> if (holder is BubbleHolder) holder.bind(item) else (holder as UserHolder).bind(item)
             is ChatItem.Ai -> (holder as AiHolder).bind(item)
             is ChatItem.Suggestion -> (holder as SuggestionHolder).b.apply {

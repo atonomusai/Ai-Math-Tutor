@@ -73,15 +73,33 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
                 <TextView
-                    android:id="@+id/inputLabel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/dm_sans"
-                    android:includeFontPadding="false"
-                    android:textColor="@color/text_title"
-                    android:textSize="20sp"
-                    tools:text="@string/form_question" />
+                        android:id="@+id/inputLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/dm_sans"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/text_title"
+                        android:textSize="20sp"
+                        tools:text="@string/form_question" />
+
+                    <!-- Clears the text (Figma 2160:4937) -->
+                    <ImageButton
+                        android:id="@+id/clear"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="end|center_vertical"
+                        android:background="@drawable/bg_circle_soft"
+                        android:contentDescription="@string/cd_clear"
+                        android:padding="6dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_close_white"
+                        android:visibility="gone" />
+                </FrameLayout>
 
                 <EditText
                     android:id="@+id/input"
@@ -131,6 +149,38 @@
                         android:textSize="12sp"
                         tools:text="0/1500" />
                 </LinearLayout>
+            </LinearLayout>
+
+            <!-- Explain Concept: add a document (Figma 2161:5573) -->
+            <LinearLayout
+                android:id="@+id/addFile"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_cta_disabled"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_file_add" />
+
+                <TextView
+                    android:id="@+id/addFileText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:ellipsize="middle"
+                    android:fontFamily="@font/dm_sans_medium"
+                    android:maxWidth="240dp"
+                    android:singleLine="true"
+                    android:text="@string/prompt_add_file"
+                    android:textColor="@color/text_title"
+                    android:textSize="20sp" />
             </LinearLayout>
 
             <!-- Advance Parameters -->
