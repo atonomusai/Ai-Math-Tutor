@@ -133,7 +133,7 @@ curl -N http://localhost:8787/v1/chat -H "content-type: application/json" \
 ## Test
 
 `npm test` starts the Worker locally against fake Gemini/Groq/Tavily servers and checks
-sign-in, all feature rules, Gemini-to-Groq fallback, daily limits and voice (37 checks).
+sign-in, all feature rules, Gemini-to-Groq fallback, daily limits and voice (38 checks).
 No keys or internet needed.
 
 ## Watching the free tier

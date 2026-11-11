@@ -133,6 +133,9 @@ try {
   const bob = await token("bob");
   r = await chat(bob, { feature: "youtube_summary", messages: ask("Summarize"), youtubeUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" });
   check("youtube_summary sends the video link", r.answer.includes("video=true"), r.answer);
+  r = await chat(bob, { feature: "youtube_summary", messages: ask("Summarize"), youtubeUrl: "https://youtu.be/dQw4w9WgXcQ?si=abc123" });
+  const ytSent = JSON.stringify(seen.filter((x) => x.path.includes(":streamGenerateContent")).at(-1).body);
+  check("short YouTube link sent in standard form", ytSent.includes("https://www.youtube.com/watch?v=dQw4w9WgXcQ") && !ytSent.includes("si=abc"));
   r = await chat(bob, { feature: "youtube_summary", messages: ask("Summarize"), youtubeUrl: "https://evil.example/watch?v=1" });
   check("non-YouTube link -> 400", r.status === 400);
 

@@ -29,6 +29,15 @@ const MAX_MESSAGES = 20;
 const MAX_IMAGE_BASE64 = 2_000_000; // about 1.5 MB photo; the app sends ~200 KB
 const YOUTUBE = /^https:\/\/(www\.|m\.)?(youtube\.com\/(watch\?v=|shorts\/|live\/)|youtu\.be\/)[\w-]{6,}/;
 
+/**
+ * Gemini reads YouTube links in the standard form. Short links (youtu.be), Shorts, live links and
+ * extra parameters (?si=..., &t=...) are turned into https://www.youtube.com/watch?v=<id>.
+ */
+export function canonicalYoutube(url: string): string {
+  const m = url.match(/(?:watch\?v=|shorts\/|live\/|youtu\.be\/)([\w-]{6,})/);
+  return m ? `https://www.youtube.com/watch?v=${m[1]}` : url;
+}
+
 /** Checks the request and returns the feature and a provider-ready input. */
 export function prepare(body: unknown, env: Env): { feature: FeatureSpec; input: ChatInput; req: ChatRequest } {
   if (!body || typeof body !== "object") throw new BadRequest("body must be JSON");
@@ -78,7 +87,7 @@ export function prepare(body: unknown, env: Env): { feature: FeatureSpec; input:
     }),
     messages,
     image: req.image,
-    youtubeUrl: feature.needsYoutube ? req.youtubeUrl : undefined,
+    youtubeUrl: feature.needsYoutube && req.youtubeUrl ? canonicalYoutube(req.youtubeUrl) : undefined,
     temperature: feature.temperature,
     maxOutputTokens: int(env.MAX_OUTPUT_TOKENS, 4096),
   };
