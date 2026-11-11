@@ -3,7 +3,7 @@ import { FEATURE_BY_ID, systemPrompt, type FeatureSpec } from "./features";
 import { geminiCandidate } from "./providers/gemini";
 import { groqCandidate } from "./providers/groq";
 import { sseData, type Candidate, type ChatInput, type ChatMessage, type ImageInput } from "./providers/types";
-import { resultsAsContext, webSearch, type SearchResult } from "./search";
+import { isSmallTalk, resultsAsContext, webSearch, type SearchResult } from "./search";
 import { giveBack, recordProvider } from "./usage";
 
 /** Body of POST /v1/chat, sent by the app. */
@@ -126,7 +126,8 @@ export function streamAnswer(
     const stats: Promise<unknown>[] = [];
     try {
       // Browsing Chat: search first, then give the results to the AI.
-      if (feature.webSearch) {
+      // Greetings like "hi" skip the search: faster, and the answer stays short.
+      if (feature.webSearch && !isSmallTalk(lastUserText(input))) {
         let results: SearchResult[] = [];
         try {
           if (env.TAVILY_API_KEY) results = await webSearch(lastUserText(input), env.TAVILY_API_KEY, env.TAVILY_BASE_URL);

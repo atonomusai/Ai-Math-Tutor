@@ -126,6 +126,9 @@ try {
   check("browsing_chat returns sources", src?.items?.length === 2 && src.items[0].url === "https://example.com/1");
   const sent = seen.filter((s) => s.path.includes("gemini-ok")).at(-1).body.contents.at(-1).parts.at(-1).text;
   check("web results given to the AI", sent.includes("Fresh fact number one") && sent.includes("Question: latest news?"));
+  const searchesBefore = seen.filter((x) => x.path === "/search").length;
+  r = await chat(alice, { feature: "browsing_chat", messages: ask("Hy") });
+  check("browsing_chat greeting skips web search", seen.filter((x) => x.path === "/search").length === searchesBefore && !r.events?.some((e) => e.type === "sources"));
 
   const bob = await token("bob");
   r = await chat(bob, { feature: "youtube_summary", messages: ask("Summarize"), youtubeUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" });

@@ -30,7 +30,10 @@ Write in clear, friendly language suited to a student. Be accurate; if you are n
 Format with Markdown: short paragraphs, headings and lists where they help.
 Write all math in LaTeX: $...$ inline and $$...$$ on its own line. Never put LaTeX inside code blocks.
 Put code in fenced code blocks with the language name.
-Refuse harmful, adult or dangerous requests politely, and steer back to learning.`;
+Refuse harmful, adult or dangerous requests politely, and steer back to learning.
+Match the length to the message: a greeting, thanks or small talk gets one or two friendly sentences
+and an offer to help; a simple question gets a short, direct answer; go into detail only when the
+question needs it or the student asks. Never list several meanings of a greeting.`;
 
 const MATH_STEPS = `Solve the problem step by step:
 1. Restate the problem in one line (as LaTeX).
