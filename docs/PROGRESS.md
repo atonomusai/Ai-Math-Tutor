@@ -36,6 +36,7 @@ Last updated: 11 Nov 2026. Project: `D:\Client\Aitutormathhelpertimeline` (git).
 | Screen | Browsing Chat, YouTube Summary, File Upload start sheet (PDF/Word/text read on the phone), Santa AI, Listen Your Text | `ui/prompt/`, `ui/listen/`, `core/util/DocumentText.kt` |
 | Screen | History, Bookmarks, Elite Tools sheet, No Connection sheet, review sheet | `ui/history/`, `ui/common/Sheets.kt` |
 | Screen | Settings: Change Voice, Change Language, Request Feature, E-mail Support FAQ, Restore Purchases, Promo code (Play redeem), Delete Your Data, Cancel Subscription | `ui/settings/` |
+| Backend | **Live** at `https://ai-tutor.zoyaawan4900.workers.dev/` (11 Nov 2026): D1 `ai_tutor`, Firebase project `ai-tutor-dfb1e`, Gemini/Groq/Tavily keys verified with `/health?keys=1`; redeploy with `backend/deploy.ps1` or `npx wrangler deploy` | `backend/` |
 | Backend | `/v1/feedback` (Request Feature, support messages) into D1 `feedback`; 35-check test passes | `backend/` |
 
 ## Still to do
@@ -45,7 +46,6 @@ Last updated: 11 Nov 2026. Project: `D:\Client\Aitutormathhelpertimeline` (git).
   (Restore Purchases already reads `pro` from `/v1/config`).
 - Firebase: add `google-services.json`, switch `AuthModule` to a Firebase token provider, enable the
   Firebase lines in `app/build.gradle.kts`.
-- Deploy the backend (steps in `backend/README.md`, includes migration 0002) once the Gemini, Groq and Tavily keys exist.
 - Real links for Privacy Policy, Terms and Community Guidelines (`privacy_url`, `terms_url`, `guidelines_url` in strings.xml).
 - Translations for the 8 app languages (only English text exists; the AI already replies in the chosen language).
 
