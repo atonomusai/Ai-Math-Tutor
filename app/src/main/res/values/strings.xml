@@ -81,7 +81,6 @@
     <string name="trial_enabled_title">3-day free trial</string>
     <string name="trial_enabled_sub">is enabled</string>
     <string name="billing_not_ready">Purchases will be available soon.</string>
-    <string name="restore_none">No previous purchases found.</string>
     <!-- Chat (Figma: AI - Tutor & Maths Helper, General, Thank you) -->
     <string name="chat_hello">Hello! I\'m your AI - Tutor &amp; Math\'s Helper, eager to help you with your questions! 😊</string>
     <string name="chat_active">Active</string>
@@ -328,6 +327,5 @@
     <string name="msg_exported">Saved</string>
     <string name="cd_pause">Pause</string>
     <string name="cd_clear">Clear text</string>
-    <string name="form_search">Search</string>
     <string name="form_reading_file">Reading file…</string>
 </resources>
