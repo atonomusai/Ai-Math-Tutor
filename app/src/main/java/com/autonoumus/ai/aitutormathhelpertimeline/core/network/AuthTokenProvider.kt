@@ -1,5 +1,12 @@
 package com.autonoumus.ai.aitutormathhelpertimeline.core.network
 
+import android.content.Context
+import android.util.Log
+import com.google.android.gms.tasks.Tasks
+import com.google.firebase.FirebaseApp
+import com.google.firebase.auth.FirebaseAuth
+import dagger.hilt.android.qualifiers.ApplicationContext
+import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -12,12 +19,27 @@ interface AuthTokenProvider {
 }
 
 /**
- * Used until Firebase is added (google-services.json). Sends no token, which works with the
- * backend running locally with AUTH_DISABLED=true. Replaced by FirebaseTokenProvider:
- *   FirebaseAuth.getInstance().currentUser ?: Tasks.await(signInAnonymously())
- *   then Tasks.await(user.getIdToken(false)).token
+ * Signs in anonymously with Firebase the first time (no login screen) and returns the ID token.
+ * Firebase refreshes the token itself before it expires (1 hour). Returns null while
+ * app/google-services.json is missing, which only works with a local backend (AUTH_DISABLED=true).
  */
 @Singleton
-class NoAuthTokenProvider @Inject constructor() : AuthTokenProvider {
-    override fun currentToken(): String? = null
+class FirebaseTokenProvider @Inject constructor(
+    @ApplicationContext private val context: Context,
+) : AuthTokenProvider {
+
+    override fun currentToken(): String? {
+        if (FirebaseApp.getApps(context).isEmpty()) return null
+        return runCatching {
+            val auth = FirebaseAuth.getInstance()
+            val user = auth.currentUser
+                ?: Tasks.await(auth.signInAnonymously(), TIMEOUT_S, TimeUnit.SECONDS).user
+                ?: return null
+            Tasks.await(user.getIdToken(false), TIMEOUT_S, TimeUnit.SECONDS).token
+        }.onFailure { Log.w("Auth", "Firebase sign-in failed", it) }.getOrNull()
+    }
+
+    private companion object {
+        const val TIMEOUT_S = 15L
+    }
 }

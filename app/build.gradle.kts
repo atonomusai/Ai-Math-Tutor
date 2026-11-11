@@ -7,9 +7,13 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
     alias(libs.plugins.navigation.safeargs)
-    // Day 4: uncomment both once app/google-services.json is added from the Firebase console.
-    // alias(libs.plugins.google.services)
-    // alias(libs.plugins.firebase.crashlytics)
+}
+
+// Firebase turns on by itself once app/google-services.json (Firebase console > Project settings >
+// Your apps) is in place. Without it the app still builds and runs, just without sign-in.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+    apply(plugin = "com.google.firebase.crashlytics")
 }
 
 // Backend address comes from local.properties (not committed), e.g.
@@ -110,12 +114,12 @@ dependencies {
     implementation(libs.mlkit.text.recognition)
     implementation(libs.mlkit.translate)
 
-    // Firebase (Day 4): Anonymous Auth, Remote Config, Crashlytics, Analytics
-    // implementation(platform(libs.firebase.bom))
-    // implementation(libs.firebase.auth)
-    // implementation(libs.firebase.config)
-    // implementation(libs.firebase.crashlytics)
-    // implementation(libs.firebase.analytics)
+    // Firebase: Anonymous Auth (backend sign-in), Remote Config, Crashlytics, Analytics
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.config)
+    implementation(libs.firebase.crashlytics)
+    implementation(libs.firebase.analytics)
 
     // Tests
     testImplementation(libs.junit)

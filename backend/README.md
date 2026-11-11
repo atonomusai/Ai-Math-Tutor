@@ -84,6 +84,20 @@ Prompts live in `src/features.ts`; edit and redeploy, no app update needed.
 
 Going paid later = turn on billing for the same Gemini key. Nothing here changes.
 
+## Deploy (Windows, one command)
+
+Needs Node.js 20+, a Cloudflare account, the Gemini/Groq/Tavily keys and the Firebase project id.
+In PowerShell, from this folder:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\deploy.ps1
+```
+
+It signs in to Cloudflare, creates or reuses the `ai_tutor` database, writes its id and the
+Firebase project id into `wrangler.toml`, creates the tables, asks for the three keys (saved as
+Cloudflare secrets), deploys, writes `BACKEND_BASE_URL` into `../local.properties` and checks
+`/health`. Run it again any time to redeploy.
+
 ## Deploy (once)
 
 Needs Node 20+ and the Cloudflare account from the setup doc.
