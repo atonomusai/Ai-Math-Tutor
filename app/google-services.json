@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "536277805654",
+    "project_id": "ai-tutor-dfb1e",
+    "storage_bucket": "ai-tutor-dfb1e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:536277805654:android:f44bc5718e1956866929f7",
+        "android_client_info": {
+          "package_name": "com.autonoumus.ai.aitutormathhelpertimeline"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB3Eqepcz3Yu96Caaqvk9fmXrOO0jY0LHA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
