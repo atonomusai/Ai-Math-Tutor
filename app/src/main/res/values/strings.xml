@@ -250,6 +250,10 @@
     <string name="request_submit">Submit</string>
     <string name="request_sent">Thanks! We received your message.</string>
     <string name="request_failed">Couldn\'t send. Check your connection and try again.</string>
+    <string name="limit_title">Daily limit reached</string>
+    <string name="limit_body">You\'ve used all of today\'s free questions. Come back tomorrow, or get PRO for many more questions every day.</string>
+    <string name="limit_body_time">You\'ve used all of today\'s free questions. They come back at %1$s, or get PRO for many more questions every day.</string>
+    <string name="limit_get_pro">Get PRO</string>
     <string name="request_limit">You\'ve sent many messages today. Please try again tomorrow.</string>
     <string name="support_message_title">Message</string>
     <string name="support_subject_hint">Subject (Optional)</string>

@@ -35,7 +35,7 @@ import javax.inject.Inject
 /** One-off things the screen should do. */
 sealed interface ChatUiEvent {
     data class Toast(val textRes: Int) : ChatUiEvent
-    data object OpenPurchase : ChatUiEvent
+    data class LimitReached(val resetAt: String?) : ChatUiEvent
 }
 
 /**
@@ -219,7 +219,7 @@ class ChatViewModel @Inject constructor(
             val error = failed
             if (error != null && answer.isEmpty()) {
                 update(streamingId) { it.copy(text = error.message, streaming = false, error = true) }
-                if (error.code == "limit_reached") _events.tryEmit(ChatUiEvent.OpenPurchase)
+                if (error.code == "limit_reached") _events.tryEmit(ChatUiEvent.LimitReached(error.resetAt))
             } else {
                 val savedId = save("assistant", answer.toString())
                 _items.value = _items.value.map {

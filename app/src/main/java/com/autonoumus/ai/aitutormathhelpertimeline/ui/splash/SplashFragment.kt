@@ -1,6 +1,7 @@
 package com.autonoumus.ai.aitutormathhelpertimeline.ui.splash
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -14,6 +15,7 @@ import com.autonoumus.ai.aitutormathhelpertimeline.databinding.FragmentSplashBin
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -35,8 +37,16 @@ class SplashFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         viewLifecycleOwner.lifecycleScope.launch {
             delay(SPLASH_MS)
-            val next = if (preferences.onboardingDone.first()) R.id.toolsFragment else R.id.getStartedFragment
-            findNavController().navigate(next, null, navOptions { popUpTo(R.id.splashFragment) { inclusive = true } })
+            // Never wait on anything slow here: no network, no sign-in, no limits. If the saved
+            // setting can't be read in time, treat it as a first launch and carry on.
+            val done = runCatching { withTimeoutOrNull(READ_TIMEOUT_MS) { preferences.onboardingDone.first() } }
+                .onFailure { Log.e(TAG, "Couldn't read onboarding flag", it) }
+                .getOrNull() ?: false
+            val next = if (done) R.id.toolsFragment else R.id.getStartedFragment
+            val nav = findNavController()
+            if (nav.currentDestination?.id != R.id.splashFragment) return@launch
+            runCatching { nav.navigate(next, null, navOptions { popUpTo(R.id.splashFragment) { inclusive = true } }) }
+                .onFailure { Log.e(TAG, "Couldn't open ${resources.getResourceEntryName(next)}", it) }
         }
     }
 
@@ -47,5 +57,7 @@ class SplashFragment : Fragment() {
 
     private companion object {
         const val SPLASH_MS = 1500L
+        const val READ_TIMEOUT_MS = 2000L
+        const val TAG = "Splash"
     }
 }

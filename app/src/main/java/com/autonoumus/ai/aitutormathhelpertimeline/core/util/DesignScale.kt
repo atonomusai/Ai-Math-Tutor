@@ -20,7 +20,9 @@ object DesignScale {
     const val DESIGN_WIDTH_DP = 412f
     private const val MAX_FONT_SCALE = 1.15f
 
-    fun wrap(base: Context): Context {
+    fun wrap(base: Context): Context = runCatching { scaled(base) }.getOrDefault(base)
+
+    private fun scaled(base: Context): Context {
         val config = Configuration(base.resources.configuration)
         val shortSidePx = screenShortSidePx(base)
         if (shortSidePx <= 0) return base

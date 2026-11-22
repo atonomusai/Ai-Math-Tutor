@@ -24,6 +24,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.autonoumus.ai.aitutormathhelpertimeline.R
 import com.autonoumus.ai.aitutormathhelpertimeline.core.model.Feature
 import com.autonoumus.ai.aitutormathhelpertimeline.core.model.FeatureGroup
+import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.Sheets
 import com.autonoumus.ai.aitutormathhelpertimeline.core.util.ImageUtils
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.FragmentChatBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.SheetReviewBinding
@@ -144,7 +145,9 @@ class ChatFragment : Fragment(), ChatActions {
                     viewModel.events.collect { event ->
                         when (event) {
                             is ChatUiEvent.Toast -> showToast(getString(event.textRes))
-                            ChatUiEvent.OpenPurchase -> findNavController().navigate(R.id.purchaseFragment)
+                            is ChatUiEvent.LimitReached -> Sheets.limitReached(requireContext(), event.resetAt) {
+                                findNavController().navigate(R.id.purchaseFragment)
+                            }
                         }
                     }
                 }

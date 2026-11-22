@@ -43,6 +43,36 @@ object Sheets {
         dialog.show()
     }
 
+    /**
+     * Shown on a screen that sent a question when today's free questions are used up.
+     * The app itself is never blocked; the student can keep reading history and using the app.
+     */
+    fun limitReached(context: Context, resetAt: String?, onGetPro: () -> Unit) {
+        val b = DialogConfirmBinding.inflate(LayoutInflater.from(context))
+        val dialog = Dialog(context)
+        dialog.setContentView(b.root)
+        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        b.title.setText(R.string.limit_title)
+        val time = resetAt?.let { localTime(context, it) }
+        b.body.text = if (time != null) context.getString(R.string.limit_body_time, time) else context.getString(R.string.limit_body)
+        b.action.setText(R.string.limit_get_pro)
+        b.action.setTextColor(context.getColor(R.color.text_title))
+        b.close.setOnClickListener { dialog.dismiss() }
+        b.action.setOnClickListener {
+            dialog.dismiss()
+            onGetPro()
+        }
+        dialog.show()
+    }
+
+    /** "2026-11-23T00:00:00Z" -> "5:00 AM" in the phone's time zone; null if it can't be read. */
+    private fun localTime(context: Context, iso: String): String? = runCatching {
+        val date = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", java.util.Locale.US)
+            .apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }
+            .parse(iso.take(19)) ?: return null
+        android.text.format.DateFormat.getTimeFormat(context).format(date)
+    }.getOrNull()
+
     /** "No Connection" sheet with Try Again (Figma 2216:8516). */
     fun noConnection(context: Context, onRetry: () -> Unit) {
         val dialog = BottomSheetDialog(context)
