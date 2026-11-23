@@ -6,10 +6,10 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.room.Room
-import com.autonoumus.ai.aitutormathhelpertimeline.core.database.AppDatabase
-import com.autonoumus.ai.aitutormathhelpertimeline.core.database.dao.ConversationDao
-import com.autonoumus.ai.aitutormathhelpertimeline.core.database.dao.MessageDao
-import com.autonoumus.ai.aitutormathhelpertimeline.core.datastore.AppPreferences
+import com.autonoumus.ai.aitutormathhelpertimeline.data.local.db.AppDatabase
+import com.autonoumus.ai.aitutormathhelpertimeline.data.local.db.dao.ConversationDao
+import com.autonoumus.ai.aitutormathhelpertimeline.data.local.db.dao.MessageDao
+import com.autonoumus.ai.aitutormathhelpertimeline.data.local.prefs.AppPreferences
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

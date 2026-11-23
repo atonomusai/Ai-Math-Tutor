@@ -1,23 +1,25 @@
 package com.autonoumus.ai.aitutormathhelpertimeline.ui.chat
 
+import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.UiText
+
 /** One row in the chat list. */
 sealed interface ChatItem {
     val key: String
 
     /** AI Tutor's greeting bubble. */
-    data class Welcome(val text: String, val fullWidth: Boolean = false) : ChatItem {
+    data class Welcome(val text: UiText, val fullWidth: Boolean = false) : ChatItem {
         override val key = "welcome"
     }
 
-    /** A tappable suggested question (Santa AI). */
-    data class Suggestion(val text: String) : ChatItem {
-        override val key = "s$text"
+    /** A tappable suggested question (Santa AI): item [index] of R.array.santa_suggestions. */
+    data class Suggestion(val index: Int) : ChatItem {
+        override val key = "s$index"
     }
 
     /** The student's question (title row, optional photo, text). */
     data class User(
         val id: Long,
-        val title: String,
+        val title: UiText,
         val text: String,
         val photoPath: String? = null,
         /** Name of the attached document (File Upload). */
@@ -33,7 +35,7 @@ sealed interface ChatItem {
     /** An AI answer. [streaming] = still arriving; actions are hidden until it is done. */
     data class Ai(
         val id: Long,
-        val title: String,
+        val title: UiText,
         val text: String,
         val streaming: Boolean = false,
         /** 1 liked, -1 disliked, 0 none */

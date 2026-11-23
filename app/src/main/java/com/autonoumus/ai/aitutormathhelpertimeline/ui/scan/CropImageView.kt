@@ -7,6 +7,7 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.Rect
 import android.graphics.RectF
 import android.util.AttributeSet
 import android.view.MotionEvent
@@ -21,7 +22,7 @@ import kotlin.math.roundToInt
 
 /**
  * Shows the photo with a yellow crop frame the student can drag: corners and edges resize it,
- * dragging inside moves it. Outside the frame is dimmed. [croppedBitmap] returns only the part
+ * dragging inside moves it. Outside the frame is dimmed. [cropArea] gives only the part
  * inside the frame, so the AI sees just the question.
  */
 class CropImageView @JvmOverloads constructor(
@@ -67,16 +68,19 @@ class CropImageView @JvmOverloads constructor(
         invalidate()
     }
 
-    /** The part of the photo inside the frame, at full resolution. */
-    fun croppedBitmap(): Bitmap? {
+    /**
+     * The part of the photo inside the frame, in the photo's own pixels (null = the whole photo).
+     * Only arithmetic: the photo itself is cut off the main thread by PhotoStore.saveCrop.
+     */
+    fun cropArea(): Rect? {
         val source = bitmap ?: return null
-        if (imageRect.width() <= 0f) return source
+        if (imageRect.width() <= 0f) return null
         val scale = source.width / imageRect.width()
         val left = ((crop.left - imageRect.left) * scale).roundToInt().coerceIn(0, source.width - 1)
         val top = ((crop.top - imageRect.top) * scale).roundToInt().coerceIn(0, source.height - 1)
         val width = (crop.width() * scale).roundToInt().coerceIn(1, source.width - left)
         val height = (crop.height() * scale).roundToInt().coerceIn(1, source.height - top)
-        return Bitmap.createBitmap(source, left, top, width, height)
+        return Rect(left, top, left + width, top + height)
     }
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {

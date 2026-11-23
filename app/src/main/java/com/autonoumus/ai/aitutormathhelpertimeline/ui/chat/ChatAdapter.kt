@@ -67,7 +67,7 @@ class ChatAdapter(private val actions: ChatActions) :
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         when (val item = getItem(position)) {
             is ChatItem.Welcome -> (holder as WelcomeHolder).b.apply {
-                text.text = item.text
+                text.text = item.text.resolve(root.context)
                 // Santa AI's greeting spans the width like its suggestions (Figma 2183:11841).
                 val density = root.resources.displayMetrics.density
                 root.setPaddingRelative(root.paddingStart, root.paddingTop, ((if (item.fullWidth) 16 else 48) * density).toInt(), root.paddingBottom)
@@ -78,9 +78,10 @@ class ChatAdapter(private val actions: ChatActions) :
             is ChatItem.User -> if (holder is BubbleHolder) holder.bind(item) else (holder as UserHolder).bind(item)
             is ChatItem.Ai -> (holder as AiHolder).bind(item)
             is ChatItem.Suggestion -> (holder as SuggestionHolder).b.apply {
-                text.text = MarkdownLite.render(item.text)
-                root.setOnClickListener { actions.onSuggestion(item.text) }
-                text.setOnClickListener { actions.onSuggestion(item.text) }
+                val suggestion = root.resources.getStringArray(R.array.santa_suggestions).getOrNull(item.index).orEmpty()
+                text.text = MarkdownLite.render(suggestion)
+                root.setOnClickListener { actions.onSuggestion(suggestion) }
+                text.setOnClickListener { actions.onSuggestion(suggestion) }
             }
         }
     }
@@ -101,7 +102,7 @@ class ChatAdapter(private val actions: ChatActions) :
 
     class UserHolder(private val b: ItemChatUserBinding) : RecyclerView.ViewHolder(b.root) {
         fun bind(item: ChatItem.User) {
-            b.title.text = item.title
+            b.title.text = item.title.resolve(b.root.context)
             b.text.text = item.text
             b.text.isVisible = item.text.isNotBlank() && !item.questionAsTitle
             b.photo.isVisible = item.photoPath != null
@@ -115,8 +116,8 @@ class ChatAdapter(private val actions: ChatActions) :
     inner class AiHolder(private val b: ItemChatAiBinding) : RecyclerView.ViewHolder(b.root) {
         fun bind(item: ChatItem.Ai) {
             b.avatar.clipToOutline = true
-            b.title.text = item.title
             val ctx = b.root.context
+            b.title.text = item.title.resolve(ctx)
             val rendered = if (item.text.isNotEmpty()) MarkdownLite.render(item.text) else null
             val foldable = rendered != null && !item.streaming && !item.error && rendered.length > FOLD_AT
             b.text.text = when {

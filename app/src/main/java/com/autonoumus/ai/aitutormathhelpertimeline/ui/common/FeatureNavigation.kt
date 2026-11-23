@@ -4,8 +4,8 @@ import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.autonoumus.ai.aitutormathhelpertimeline.R
-import com.autonoumus.ai.aitutormathhelpertimeline.core.model.Feature
-import com.autonoumus.ai.aitutormathhelpertimeline.core.model.FeatureGroup
+import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.Feature
+import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.FeatureGroup
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.prompt.ToolPromptSheet
 
 /** Opens the right first screen for a feature (tiles, Elite Tools sheet, History). */

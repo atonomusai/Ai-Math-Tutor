@@ -16,7 +16,7 @@ import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemToolCardBindi
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.SheetEliteToolsBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.SheetNoConnectionBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.R
-import com.autonoumus.ai.aitutormathhelpertimeline.core.model.Feature
+import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.Feature
 import com.google.android.material.bottomsheet.BottomSheetDialog
 
 /** Figma dialogs and bottom sheets shared by several screens. */

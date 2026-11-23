@@ -3,8 +3,8 @@ package com.autonoumus.ai.aitutormathhelpertimeline.ui.history
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.autonoumus.ai.aitutormathhelpertimeline.R
-import com.autonoumus.ai.aitutormathhelpertimeline.core.model.Feature
-import com.autonoumus.ai.aitutormathhelpertimeline.core.model.FeatureGroup
+import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.Feature
+import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.FeatureGroup
 
 /** Filter chips on History, and the category tag on each chat (Figma "History"). */
 enum class HistoryFilter(@StringRes val label: Int, @DrawableRes val icon: Int) {

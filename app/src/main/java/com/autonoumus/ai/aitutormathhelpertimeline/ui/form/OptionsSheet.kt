@@ -3,7 +3,7 @@ package com.autonoumus.ai.aitutormathhelpertimeline.ui.form
 import android.content.Context
 import android.view.View
 import androidx.core.view.updateLayoutParams
-import com.autonoumus.ai.aitutormathhelpertimeline.core.util.AppLanguages
+import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.AppLanguages
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.settings.ChoiceSheets
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemChoiceBinding
 import android.view.LayoutInflater

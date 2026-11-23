@@ -1,8 +1,8 @@
 package com.autonoumus.ai.aitutormathhelpertimeline.di
 
 import com.autonoumus.ai.aitutormathhelpertimeline.BuildConfig
-import com.autonoumus.ai.aitutormathhelpertimeline.core.network.AuthInterceptor
-import com.autonoumus.ai.aitutormathhelpertimeline.core.network.BackendApi
+import com.autonoumus.ai.aitutormathhelpertimeline.data.remote.AuthInterceptor
+import com.autonoumus.ai.aitutormathhelpertimeline.data.remote.BackendApi
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

@@ -9,17 +9,16 @@ import android.view.animation.LinearInterpolator
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.navOptions
 import com.autonoumus.ai.aitutormathhelpertimeline.R
-import com.autonoumus.ai.aitutormathhelpertimeline.core.datastore.AppPreferences
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.FragmentOnboardingBinding
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * Onboarding (Figma "Onboardig 01", "2", "3"). Each page plays its illustration frames
@@ -29,7 +28,7 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class OnboardingFragment : Fragment() {
 
-    @Inject lateinit var preferences: AppPreferences
+    private val viewModel: OnboardingViewModel by viewModels()
 
     private class Page(@StringRes val title: Int, val frames: List<Int>)
 
@@ -53,6 +52,9 @@ class OnboardingFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         page = savedInstanceState?.getInt(KEY_PAGE) ?: 0
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewModel.finished.collect { openPaywall() }
+        }
         binding.continueButton.setOnClickListener {
             if (page < pages.lastIndex) showPage(page + 1) else finish()
         }
@@ -95,15 +97,14 @@ class OnboardingFragment : Fragment() {
         }.start()
     }
 
-    private fun finish() {
-        viewLifecycleOwner.lifecycleScope.launch {
-            preferences.setOnboardingDone(true)
-            findNavController().navigate(
-                R.id.purchaseFragment,
-                Bundle().apply { putBoolean("fromOnboarding", true) },
-                navOptions { popUpTo(R.id.nav_graph) { inclusive = true } },
-            )
-        }
+    private fun finish() = viewModel.finish()
+
+    private fun openPaywall() {
+        findNavController().navigate(
+            R.id.purchaseFragment,
+            Bundle().apply { putBoolean("fromOnboarding", true) },
+            navOptions { popUpTo(R.id.nav_graph) { inclusive = true } },
+        )
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

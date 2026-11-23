@@ -1,7 +1,5 @@
 package com.autonoumus.ai.aitutormathhelpertimeline.ui.tools
 
-import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ViewSectionHeaderBinding
-import androidx.core.view.doOnLayout
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -9,30 +7,31 @@ import android.view.ViewGroup
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.core.os.bundleOf
+import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.autonoumus.ai.aitutormathhelpertimeline.R
-import com.autonoumus.ai.aitutormathhelpertimeline.core.datastore.AppPreferences
-import com.autonoumus.ai.aitutormathhelpertimeline.core.model.Feature
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.FragmentToolsBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemToolCardBinding
+import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ViewSectionHeaderBinding
+import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.Feature
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.BottomNav
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.Sheets
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.openFeature
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /** Tools home screen (Figma node 2147:10004): Flashcard card, Elite Tools, AI Tools, bottom bar. */
 @AndroidEntryPoint
 class ToolsFragment : Fragment() {
 
-    @Inject lateinit var preferences: AppPreferences
+    private val viewModel: ToolsViewModel by viewModels()
 
     private var _binding: FragmentToolsBinding? = null
     private val binding get() = _binding!!
@@ -99,11 +98,11 @@ class ToolsFragment : Fragment() {
         // Tooltip shows until the user closes it once (saved on the phone).
         binding.tutorTipClose.setOnClickListener {
             binding.tutorTip.isVisible = false
-            viewLifecycleOwner.lifecycleScope.launch { preferences.setTutorTipDismissed() }
+            viewModel.dismissTutorTip()
         }
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                preferences.tutorTipDismissed.collect { dismissed -> binding.tutorTip.isVisible = !dismissed }
+                viewModel.tutorTipVisible.collect { binding.tutorTip.isVisible = it }
             }
         }
     }

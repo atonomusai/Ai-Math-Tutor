@@ -61,6 +61,10 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+    testOptions {
+        // android.util.Log and similar return defaults in JVM unit tests instead of throwing.
+        unitTests.isReturnDefaultValues = true
+    }
     buildFeatures {
         viewBinding = true
         buildConfig = true
@@ -112,7 +116,6 @@ dependencies {
     implementation(libs.androidx.camera.lifecycle)
     implementation(libs.androidx.camera.view)
     implementation(libs.mlkit.text.recognition)
-    implementation(libs.mlkit.translate)
 
     // Google Play subscriptions (PRO)
     implementation(libs.play.billing)
@@ -126,6 +129,7 @@ dependencies {
 
     // Tests
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 }

@@ -1,7 +1,6 @@
 package com.autonoumus.ai.aitutormathhelpertimeline.ui.prompt
 
 import android.graphics.Color
-import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -11,21 +10,21 @@ import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.autonoumus.ai.aitutormathhelpertimeline.R
-import com.autonoumus.ai.aitutormathhelpertimeline.core.model.Feature
-import com.autonoumus.ai.aitutormathhelpertimeline.core.network.PendingInput
-import com.autonoumus.ai.aitutormathhelpertimeline.core.util.DocumentText
+import com.autonoumus.ai.aitutormathhelpertimeline.data.local.files.DocumentReader
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.SheetToolPromptBinding
+import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.Feature
+import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.YoutubeLink
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import javax.inject.Inject
 
 /**
  * The start sheet of Browsing Chat, YouTube Summary and File Upload (Figma 2183:12107,
@@ -35,18 +34,14 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class ToolPromptSheet : BottomSheetDialogFragment() {
 
-    @Inject lateinit var pending: PendingInput
+    private val viewModel: ToolPromptViewModel by viewModels()
 
     private var _binding: SheetToolPromptBinding? = null
     private val binding get() = _binding!!
     private val feature by lazy { Feature.fromId(requireArguments().getString(ARG_FEATURE).orEmpty()) ?: Feature.BROWSING }
 
-    private var fileName: String? = null
-    private var fileText: String? = null
-    private var reading = false
-
     private val pickFile = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) readFile(uri)
+        if (uri != null) viewModel.readFile(uri)
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -88,52 +83,38 @@ class ToolPromptSheet : BottomSheetDialogFragment() {
             binding.error.isVisible = false
             updateAsk()
         }
-        binding.addFile.setOnClickListener { pickFile.launch(DocumentText.PICKER_TYPES) }
-        binding.removeFile.setOnClickListener {
-            fileName = null
-            fileText = null
-            renderFile()
-        }
+        binding.addFile.setOnClickListener { pickFile.launch(DocumentReader.PICKER_TYPES) }
+        binding.removeFile.setOnClickListener { viewModel.removeFile() }
         binding.ask.setOnClickListener { ask() }
         if (!isFile) binding.input.requestFocus()
         updateAsk()
-    }
 
-    private fun readFile(uri: Uri) {
-        val context = requireContext().applicationContext
-        fileName = DocumentText.displayName(context, uri)
-        fileText = null
-        reading = true
-        binding.error.isVisible = false
-        renderFile()
         viewLifecycleOwner.lifecycleScope.launch {
-            val text = withContext(Dispatchers.IO) { DocumentText.read(context, uri) }
-            reading = false
-            if (_binding == null) return@launch
-            if (text == null) {
-                fileName = null
-                binding.error.setText(R.string.prompt_file_unreadable)
-                binding.error.isVisible = true
-            } else {
-                fileText = text
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.file.collect { renderFile(it) }
             }
-            renderFile()
         }
     }
 
-    private fun renderFile() {
-        val hasFile = fileName != null
+    private fun renderFile(file: AttachedFileState) {
+        val hasFile = file.name != null || file.reading
         binding.addFile.isVisible = !hasFile
         binding.fileChip.isVisible = hasFile
-        binding.fileName.text = fileName
-        binding.fileProgress.isVisible = reading
-        binding.removeFile.isVisible = !reading
+        binding.fileName.text = file.name
+        binding.fileProgress.isVisible = file.reading
+        binding.removeFile.isVisible = !file.reading
+        if (file.unreadable) {
+            binding.error.setText(R.string.prompt_file_unreadable)
+            binding.error.isVisible = true
+        } else if (file.reading) {
+            binding.error.isVisible = false
+        }
         updateAsk()
     }
 
     private fun updateAsk() {
         val ready = when (feature) {
-            Feature.FILE_UPLOAD -> fileText != null && !reading
+            Feature.FILE_UPLOAD -> viewModel.file.value.ready
             else -> !binding.input.text.isNullOrBlank()
         }
         binding.ask.isEnabled = ready
@@ -145,7 +126,7 @@ class ToolPromptSheet : BottomSheetDialogFragment() {
         val text = binding.input.text?.toString()?.trim().orEmpty()
         val args = when (feature) {
             Feature.YOUTUBE -> {
-                val link = normalizeYoutube(text)
+                val link = YoutubeLink.find(text)
                 if (link == null) {
                     binding.error.setText(R.string.prompt_youtube_invalid)
                     binding.error.isVisible = true
@@ -154,11 +135,11 @@ class ToolPromptSheet : BottomSheetDialogFragment() {
                 bundleOf("featureId" to feature.id, "youtubeUrl" to link)
             }
             Feature.FILE_UPLOAD -> {
-                pending.put(fileText = fileText)
+                viewModel.prepareChat()
                 bundleOf(
                     "featureId" to feature.id,
                     "prompt" to getString(R.string.prompt_file_default_question),
-                    "fileName" to fileName,
+                    "fileName" to viewModel.file.value.name,
                 )
             }
             else -> bundleOf("featureId" to feature.id, "prompt" to text)
@@ -176,17 +157,6 @@ class ToolPromptSheet : BottomSheetDialogFragment() {
     companion object {
         private const val ARG_FEATURE = "featureId"
         private const val TAG = "tool_prompt"
-
-        /** Links such as youtube.com/watch?v=..., youtu.be/..., youtube.com/shorts/... */
-        val YOUTUBE_LINK = Regex(
-            """(https?://)?(www\.|m\.)?(youtube\.com/(watch\?v=|shorts/|live/)|youtu\.be/)[A-Za-z0-9_\-]{6,}[^\s]*""",
-        )
-
-        /** First YouTube link in [text], as an https link (what the backend expects), or null. */
-        fun normalizeYoutube(text: String): String? {
-            val found = YOUTUBE_LINK.find(text)?.value ?: return null
-            return "https://" + found.removePrefix("https://").removePrefix("http://")
-        }
 
         fun show(host: Fragment, feature: Feature) {
             ToolPromptSheet().apply { arguments = bundleOf(ARG_FEATURE to feature.id) }

@@ -16,34 +16,26 @@ import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.core.view.setPadding
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.autonoumus.ai.aitutormathhelpertimeline.BuildConfig
 import com.autonoumus.ai.aitutormathhelpertimeline.R
-import com.autonoumus.ai.aitutormathhelpertimeline.core.billing.Billing
-import com.autonoumus.ai.aitutormathhelpertimeline.core.database.AppDatabase
-import com.autonoumus.ai.aitutormathhelpertimeline.core.datastore.AppPreferences
-import com.autonoumus.ai.aitutormathhelpertimeline.core.network.BackendApi
-import com.autonoumus.ai.aitutormathhelpertimeline.core.util.AppLanguages
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.FragmentSettingsBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemSettingsRowBinding
+import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.AppLanguages
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.Sheets
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import java.io.File
-import javax.inject.Inject
 
 /** Settings (Figma 2191:10562 and its sheets and dialogs). */
 @AndroidEntryPoint
 class SettingsFragment : Fragment() {
 
-    @Inject lateinit var preferences: AppPreferences
-    @Inject lateinit var api: BackendApi
-    @Inject lateinit var billing: Billing
-    @Inject lateinit var database: AppDatabase
+    private val viewModel: SettingsViewModel by viewModels()
+    private var loading: android.app.Dialog? = null
 
     private var _binding: FragmentSettingsBinding? = null
     private val binding get() = _binding!!
@@ -107,6 +99,30 @@ class SettingsFragment : Fragment() {
             params.topMargin = ((if (index == 0) 8 else 16) * density).toInt()
             binding.groups.addView(card, params)
         }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    viewModel.restoring.collect { busy ->
+                        if (busy && loading == null) loading = Sheets.loading(requireContext())
+                        if (!busy) {
+                            loading?.dismiss()
+                            loading = null
+                        }
+                    }
+                }
+                launch { viewModel.events.collect { onEvent(it) } }
+            }
+        }
+    }
+
+    private fun onEvent(event: SettingsEvent) {
+        val context = requireContext()
+        when (event) {
+            is SettingsEvent.Restored -> Sheets.restoreResult(context, event.pro)
+            SettingsEvent.NoConnection -> Sheets.noConnection(context) { viewModel.restorePurchases() }
+            SettingsEvent.DataDeleted -> Toast.makeText(context, R.string.settings_deleted, Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun playUrl() = "https://play.google.com/store/apps/details?id=$PACKAGE"
@@ -128,43 +144,20 @@ class SettingsFragment : Fragment() {
 
     private fun changeVoice() {
         viewLifecycleOwner.lifecycleScope.launch {
-            val current = preferences.defaultVoice.first()
-            ChoiceSheets.voices(requireContext(), current) { id ->
-                lifecycleScope.launch { preferences.setDefaultVoice(id) }
-            }
+            val current = viewModel.currentVoice()
+            ChoiceSheets.voices(requireContext(), current) { id -> viewModel.setVoice(id) }
         }
     }
 
     private fun changeLanguage() {
         ChoiceSheets.languages(requireContext(), AppLanguages.currentCode()) { code ->
-            lifecycleScope.launch {
-                preferences.setAppLanguage(code)
-                AppLanguages.set(code)
-            }
+            viewModel.setLanguage(code)
+            AppLanguages.set(code)
         }
     }
 
-    /**
-     * Restore Purchases: Google Play subscriptions on this account are re-checked with the
-     * backend (Figma: Loading, then one of two sheets). Without Google Play, asks the backend.
-     */
-    private fun restorePurchases() {
-        val context = requireContext()
-        val loading = Sheets.loading(context)
-        viewLifecycleOwner.lifecycleScope.launch {
-            val result = billing.restore()
-            val pro = when (result) {
-                Billing.Result.Pro -> Result.success(true)
-                Billing.Result.NotFound -> Result.success(false)
-                else -> runCatching { withContext(Dispatchers.IO) { api.config().pro } }
-            }
-            loading.dismiss()
-            pro.fold(
-                onSuccess = { Sheets.restoreResult(context, it) },
-                onFailure = { Sheets.noConnection(context) { restorePurchases() } },
-            )
-        }
-    }
+    /** Restore Purchases (Figma: Loading, then one of two sheets). */
+    private fun restorePurchases() = viewModel.restorePurchases()
 
     /** Google Play redeems promo codes for subscriptions on its own page. */
     private fun enterPromoCode() {
@@ -188,19 +181,13 @@ class SettingsFragment : Fragment() {
     /** "Are you sure?" (Figma 2192:14537), then clears chats, saved documents and photos. */
     private fun deleteData() {
         Sheets.confirm(requireContext(), body = R.string.settings_delete_body, action = R.string.settings_delete_yes) {
-            val app = requireContext().applicationContext
-            lifecycleScope.launch {
-                withContext(Dispatchers.IO) {
-                    database.clearAllTables()
-                    listOf("documents", "uploads", "chat_images").forEach { File(app.filesDir, it).deleteRecursively() }
-                    app.cacheDir.listFiles()?.forEach { it.deleteRecursively() }
-                }
-                Toast.makeText(app, R.string.settings_deleted, Toast.LENGTH_SHORT).show()
-            }
+            viewModel.deleteAllData()
         }
     }
 
     override fun onDestroyView() {
+        loading?.dismiss()
+        loading = null
         super.onDestroyView()
         _binding = null
     }

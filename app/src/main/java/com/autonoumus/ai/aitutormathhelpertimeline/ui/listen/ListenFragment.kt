@@ -10,20 +10,16 @@ import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.autonoumus.ai.aitutormathhelpertimeline.R
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.FragmentToolFormBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemFormParamBinding
+import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.Voices
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.form.OptionsSheet
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.form.ToolConfigs
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.Locale
-import javax.inject.Inject
-import androidx.lifecycle.lifecycleScope
-import com.autonoumus.ai.aitutormathhelpertimeline.core.datastore.AppPreferences
-import com.autonoumus.ai.aitutormathhelpertimeline.core.util.Voices
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
 
 /**
  * Listen Your Text (Elite tool). Figma has only its tile, so it uses the tool form layout:
@@ -39,8 +35,7 @@ class ListenFragment : Fragment() {
     private var speaking = false
     private var language = "English"
     private var speed = "1x"
-    @Inject lateinit var preferences: AppPreferences
-    private var voiceId: String? = null
+    private val viewModel: ListenViewModel by viewModels()
 
     private val languageTags = mapOf(
         "English" to "en", "Spanish" to "es", "German" to "de", "French" to "fr", "Italian" to "it",
@@ -70,7 +65,6 @@ class ListenFragment : Fragment() {
         binding.generate.setOnClickListener { if (speaking) stop() else speak() }
         renderParams()
         updateButton()
-        viewLifecycleOwner.lifecycleScope.launch { voiceId = preferences.defaultVoice.first() }
 
         tts = TextToSpeech(requireContext()) { status ->
             if (status != TextToSpeech.SUCCESS) return@TextToSpeech
@@ -108,7 +102,7 @@ class ListenFragment : Fragment() {
         if (text.isEmpty()) return
         val locale = Locale.forLanguageTag(languageTags[language] ?: "en")
         engine.language = locale
-        Voices.apply(engine, voiceId, speed.removeSuffix("x").toFloatOrNull() ?: 1f, locale)
+        Voices.apply(engine, viewModel.voiceId.value, speed.removeSuffix("x").toFloatOrNull() ?: 1f, locale)
         // Long text is split into chunks the engine accepts.
         text.chunked(TextToSpeech.getMaxSpeechInputLength() - 1).forEachIndexed { i, part ->
             engine.speak(part, if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, "listen_$i")

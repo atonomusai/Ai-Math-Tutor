@@ -1,7 +1,7 @@
 package com.autonoumus.ai.aitutormathhelpertimeline
 
 import android.app.Application
-import com.autonoumus.ai.aitutormathhelpertimeline.core.network.AuthTokenProvider
+import com.autonoumus.ai.aitutormathhelpertimeline.data.remote.AuthTokenProvider
 import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
 import kotlin.concurrent.thread

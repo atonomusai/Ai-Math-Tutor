@@ -3,7 +3,7 @@ package com.autonoumus.ai.aitutormathhelpertimeline.ui.form
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.autonoumus.ai.aitutormathhelpertimeline.R
-import com.autonoumus.ai.aitutormathhelpertimeline.core.model.Feature
+import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.Feature
 
 /** One Advance Parameters row. Its value is sent to the backend as options[key]. */
 data class FormParam(

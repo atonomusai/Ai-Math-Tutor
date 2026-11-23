@@ -7,7 +7,6 @@ import android.os.Bundle
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
-import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.FontSpan
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -19,21 +18,23 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.navOptions
 import com.autonoumus.ai.aitutormathhelpertimeline.R
-import com.autonoumus.ai.aitutormathhelpertimeline.core.billing.Billing
-import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.Sheets
+import com.autonoumus.ai.aitutormathhelpertimeline.data.billing.Billing
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.FragmentPurchaseBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemProFeatureBinding
+import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.FontSpan
+import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.Sheets
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.applyTextGradient
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * Paywall (Figma "In App Purchase"). Prices and the free trial come from Google Play
@@ -49,7 +50,8 @@ class PurchaseFragment : Fragment() {
     private var trialAvailable = true
     private var price: String? = null
 
-    @Inject lateinit var billing: Billing
+    private val viewModel: PurchaseViewModel by viewModels()
+    private var loading: android.app.Dialog? = null
 
     private val fromOnboarding get() = arguments?.getBoolean(ARG_FROM_ONBOARDING) == true
 
@@ -83,16 +85,18 @@ class PurchaseFragment : Fragment() {
 
         // Real price in the user's currency; hide the trial switch for people who already used it.
         viewLifecycleOwner.lifecycleScope.launch {
-            val plan = billing.loadPlan() ?: return@launch
-            price = plan.weeklyPrice
-            trialAvailable = plan.hasTrial
-            if (!trialAvailable) trialOn = false
-            binding.trialSwitchRow.isVisible = trialAvailable
-            renderOffer()
-        }
-        viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                billing.results.collect { onPurchase(it) }
+                launch {
+                    viewModel.plan.filterNotNull().collect { plan ->
+                        price = plan.weeklyPrice
+                        trialAvailable = plan.hasTrial
+                        if (!trialAvailable) trialOn = false
+                        binding.trialSwitchRow.isVisible = trialAvailable
+                        renderOffer()
+                    }
+                }
+                launch { viewModel.results.collect { onPurchase(it) } }
+                launch { viewModel.restoring.collect { showLoading(it) } }
             }
         }
         binding.termsLink.setOnClickListener { open(R.string.terms_url) }
@@ -147,7 +151,7 @@ class PurchaseFragment : Fragment() {
     private fun buy() {
         binding.buyButton.isEnabled = false
         viewLifecycleOwner.lifecycleScope.launch {
-            val opened = billing.buy(requireActivity(), withTrial = trialOn && trialAvailable)
+            val opened = viewModel.buy(requireActivity(), withTrial = trialOn && trialAvailable)
             _binding?.buyButton?.isEnabled = true
             if (!opened) toast(R.string.billing_unavailable)
         }
@@ -165,16 +169,14 @@ class PurchaseFragment : Fragment() {
     }
 
     /** Restore (top right): same check as Settings > Restore Purchases. */
-    private fun restore() {
-        val loading = Sheets.loading(requireContext())
-        viewLifecycleOwner.lifecycleScope.launch {
-            val result = billing.restore()
-            loading.dismiss()
-            when (result) {
-                Billing.Result.Pro -> Sheets.restoreResult(requireContext(), pro = true) { close() }
-                Billing.Result.NotFound -> Sheets.restoreResult(requireContext(), pro = false)
-                else -> onPurchase(result)
-            }
+    private fun restore() = viewModel.restore()
+
+    private fun showLoading(show: Boolean) {
+        if (show && loading == null) {
+            loading = Sheets.loading(requireContext())
+        } else if (!show) {
+            loading?.dismiss()
+            loading = null
         }
     }
 
@@ -198,6 +200,8 @@ class PurchaseFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
+        loading?.dismiss()
+        loading = null
         _binding = null
     }
 

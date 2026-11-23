@@ -7,8 +7,8 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.autonoumus.ai.aitutormathhelpertimeline.R
-import com.autonoumus.ai.aitutormathhelpertimeline.core.database.dao.ConversationPreview
-import com.autonoumus.ai.aitutormathhelpertimeline.core.model.Feature
+import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.ConversationSummary
+import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.Feature
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemHistoryBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemHistoryHeaderBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.chat.MarkdownLite
@@ -20,16 +20,16 @@ import java.text.SimpleDateFormat
 
 sealed interface HistoryRow {
     data class Header(val label: String) : HistoryRow
-    data class Chat(val item: ConversationPreview) : HistoryRow
+    data class Chat(val item: ConversationSummary) : HistoryRow
 }
 
 class HistoryAdapter(
-    private val onOpen: (ConversationPreview) -> Unit,
-    private val onBookmark: (ConversationPreview) -> Unit,
+    private val onOpen: (ConversationSummary) -> Unit,
+    private val onBookmark: (ConversationSummary) -> Unit,
 ) : ListAdapter<HistoryRow, RecyclerView.ViewHolder>(DIFF) {
 
     /** Groups chats by day: Today, Yesterday, then the date. */
-    fun submit(items: List<ConversationPreview>, today: String, yesterday: String) {
+    fun submit(items: List<ConversationSummary>, today: String, yesterday: String) {
         val rows = mutableListOf<HistoryRow>()
         var last: String? = null
         items.forEach {
@@ -61,7 +61,7 @@ class HistoryAdapter(
     class HeaderHolder(val b: ItemHistoryHeaderBinding) : RecyclerView.ViewHolder(b.root)
 
     inner class ChatHolder(val b: ItemHistoryBinding) : RecyclerView.ViewHolder(b.root) {
-        fun bind(item: ConversationPreview) {
+        fun bind(item: ConversationSummary) {
             val c = item.conversation
             val feature = Feature.fromId(c.featureId)
             val category = HistoryFilter.of(c.featureId)

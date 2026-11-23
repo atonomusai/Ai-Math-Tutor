@@ -1,24 +1,8 @@
 package com.autonoumus.ai.aitutormathhelpertimeline.ui.form
 
-import com.autonoumus.ai.aitutormathhelpertimeline.databinding.DialogCropPhotoBinding
-import android.graphics.Matrix
-import android.graphics.BitmapFactory
-import android.graphics.Bitmap
 import android.app.Dialog
-import android.util.Base64
-import com.autonoumus.ai.aitutormathhelpertimeline.core.network.BackendApi
-import com.autonoumus.ai.aitutormathhelpertimeline.core.network.ImageDto
-import com.autonoumus.ai.aitutormathhelpertimeline.core.network.OcrRequest
-import com.autonoumus.ai.aitutormathhelpertimeline.core.util.ImageUtils
-import com.google.android.gms.tasks.Tasks
-import androidx.lifecycle.lifecycleScope
-import com.autonoumus.ai.aitutormathhelpertimeline.core.util.DocumentText
-import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemParamOptionBinding
-import com.autonoumus.ai.aitutormathhelpertimeline.databinding.SheetScanPhotoBinding
-import com.google.android.material.bottomsheet.BottomSheetDialog
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import android.graphics.Bitmap
+import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.text.InputFilter
@@ -33,19 +17,24 @@ import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.autonoumus.ai.aitutormathhelpertimeline.R
-import com.autonoumus.ai.aitutormathhelpertimeline.core.model.Feature
-import com.autonoumus.ai.aitutormathhelpertimeline.core.network.PendingInput
+import com.autonoumus.ai.aitutormathhelpertimeline.data.local.files.DocumentReader
+import com.autonoumus.ai.aitutormathhelpertimeline.databinding.DialogCropPhotoBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.FragmentToolFormBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemFormChipBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemFormParamBinding
-import com.google.mlkit.vision.common.InputImage
-import com.google.mlkit.vision.text.TextRecognition
-import com.google.mlkit.vision.text.latin.TextRecognizerOptions
+import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemParamOptionBinding
+import com.autonoumus.ai.aitutormathhelpertimeline.databinding.SheetScanPhotoBinding
+import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.Feature
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import dagger.hilt.android.AndroidEntryPoint
 import java.io.File
-import javax.inject.Inject
+import kotlinx.coroutines.launch
 
 /**
  * Form for Learning Assistant, Content Generator, Language, Essay Helper, Summarizer and
@@ -54,8 +43,7 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class ToolFormFragment : Fragment() {
 
-    @Inject lateinit var pending: PendingInput
-    @Inject lateinit var api: BackendApi
+    private val viewModel: ToolFormViewModel by viewModels()
 
     private var _binding: FragmentToolFormBinding? = null
     private val binding get() = _binding!!
@@ -67,16 +55,18 @@ class ToolFormFragment : Fragment() {
     /** Key of the Advance Parameters row whose choices are open. */
     private var openParam: String? = null
     private var fileName: String? = null
+    private var cropDialog: Dialog? = null
+    private var cropBinding: DialogCropPhotoBinding? = null
 
     private val pickFile = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) readFile(uri)
     }
 
     private val pickPhoto = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null) cropThenRecognize(uri)
+        if (uri != null) viewModel.photoChosen(uri)
     }
     private val takePhoto = registerForActivityResult(ActivityResultContracts.TakePicture()) { saved ->
-        if (saved) photoUri?.let { cropThenRecognize(it) }
+        if (saved) photoUri?.let { viewModel.photoChosen(it) }
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -96,13 +86,21 @@ class ToolFormFragment : Fragment() {
         binding.input.filters = arrayOf(InputFilter.LengthFilter(config.maxChars))
         binding.input.doAfterTextChanged { updateCounter() }
         binding.clear.setOnClickListener { binding.input.text = null }
-        binding.addFile.setOnClickListener { pickFile.launch(DocumentText.PICKER_TYPES) }
+        binding.addFile.setOnClickListener { pickFile.launch(DocumentReader.PICKER_TYPES) }
         binding.addFromPhoto.setOnClickListener { choosePhotoSource() }
         binding.generate.setOnClickListener { generate(feature) }
 
         buildChips()
         selectChip(chipIndex)
         updateCounter()
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch { viewModel.events.collect { onEvent(it) } }
+                launch { viewModel.cropPhoto.collect { showCrop(it) } }
+                launch { viewModel.recognizing.collect { binding.addFromPhoto.isEnabled = !it } }
+            }
+        }
     }
 
     private fun buildChips() {
@@ -187,24 +185,31 @@ class ToolFormFragment : Fragment() {
 
     /** Explain Concept: the document's text is added to the question box. */
     private fun readFile(uri: Uri) {
-        val context = requireContext().applicationContext
         binding.addFileText.setText(R.string.form_reading_file)
-        viewLifecycleOwner.lifecycleScope.launch {
-            val name = withContext(Dispatchers.IO) { DocumentText.displayName(context, uri) }
-            val text = withContext(Dispatchers.IO) { DocumentText.read(context, uri) }
-            val b = _binding ?: return@launch
-            if (text == null) {
-                b.addFileText.setText(R.string.prompt_add_file)
-                Toast.makeText(context, R.string.prompt_file_unreadable, Toast.LENGTH_SHORT).show()
-                return@launch
+        viewModel.readFile(uri)
+    }
+
+    private fun onEvent(event: ToolFormEvent) {
+        val b = _binding ?: return
+        when (event) {
+            is ToolFormEvent.FileText -> {
+                fileName = event.name
+                b.addFileText.text = event.name
+                append(event.text, separator = "\n\n")
             }
-            fileName = name
-            b.addFileText.text = name
-            val current = b.input.text?.toString().orEmpty()
-            val joined = if (current.isBlank()) text else "$current\n\n$text"
-            b.input.setText(joined.take(config.maxChars))
-            b.input.setSelection(b.input.text?.length ?: 0)
+            ToolFormEvent.FileUnreadable -> {
+                b.addFileText.text = fileName ?: getString(R.string.prompt_add_file)
+                Toast.makeText(requireContext(), R.string.prompt_file_unreadable, Toast.LENGTH_SHORT).show()
+            }
+            is ToolFormEvent.PhotoText -> append(event.text, separator = "\n")
+            ToolFormEvent.NoTextFound -> Toast.makeText(requireContext(), R.string.form_no_text_found, Toast.LENGTH_SHORT).show()
         }
+    }
+
+    private fun append(text: String, separator: String) {
+        val current = binding.input.text?.toString().orEmpty()
+        binding.input.setText((if (current.isBlank()) text else "$current$separator$text").take(config.maxChars))
+        binding.input.setSelection(binding.input.text?.length ?: 0)
     }
 
     private fun updateCounter() {
@@ -222,7 +227,7 @@ class ToolFormFragment : Fragment() {
         val dialog = BottomSheetDialog(requireContext())
         val sheet = SheetScanPhotoBinding.inflate(layoutInflater)
         dialog.setContentView(sheet.root)
-        (sheet.root.parent as? View)?.setBackgroundColor(android.graphics.Color.TRANSPARENT)
+        (sheet.root.parent as? View)?.setBackgroundColor(Color.TRANSPARENT)
         sheet.takePhoto.setOnClickListener {
             dialog.dismiss()
             val file = File(requireContext().cacheDir, "form_photo_${System.currentTimeMillis()}.jpg")
@@ -237,68 +242,30 @@ class ToolFormFragment : Fragment() {
         dialog.show()
     }
 
-    /** Lets the student keep only the question (drag the frame, rotate), then reads its text. */
-    private fun cropThenRecognize(uri: Uri) {
-        val context = requireContext()
-        viewLifecycleOwner.lifecycleScope.launch {
-            val photo = withContext(Dispatchers.IO) {
-                ImageUtils.saveForUpload(context.applicationContext, uri)?.let { BitmapFactory.decodeFile(it) }
-            } ?: return@launch recognize(uri)
-            var bitmap: Bitmap = photo
-            val b = DialogCropPhotoBinding.inflate(layoutInflater)
-            val dialog = Dialog(context, android.R.style.Theme_Black_NoTitleBar_Fullscreen)
-            dialog.setContentView(b.root)
-            b.cropImage.setBitmap(bitmap)
-            b.cropClose.setOnClickListener { dialog.dismiss() }
-            b.cropRotate.setOnClickListener {
-                bitmap = Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, Matrix().apply { postRotate(90f) }, true)
-                b.cropImage.setBitmap(bitmap)
-            }
-            b.cropUse.setOnClickListener {
-                val cropped = b.cropImage.croppedBitmap() ?: bitmap
-                dialog.dismiss()
-                viewLifecycleOwner.lifecycleScope.launch {
-                    val path = withContext(Dispatchers.IO) { ImageUtils.saveBitmap(context.applicationContext, cropped) }
-                    recognize(Uri.fromFile(File(path)))
-                }
-            }
-            dialog.show()
-        }
-    }
-
     /**
-     * Reads the text in the photo: first on the phone (ML Kit, fast, Latin script), and when that
-     * finds nothing (Urdu, Arabic, Chinese, handwriting...) with the backend's Gemini OCR.
+     * Crop screen: the student keeps only the question (drag the frame, rotate), then its text
+     * is read. The photo lives in the ViewModel, so the screen survives rotation.
      */
-    private fun recognize(uri: Uri) {
-        val context = requireContext().applicationContext
-        binding.addFromPhoto.isEnabled = false
-        viewLifecycleOwner.lifecycleScope.launch {
-            val onPhone = withContext(Dispatchers.Default) {
-                runCatching {
-                    val image = InputImage.fromFilePath(context, uri)
-                    Tasks.await(TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(image)).text.trim()
-                }.getOrDefault("")
-            }
-            val text = if (onPhone.length >= MIN_PHONE_TEXT) onPhone else readOnServer(context, uri) ?: onPhone
-            val b = _binding ?: return@launch
-            b.addFromPhoto.isEnabled = true
-            if (text.isBlank()) {
-                Toast.makeText(context, R.string.form_no_text_found, Toast.LENGTH_SHORT).show()
-                return@launch
-            }
-            val current = b.input.text?.toString().orEmpty()
-            b.input.setText((if (current.isBlank()) text else "$current\n$text").take(config.maxChars))
-            b.input.setSelection(b.input.text?.length ?: 0)
+    private fun showCrop(photo: Bitmap?) {
+        if (photo == null) {
+            cropDialog?.setOnDismissListener(null)
+            cropDialog?.dismiss()
+            cropDialog = null
+            cropBinding = null
+            return
         }
-    }
-
-    private suspend fun readOnServer(context: android.content.Context, uri: Uri): String? = withContext(Dispatchers.IO) {
-        runCatching {
-            val path = ImageUtils.saveForUpload(context, uri) ?: return@runCatching null
-            val bytes = File(path).readBytes()
-            api.ocr(OcrRequest(ImageDto("image/jpeg", Base64.encodeToString(bytes, Base64.NO_WRAP)))).text.trim()
-        }.getOrNull()
+        val b = cropBinding ?: DialogCropPhotoBinding.inflate(layoutInflater).also { b ->
+            val dialog = Dialog(requireContext(), android.R.style.Theme_Black_NoTitleBar_Fullscreen)
+            dialog.setContentView(b.root)
+            dialog.setOnDismissListener { viewModel.cancelCrop() }
+            b.cropClose.setOnClickListener { viewModel.cancelCrop() }
+            b.cropRotate.setOnClickListener { viewModel.rotateCrop() }
+            b.cropUse.setOnClickListener { viewModel.useCrop(b.cropImage.cropArea()) }
+            dialog.show()
+            cropDialog = dialog
+            cropBinding = b
+        }
+        b.cropImage.setBitmap(photo)
     }
 
     private fun generate(feature: Feature) {
@@ -306,22 +273,20 @@ class ToolFormFragment : Fragment() {
         if (text.isEmpty()) return
         val chip = config.chips[chipIndex]
         val options = values[chipIndex].orEmpty()
-        pending.put(options = options.filterKeys { it != "target_language" })
+        viewModel.prepareChat(options)
         findNavController().navigate(
             R.id.chatFragment,
             bundleOf(
                 "featureId" to feature.id,
                 "subtask" to chip.subtask,
                 "prompt" to text,
-                "targetLanguage" to options["target_language"],
+                "targetLanguage" to options[ToolFormViewModel.TARGET_LANGUAGE],
             ),
         )
     }
 
     private companion object {
         const val LANGUAGE_CHIPS = 7
-        /** Fewer characters than this from the phone means "try the server". */
-        const val MIN_PHONE_TEXT = 3
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -331,6 +296,11 @@ class ToolFormFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
+        // The photo stays in the ViewModel; the dialog is rebuilt with the new view.
+        cropDialog?.setOnDismissListener(null)
+        cropDialog?.dismiss()
+        cropDialog = null
+        cropBinding = null
         _binding = null
     }
 }

@@ -1,7 +1,7 @@
 package com.autonoumus.ai.aitutormathhelpertimeline.di
 
-import com.autonoumus.ai.aitutormathhelpertimeline.core.network.AuthTokenProvider
-import com.autonoumus.ai.aitutormathhelpertimeline.core.network.FirebaseTokenProvider
+import com.autonoumus.ai.aitutormathhelpertimeline.data.remote.AuthTokenProvider
+import com.autonoumus.ai.aitutormathhelpertimeline.data.remote.FirebaseTokenProvider
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn

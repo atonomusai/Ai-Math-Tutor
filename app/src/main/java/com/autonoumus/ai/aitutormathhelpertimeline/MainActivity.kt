@@ -2,7 +2,7 @@ package com.autonoumus.ai.aitutormathhelpertimeline
 
 import android.content.Context
 import android.graphics.Color
-import com.autonoumus.ai.aitutormathhelpertimeline.core.util.DesignScale
+import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.DesignScale
 import android.os.Bundle
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge

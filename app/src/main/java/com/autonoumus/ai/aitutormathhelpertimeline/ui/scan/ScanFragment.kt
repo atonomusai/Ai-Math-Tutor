@@ -1,27 +1,9 @@
 package com.autonoumus.ai.aitutormathhelpertimeline.ui.scan
 
-import android.graphics.BitmapFactory
-import android.graphics.Color
-import android.graphics.Paint
-import android.widget.FrameLayout
-import androidx.activity.OnBackPressedCallback
-import androidx.core.view.updateLayoutParams
-import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemScanTipBinding
-import com.autonoumus.ai.aitutormathhelpertimeline.databinding.SheetScanFailedBinding
-import com.autonoumus.ai.aitutormathhelpertimeline.databinding.SheetScanHelpBinding
-import com.autonoumus.ai.aitutormathhelpertimeline.ui.form.OptionsSheet
-import com.autonoumus.ai.aitutormathhelpertimeline.ui.form.ToolConfigs
-import com.google.android.gms.tasks.Tasks
-import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.google.mlkit.vision.common.InputImage
-import com.google.mlkit.vision.text.TextRecognition
-import com.google.mlkit.vision.text.latin.TextRecognizerOptions
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import android.Manifest
 import android.content.pm.PackageManager
-import android.graphics.Bitmap
-import android.graphics.Matrix
+import android.graphics.Color
+import android.graphics.Paint
 import android.os.Bundle
 import android.text.SpannableStringBuilder
 import android.text.Spanned
@@ -29,11 +11,12 @@ import android.text.style.ForegroundColorSpan
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.appcompat.app.AlertDialog
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageCapture
 import androidx.camera.core.ImageCaptureException
@@ -44,19 +27,26 @@ import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
 import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.autonoumus.ai.aitutormathhelpertimeline.R
-import com.autonoumus.ai.aitutormathhelpertimeline.core.model.Feature
-import com.autonoumus.ai.aitutormathhelpertimeline.core.util.ImageUtils
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.FragmentScanBinding
+import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemScanTipBinding
+import com.autonoumus.ai.aitutormathhelpertimeline.databinding.SheetScanFailedBinding
+import com.autonoumus.ai.aitutormathhelpertimeline.databinding.SheetScanHelpBinding
+import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.Feature
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.BottomNav
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.applyBrandGradient
+import com.autonoumus.ai.aitutormathhelpertimeline.ui.form.OptionsSheet
+import com.autonoumus.ai.aitutormathhelpertimeline.ui.form.ToolConfigs
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 /** Scan & Solve tab: take or pick a photo of a question, then the answer opens in the chat. */
 @AndroidEntryPoint
@@ -74,6 +64,7 @@ class ScanFragment : Fragment() {
         MATH(Feature.SCAN_MATH, R.string.scan_hint_math, R.drawable.bg_shutter_math, R.drawable.ic_mode_math, R.string.scan_mode_math),
     }
 
+    private val viewModel: ScanViewModel by viewModels()
     private var _binding: FragmentScanBinding? = null
     private val binding get() = _binding!!
     private var mode = Mode.GENERAL
@@ -83,15 +74,31 @@ class ScanFragment : Fragment() {
 
     private val cameraPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         showCamera(granted)
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch { viewModel.capturing.collect { binding.shutter.isEnabled = !it } }
+                launch { viewModel.events.collect { onEvent(it) } }
+            }
+        }
+    }
+
+    private fun onEvent(event: ScanEvent) {
+        when (event) {
+            is ScanEvent.Review -> showReview(event)
+            ScanEvent.Failed -> {
+                hideReview()
+                showScanFailed()
+            }
+            is ScanEvent.Open -> {
+                hideReview()
+                openAnswer(event.path)
+            }
+        }
     }
 
     private val pickPhoto = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null) {
-            viewLifecycleOwner.lifecycleScope.launch {
-                val path = withContext(Dispatchers.IO) { ImageUtils.saveForUpload(requireContext(), uri) }
-                if (path != null) showReview(path)
-            }
-        }
+        if (uri != null) viewModel.picked(uri)
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -245,55 +252,28 @@ class ScanFragment : Fragment() {
 
     private fun capture() {
         val capture = imageCapture ?: return
-        binding.shutter.isEnabled = false
-        capture.takePicture(ContextCompat.getMainExecutor(requireContext()), object : ImageCapture.OnImageCapturedCallback() {
-            override fun onCaptureSuccess(image: ImageProxy) {
-                val rotation = image.imageInfo.rotationDegrees
-                val bitmap = image.toBitmap()
-                image.close()
-                viewLifecycleOwner.lifecycleScope.launch {
-                    val path = withContext(Dispatchers.Default) { cropToFrame(bitmap, rotation) }
-                    _binding?.shutter?.isEnabled = true
-                    showReview(path)
-                }
-            }
-
-            override fun onError(exception: ImageCaptureException) {
-                _binding?.shutter?.isEnabled = true
-            }
-        })
-    }
-
-    /** Keeps only what is inside the yellow frame (the preview uses fill-center scaling). */
-    private fun cropToFrame(source: Bitmap, rotation: Int): String {
-        val rotated = if (rotation != 0) {
-            Bitmap.createBitmap(source, 0, 0, source.width, source.height, Matrix().apply { postRotate(rotation.toFloat()) }, true)
-        } else source
-        val view = binding.preview
+        viewModel.startCapture()
+        // Measured now, on the main thread; the photo is decoded and cut in the background.
         val frame = binding.overlay.frame
-        val scale = maxOf(view.width / rotated.width.toFloat(), view.height / rotated.height.toFloat())
-        val offsetX = (rotated.width * scale - view.width) / 2f
-        val offsetY = (rotated.height * scale - view.height) / 2f
-        val left = ((frame.left + offsetX) / scale).toInt().coerceIn(0, rotated.width - 1)
-        val top = ((frame.top + offsetY) / scale).toInt().coerceIn(0, rotated.height - 1)
-        val width = (frame.width() / scale).toInt().coerceIn(1, rotated.width - left)
-        val height = (frame.height() / scale).toInt().coerceIn(1, rotated.height - top)
-        val cropped = Bitmap.createBitmap(rotated, left, top, width, height)
-        return ImageUtils.saveBitmap(requireContext(), cropped)
+        val geometry = FrameGeometry(binding.preview.width, binding.preview.height, frame.left, frame.top, frame.width(), frame.height())
+        capture.takePicture(ContextCompat.getMainExecutor(requireContext()), object : ImageCapture.OnImageCapturedCallback() {
+            override fun onCaptureSuccess(image: ImageProxy) = viewModel.captured(image, geometry)
+
+            override fun onError(exception: ImageCaptureException) = viewModel.captureFailed()
+        })
     }
 
     // --- Check the text, Scanning..., Unable to detect ---
 
     private var reviewPath: String? = null
-    private var scanJob: Job? = null
     private val closeReview = object : OnBackPressedCallback(false) {
         override fun handleOnBackPressed() = hideReview()
     }
 
     /** "Check the text" (Figma 2084:8854): the cropped photo with Retake, confirm and Rotate. */
-    private fun showReview(path: String) {
+    private fun showReview(review: ScanEvent.Review) {
         val b = _binding ?: return
-        reviewPath = path
+        reviewPath = review.path
         closeReview.isEnabled = true
         b.reviewGroup.isVisible = true
         b.reviewTitle.setText(mode.title)
@@ -310,31 +290,25 @@ class ScanFragment : Fragment() {
                 topMargin = frame.top.toInt()
             }
         }
-        b.reviewImage.setBitmap(BitmapFactory.decodeFile(path))
+        b.reviewImage.setBitmap(review.photo)
     }
 
     private fun hideReview() {
-        scanJob?.cancel()
+        viewModel.cancelScan()
         closeReview.isEnabled = false
         _binding?.reviewGroup?.isVisible = false
         _binding?.scanLine?.animate()?.cancel()
     }
 
     private fun rotateReview() {
-        val path = reviewPath ?: return
-        viewLifecycleOwner.lifecycleScope.launch {
-            val rotated = withContext(Dispatchers.Default) {
-                BitmapFactory.decodeFile(path)?.let { ImageUtils.saveBitmap(requireContext(), it, rotation = 90f) }
-            } ?: return@launch
-            showReview(rotated)
-        }
+        reviewPath?.let { viewModel.rotate(it) }
     }
 
     /** "Scanning..." (Figma 2218:9754): checks there is readable text before asking the AI. */
     private fun confirmReview() {
         val b = _binding ?: return
         // Keep only what is inside the crop frame.
-        val path = b.reviewImage.croppedBitmap()?.let { ImageUtils.saveBitmap(requireContext(), it) } ?: reviewPath ?: return
+        val path = reviewPath ?: return
         b.reviewImage.locked = true
         b.reviewPill.setText(R.string.scan_scanning)
         b.reviewPill.setBackgroundResource(R.drawable.bg_toast_red)
@@ -344,30 +318,7 @@ class ScanFragment : Fragment() {
         b.scanLine.animate().translationY(b.reviewFrame.height.toFloat() - b.scanLine.height)
             .setDuration(900).withEndAction { _binding?.scanLine?.translationY = 0f }.start()
 
-        scanJob = viewLifecycleOwner.lifecycleScope.launch {
-            val started = System.currentTimeMillis()
-            val text = withContext(Dispatchers.Default) {
-                runCatching {
-                    val bitmap = BitmapFactory.decodeFile(path)
-                    val result = Tasks.await(
-                        TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(InputImage.fromBitmap(bitmap, 0)),
-                    )
-                    result.text
-                }.getOrNull()
-            }
-            delay((1200 - (System.currentTimeMillis() - started)).coerceAtLeast(0))
-            if (_binding == null) return@launch
-            // The phone reads Latin script only, so "no text" is trusted only for General questions.
-            // Translate (Urdu, Arabic, Chinese...) and Maths (handwriting, formulas) go to the AI,
-            // which reads any script and says when a photo is unreadable.
-            if (mode == Mode.GENERAL && text != null && text.isBlank()) {
-                hideReview()
-                showScanFailed()
-            } else {
-                hideReview()
-                openAnswer(path)
-            }
-        }
+        viewModel.scan(path, area = b.reviewImage.cropArea(), trustEmpty = mode == Mode.GENERAL)
     }
 
     /** "Unable to detect the content" (Figma 2185:16489). */

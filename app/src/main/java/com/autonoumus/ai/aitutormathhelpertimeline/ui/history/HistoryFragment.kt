@@ -19,7 +19,7 @@ import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.autonoumus.ai.aitutormathhelpertimeline.R
-import com.autonoumus.ai.aitutormathhelpertimeline.core.model.Feature
+import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.Feature
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.FragmentHistoryBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemFormChipBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.BottomNav

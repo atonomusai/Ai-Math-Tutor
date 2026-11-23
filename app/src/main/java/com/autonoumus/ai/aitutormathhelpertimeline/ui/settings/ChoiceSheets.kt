@@ -9,8 +9,8 @@ import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.core.widget.doAfterTextChanged
 import com.autonoumus.ai.aitutormathhelpertimeline.R
-import com.autonoumus.ai.aitutormathhelpertimeline.core.util.AppLanguages
-import com.autonoumus.ai.aitutormathhelpertimeline.core.util.Voices
+import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.AppLanguages
+import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.Voices
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemChoiceBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.SheetChoiceBinding
 import com.google.android.material.bottomsheet.BottomSheetBehavior

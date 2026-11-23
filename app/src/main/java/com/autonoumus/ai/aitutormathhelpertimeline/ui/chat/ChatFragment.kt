@@ -13,6 +13,7 @@ import android.view.ViewGroup
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.constraintlayout.widget.ConstraintSet
+import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
@@ -20,26 +21,21 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import androidx.core.os.bundleOf
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.autonoumus.ai.aitutormathhelpertimeline.R
-import com.autonoumus.ai.aitutormathhelpertimeline.core.model.Feature
-import com.autonoumus.ai.aitutormathhelpertimeline.core.model.FeatureGroup
-import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.Sheets
-import com.autonoumus.ai.aitutormathhelpertimeline.core.util.ImageUtils
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.FragmentChatBinding
-import com.autonoumus.ai.aitutormathhelpertimeline.databinding.SheetReviewBinding
-import com.autonoumus.ai.aitutormathhelpertimeline.databinding.SheetMessageActionsBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemMessageActionBinding
-import kotlinx.coroutines.flow.first
+import com.autonoumus.ai.aitutormathhelpertimeline.databinding.SheetMessageActionsBinding
+import com.autonoumus.ai.aitutormathhelpertimeline.databinding.SheetReviewBinding
+import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.Feature
+import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.FeatureGroup
+import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.Sheets
+import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.Voices
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import javax.inject.Inject
-import com.autonoumus.ai.aitutormathhelpertimeline.core.datastore.AppPreferences
-import com.autonoumus.ai.aitutormathhelpertimeline.core.util.Voices
 
 /**
  * Chat screen for AI Tutor, Scan & Solve results and every tool (Figma "AI - Tutor & Maths Helper"
@@ -51,17 +47,13 @@ class ChatFragment : Fragment(), ChatActions {
     private var _binding: FragmentChatBinding? = null
     private val binding get() = _binding!!
     private val viewModel: ChatViewModel by viewModels()
-    @Inject lateinit var preferences: AppPreferences
-    /** Reading voice chosen in Settings > Change Voice. */
-    private var voiceId: String? = null
     private lateinit var adapter: ChatAdapter
     private var tts: TextToSpeech? = null
     private var toastJob: Job? = null
 
     private val pickPhoto = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null) ImageUtils.saveForUpload(requireContext(), uri)?.let { path ->
-            viewModel.attachPhoto(path)
-            viewModel.send(binding.input.text.toString())
+        if (uri != null) {
+            viewModel.sendPhoto(uri, binding.input.text.toString())
             binding.input.text = null
         }
     }
@@ -146,7 +138,6 @@ class ChatFragment : Fragment(), ChatActions {
                         }
                     }
                 }
-                launch { preferences.defaultVoice.collect { voiceId = it } }
                 launch {
                     viewModel.bookmarked.collect { saved ->
                         binding.bookmark.setColorFilter(requireContext().getColor(if (saved) R.color.text_selected else R.color.icon_default))
@@ -159,6 +150,7 @@ class ChatFragment : Fragment(), ChatActions {
                             is ChatUiEvent.LimitReached -> Sheets.limitReached(requireContext(), event.resetAt) {
                                 findNavController().navigate(R.id.purchaseFragment)
                             }
+                            ChatUiEvent.AskForReview -> showReviewSheet()
                         }
                     }
                 }
@@ -234,7 +226,7 @@ class ChatFragment : Fragment(), ChatActions {
             return
         }
         fun speak(e: TextToSpeech) {
-            Voices.apply(e, voiceId, locale = androidx.core.os.ConfigurationCompat.getLocales(resources.configuration)[0])
+            Voices.apply(e, viewModel.voiceId.value, locale = androidx.core.os.ConfigurationCompat.getLocales(resources.configuration)[0])
             // Long answers are split into pieces the engine accepts.
             val pieces = text.chunked(TextToSpeech.getMaxSpeechInputLength() - 1)
             pieces.forEachIndexed { i, piece ->
@@ -313,11 +305,7 @@ class ChatFragment : Fragment(), ChatActions {
     private val exportAnswer = registerForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
         val text = pendingExport ?: return@registerForActivityResult
         pendingExport = null
-        if (uri != null) {
-            runCatching {
-                requireContext().contentResolver.openOutputStream(uri)?.use { it.write(text.toByteArray()) }
-            }.onSuccess { showToast(getString(R.string.msg_exported)) }
-        }
+        if (uri != null) viewModel.exportAnswer(uri, text)
     }
 
     override fun onForward(item: ChatItem.Ai) = shareText(MarkdownLite.render(item.text).toString())
@@ -326,15 +314,13 @@ class ChatFragment : Fragment(), ChatActions {
         val clipboard = requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         clipboard.setPrimaryClip(ClipData.newPlainText("answer", MarkdownLite.render(item.text).toString()))
         showToast(getString(R.string.chat_copied))
-        askForReviewOnce()
+        viewModel.onAnswerCopied()
     }
 
     /** "Thanks for using" sheet (Figma 2181:6539), shown the first time an answer is copied. */
-    private fun askForReviewOnce() {
-        viewLifecycleOwner.lifecycleScope.launch {
-            if (preferences.reviewAsked.first()) return@launch
-            preferences.setReviewAsked()
-            val context = context ?: return@launch
+    private fun showReviewSheet() {
+        run {
+            val context = context ?: return
             val dialog = com.google.android.material.bottomsheet.BottomSheetDialog(context)
             val b = SheetReviewBinding.inflate(layoutInflater)
             dialog.setContentView(b.root)

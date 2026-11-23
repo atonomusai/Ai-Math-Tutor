@@ -8,17 +8,16 @@ import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
-import com.autonoumus.ai.aitutormathhelpertimeline.BuildConfig
 import com.autonoumus.ai.aitutormathhelpertimeline.R
-import com.autonoumus.ai.aitutormathhelpertimeline.core.network.BackendApi
-import com.autonoumus.ai.aitutormathhelpertimeline.core.network.FeedbackRequest
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.FragmentRequestFeatureBinding
+import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.SendResult
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-import retrofit2.HttpException
-import javax.inject.Inject
 
 /**
  * Request Feature (Figma 2192:11468). With mode "support" it is the "Something Else" message
@@ -27,12 +26,11 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class RequestFeatureFragment : Fragment() {
 
-    @Inject lateinit var api: BackendApi
+    private val viewModel: RequestFeatureViewModel by viewModels()
 
     private var _binding: FragmentRequestFeatureBinding? = null
     private val binding get() = _binding!!
-    private val support by lazy { arguments?.getString("mode") == "support" }
-    private var sending = false
+    private val support get() = viewModel.isSupport
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentRequestFeatureBinding.inflate(inflater, container, false)
@@ -49,41 +47,41 @@ class RequestFeatureFragment : Fragment() {
         }
         binding.contactCard.isVisible = support
         binding.infoInput.doAfterTextChanged { update() }
-        binding.submit.setOnClickListener { submit() }
+        binding.submit.setOnClickListener {
+            viewModel.submit(
+                text = binding.infoInput.text.toString(),
+                title = binding.titleInput.text.toString(),
+                contact = binding.contactInput.text.toString(),
+            )
+        }
         update()
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch { viewModel.sending.collect { update() } }
+                launch { viewModel.results.collect { onResult(it) } }
+            }
+        }
     }
 
     private fun update() {
         val length = binding.infoInput.text?.length ?: 0
         binding.counter.text = getString(R.string.form_counter, length, MAX)
-        val ready = !sending && binding.infoInput.text?.isNotBlank() == true
+        val ready = !viewModel.sending.value && binding.infoInput.text?.isNotBlank() == true
         binding.submit.isEnabled = ready
         binding.submit.setBackgroundResource(if (ready) R.drawable.bg_cta_primary else R.drawable.bg_cta_disabled)
         binding.submit.setTextColor(requireContext().getColor(if (ready) R.color.black else R.color.cta_disabled_text))
     }
 
-    private fun submit() {
-        val request = FeedbackRequest(
-            kind = if (support) "support" else "feature",
-            text = binding.infoInput.text.toString().trim(),
-            title = binding.titleInput.text.toString().trim().ifEmpty { null },
-            contact = binding.contactInput.text.toString().trim().ifEmpty { null }.takeIf { support },
-            appVersion = BuildConfig.VERSION_NAME,
-        )
-        sending = true
-        update()
-        viewLifecycleOwner.lifecycleScope.launch {
-            val result = runCatching { api.feedback(request) }
-            sending = false
-            val context = context ?: return@launch
-            result.onSuccess {
+    private fun onResult(result: SendResult) {
+        val context = requireContext()
+        when (result) {
+            SendResult.SENT -> {
                 Toast.makeText(context, R.string.request_sent, Toast.LENGTH_SHORT).show()
                 findNavController().navigateUp()
-            }.onFailure { e ->
-                val message = if ((e as? HttpException)?.code() == 429) R.string.request_limit else R.string.request_failed
-                Toast.makeText(context, message, Toast.LENGTH_LONG).show()
-                if (_binding != null) update()
             }
+            SendResult.RATE_LIMITED -> Toast.makeText(context, R.string.request_limit, Toast.LENGTH_LONG).show()
+            SendResult.FAILED -> Toast.makeText(context, R.string.request_failed, Toast.LENGTH_LONG).show()
         }
     }
 
