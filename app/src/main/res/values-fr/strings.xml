@@ -72,7 +72,6 @@
     <string name="chat_thinking">Réflexion…</string>
     <string name="chat_feedback_thanks">Merci pour ton avis !</string>
     <string name="chat_copied">Copié dans le presse-papiers</string>
-    <string name="chat_saved">Chat enregistré</string>
     <string name="chat_unsaved">Retiré des favoris</string>
     <string name="chat_reported">Merci, nous allons vérifier cette réponse</string>
     <string name="chat_answer_title_default">Réponse</string>
@@ -122,9 +121,7 @@
     <string name="form_no_text_found">Aucun texte trouvé sur la photo</string>
     <string name="cd_add_text_from_photo">Ajouter le texte d\'une photo</string>
     <string name="history_title">Historique</string>
-    <string name="bookmarks_title">Favoris</string>
     <string name="history_all">Tout</string>
-    <string name="history_scan">Scanner</string>
     <string name="history_elite">Outils Élite</string>
     <string name="history_language">Langue</string>
     <string name="history_chat">Chat</string>
@@ -133,7 +130,6 @@
     <string name="history_yesterday">Hier</string>
     <string name="history_empty_title">Pas encore d\'historique</string>
     <string name="history_empty_sub">Tes chats apparaîtront ici</string>
-    <string name="bookmarks_empty_title">Aucun favori pour l\'instant</string>
     <string name="bookmarks_empty_sub">Enregistre tes chats pour les retrouver facilement !</string>
     <string name="dialog_sure">Es-tu sûr ?</string>
     <string name="dialog_delete_chat_body">Ton chat sera supprimé définitivement si tu continues</string>
@@ -156,7 +152,6 @@
     <string name="listen_speed">Vitesse</string>
     <string name="listen_play">Écouter</string>
     <string name="listen_stop">Arrêter</string>
-    <string name="prompt_browsing_body">Tu peux demander à AI Tutor de chercher sur le web et de préparer une réponse pour toi.</string>
     <string name="prompt_browsing_hint">ex. Intelligence artificielle</string>
     <string name="prompt_text_label">Texte :</string>
     <string name="prompt_youtube_body">Colle un lien YouTube et AI Tutor résumera la vidéo ou répondra à tes questions.</string>
@@ -258,6 +253,21 @@
     <string name="cd_clear">Effacer le texte</string>
     <string name="form_reading_file">Lecture du fichier…</string>
     <string name="scan_crop_hint">Fais glisser les coins pour ne garder que la question</string>
+    <string name="scan_help_with">Comment puis-je t\'aider ?</string>
+    <string name="scan_try_solve">Résoudre une question</string>
+    <string name="scan_try_explain_image">Expliquer une image</string>
+    <string name="scan_try_read">Lire et résumer un texte</string>
+    <string name="scan_try_scan_problem">Scanner et résoudre un problème</string>
+    <string name="improve_title">Comment puis-je m\'améliorer ?</string>
+    <string name="improve_body">Désolé que cette réponse ne t\'ait pas aidé. Dis-moi ce qui n\'allait pas pour que je fasse mieux.</string>
+    <string name="improve_share">Donner mon avis</string>
+    <string name="improve_later">Pas maintenant</string>
+    <string name="scan_crop_one">Recadre une seule question</string>
+    <string name="chat_saved">Chat ajouté à tes favoris !</string>
+    <string name="history_scan">Scanner</string>
+    <string name="bookmarks_title">Favoris</string>
+    <string name="bookmarks_empty_title">Aucun favori pour l\'instant</string>
+    <string name="prompt_browsing_body">Demande ce que tu veux. AI Tutor cherche sur le web et prépare une réponse pour toi.</string>
     <string-array name="santa_suggestions">
         <item>🎁 Aide-moi à choisir des cadeaux pour ma famille</item>
         <item>🎲 Jeux à faire en famille</item>

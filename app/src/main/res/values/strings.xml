@@ -92,7 +92,7 @@
     <string name="chat_thinking">Thinking…</string>
     <string name="chat_feedback_thanks">Thankyou for the feedback!</string>
     <string name="chat_copied">Copied to clipboard</string>
-    <string name="chat_saved">Chat saved</string>
+    <string name="chat_saved">Chat saved on your bookmarks!</string>
     <string name="chat_unsaved">Removed from saved</string>
     <string name="chat_reported">Thanks, we\'ll review this answer</string>
     <string name="chat_answer_title_default">Answer</string>
@@ -114,6 +114,12 @@
     <string name="scan_hi">Hi! I’m your AI Tutor</string>
     <string name="scan_camera">Camera</string>
     <string name="scan_gallery">Gallery</string>
+    <!-- Scan home chips (Figma 2221:12218) -->
+    <string name="scan_help_with">What can I help with?</string>
+    <string name="scan_try_solve">Solve a question</string>
+    <string name="scan_try_explain_image">Explain an image</string>
+    <string name="scan_try_read">Read and summarize text</string>
+    <string name="scan_try_scan_problem">Scan and solve a problem</string>
     <string name="scan_try_asking">Try asking</string>
     <string name="scan_try_explain">Explain something in simple words</string>
     <string name="scan_try_summarize">Summarize a text or document</string>
@@ -146,7 +152,7 @@
     <string name="cd_add_text_from_photo">Add text from a photo</string>
     <!-- History, Bookmarks, dialogs, sheets (Figma: History, Bookmark, No Connection, Elite tools sheet) -->
     <string name="history_title">History</string>
-    <string name="bookmarks_title">Bookmarks</string>
+    <string name="bookmarks_title">Bookmark</string>
     <string name="history_all">All</string>
     <string name="history_scan">Scan&amp;Solve</string>
     <string name="history_elite">Elite tools</string>
@@ -157,7 +163,7 @@
     <string name="history_yesterday">Yesterday</string>
     <string name="history_empty_title">No history yet</string>
     <string name="history_empty_sub">Your chats will show up here</string>
-    <string name="bookmarks_empty_title">Nothing bookmarked yet</string>
+    <string name="bookmarks_empty_title">Nothing Bookmarked Yet</string>
     <string name="bookmarks_empty_sub">Save chat to find them easier!</string>
     <string name="dialog_sure">Are you sure?</string>
     <string name="dialog_delete_chat_body">Your chat will be deleted permanently if you procced</string>
@@ -182,7 +188,7 @@
     <string name="listen_play">Listen</string>
     <string name="listen_stop">Stop</string>
     <!-- Start sheet: Browsing Chat, YouTube Summary, File Upload -->
-    <string name="prompt_browsing_body">You can ask AI - Tutor &amp; Math\'s Helper to search the web and prepare an answer for you.</string>
+    <string name="prompt_browsing_body">You can ask anything. Ask AI - Tutor &amp; Math\'s Helper to search the web and prepare an answer for you.</string>
     <string name="prompt_browsing_hint">e.g. Artificial Intelligence</string>
     <string name="prompt_text_label">Text:</string>
     <string name="prompt_youtube_body">Paste a YouTube link and AI - Tutor &amp; Math\'s Helper will summarize the video or answer your questions about it.</string>
@@ -296,9 +302,15 @@
     <string name="review_title">Thanks for using\nAI - Tutor &amp; Math\'s Helper</string>
     <string name="review_body">Are you enjoying AI - Tutor &amp; Math\'s Helper? Please don\'t hesitate to leave a review!</string>
     <string name="review_lets_go">Let\'s go</string>
+    <!-- After a thumbs-down (Figma "How can I improve?") -->
+    <string name="improve_title">How can I improve?</string>
+    <string name="improve_body">I\'m sorry this answer wasn\'t helpful. Tell me what went wrong so I can do better.</string>
+    <string name="improve_share">Share Feedback</string>
+    <string name="improve_later">Not now</string>
     <string name="review_later">Maybe later</string>
     <!-- Scan & Solve: check, scanning, help (Figma Translate / General / Maths) -->
     <string name="scan_check_text">Check the text</string>
+    <string name="scan_crop_one">Please crop only one question</string>
     <string name="scan_scanning">Scanning…</string>
     <string name="scan_retake">Retake</string>
     <string name="scan_rotate">Rotate</string>

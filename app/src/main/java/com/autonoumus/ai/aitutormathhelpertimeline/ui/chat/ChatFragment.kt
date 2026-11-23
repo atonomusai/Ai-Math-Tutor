@@ -20,6 +20,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.core.os.bundleOf
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.autonoumus.ai.aitutormathhelpertimeline.R
@@ -345,7 +346,31 @@ class ChatFragment : Fragment(), ChatActions {
 
     override fun onRegenerate(item: ChatItem.Ai) = viewModel.regenerate(item)
 
-    override fun onFeedback(item: ChatItem.Ai, value: Int) = viewModel.setFeedback(item, value)
+    override fun onFeedback(item: ChatItem.Ai, value: Int) {
+        viewModel.setFeedback(item, value)
+        if (value == -1) askHowToImprove()
+    }
+
+    /** Thumbs-down: "How can I improve?" (sad owl). Share Feedback opens the support message form. */
+    private fun askHowToImprove() {
+        val context = context ?: return
+        val dialog = com.google.android.material.bottomsheet.BottomSheetDialog(context)
+        val b = SheetReviewBinding.inflate(layoutInflater)
+        dialog.setContentView(b.root)
+        (b.root.parent as? View)?.setBackgroundColor(android.graphics.Color.TRANSPARENT)
+        b.image.setImageResource(R.drawable.img_owl_sad)
+        b.title.setText(R.string.improve_title)
+        b.body.setText(R.string.improve_body)
+        b.letsGo.setText(R.string.improve_share)
+        b.later.setText(R.string.improve_later)
+        b.later.paintFlags = b.later.paintFlags or android.graphics.Paint.UNDERLINE_TEXT_FLAG
+        b.letsGo.setOnClickListener {
+            dialog.dismiss()
+            findNavController().navigate(R.id.requestFeatureFragment, bundleOf("mode" to "support"))
+        }
+        b.later.setOnClickListener { dialog.dismiss() }
+        dialog.show()
+    }
 
     override fun onReport(item: ChatItem.Ai) = showToast(getString(R.string.chat_reported))
 

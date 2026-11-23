@@ -72,7 +72,6 @@
     <string name="chat_thinking">Думаю…</string>
     <string name="chat_feedback_thanks">Спасибо за отзыв!</string>
     <string name="chat_copied">Скопировано</string>
-    <string name="chat_saved">Чат сохранён</string>
     <string name="chat_unsaved">Удалено из сохранённых</string>
     <string name="chat_reported">Спасибо, мы проверим этот ответ</string>
     <string name="chat_answer_title_default">Ответ</string>
@@ -122,9 +121,7 @@
     <string name="form_no_text_found">На фото не найден текст</string>
     <string name="cd_add_text_from_photo">Добавить текст с фото</string>
     <string name="history_title">История</string>
-    <string name="bookmarks_title">Сохранённое</string>
     <string name="history_all">Все</string>
-    <string name="history_scan">Сканы</string>
     <string name="history_elite">Элитные</string>
     <string name="history_language">Язык</string>
     <string name="history_chat">Чат</string>
@@ -133,7 +130,6 @@
     <string name="history_yesterday">Вчера</string>
     <string name="history_empty_title">История пока пуста</string>
     <string name="history_empty_sub">Здесь появятся ваши чаты</string>
-    <string name="bookmarks_empty_title">Пока ничего не сохранено</string>
     <string name="bookmarks_empty_sub">Сохраняйте чаты, чтобы легко их находить!</string>
     <string name="dialog_sure">Вы уверены?</string>
     <string name="dialog_delete_chat_body">Если продолжить, чат будет удалён навсегда</string>
@@ -156,7 +152,6 @@
     <string name="listen_speed">Скорость</string>
     <string name="listen_play">Слушать</string>
     <string name="listen_stop">Стоп</string>
-    <string name="prompt_browsing_body">AI Tutor может поискать в интернете и подготовить для вас ответ.</string>
     <string name="prompt_browsing_hint">напр. Искусственный интеллект</string>
     <string name="prompt_text_label">Текст:</string>
     <string name="prompt_youtube_body">Вставьте ссылку на YouTube, и AI Tutor перескажет видео или ответит на вопросы о нём.</string>
@@ -258,6 +253,21 @@
     <string name="cd_clear">Очистить текст</string>
     <string name="form_reading_file">Читаю файл…</string>
     <string name="scan_crop_hint">Потяните углы, чтобы оставить только вопрос</string>
+    <string name="scan_help_with">Чем могу помочь?</string>
+    <string name="scan_try_solve">Решить вопрос</string>
+    <string name="scan_try_explain_image">Объяснить изображение</string>
+    <string name="scan_try_read">Прочитать и пересказать текст</string>
+    <string name="scan_try_scan_problem">Сканировать и решить задачу</string>
+    <string name="improve_title">Что мне улучшить?</string>
+    <string name="improve_body">Жаль, что ответ не помог. Расскажите, что было не так, чтобы я стал лучше.</string>
+    <string name="improve_share">Оставить отзыв</string>
+    <string name="improve_later">Не сейчас</string>
+    <string name="scan_crop_one">Обрежьте только один вопрос</string>
+    <string name="chat_saved">Чат добавлен в закладки!</string>
+    <string name="history_scan">Сканы</string>
+    <string name="bookmarks_title">Закладки</string>
+    <string name="bookmarks_empty_title">Закладок пока нет</string>
+    <string name="prompt_browsing_body">Спрашивайте что угодно. AI Tutor поищет в интернете и подготовит для вас ответ.</string>
     <string-array name="santa_suggestions">
         <item>🎁 Помоги выбрать подарки для семьи</item>
         <item>🎲 Игры для всей семьи</item>

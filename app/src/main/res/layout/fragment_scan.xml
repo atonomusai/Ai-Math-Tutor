@@ -260,12 +260,12 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/dm_sans_medium"
                 android:includeFontPadding="false"
-                android:text="@string/scan_try_asking"
+                android:text="@string/scan_help_with"
                 android:textColor="@color/white"
                 android:textSize="16sp" />
 
             <LinearLayout
-                android:id="@+id/tryExplain"
+                android:id="@+id/trySolve"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -279,14 +279,39 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:importantForAccessibility="no"
-                    android:src="@drawable/ic_chip_explain" />
+                    android:src="@drawable/ic_camera" />
 
                 <TextView
                     style="@style/Text.PillButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
-                    android:text="@string/scan_try_explain" />
+                    android:text="@string/scan_try_solve" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/tryExplainImage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_round_12"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="8dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_gallery" />
+
+                <TextView
+                    style="@style/Text.PillButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:text="@string/scan_try_explain_image" />
             </LinearLayout>
 
             <LinearLayout
@@ -311,11 +336,11 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
-                    android:text="@string/scan_try_summarize" />
+                    android:text="@string/scan_try_read" />
             </LinearLayout>
 
             <LinearLayout
-                android:id="@+id/tryTranslate"
+                android:id="@+id/tryScanProblem"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -329,14 +354,14 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:importantForAccessibility="no"
-                    android:src="@drawable/ic_chip_language" />
+                    android:src="@drawable/ic_scan_20" />
 
                 <TextView
                     style="@style/Text.PillButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
-                    android:text="@string/scan_try_translate" />
+                    android:text="@string/scan_try_scan_problem" />
             </LinearLayout>
         </LinearLayout>
     </FrameLayout>

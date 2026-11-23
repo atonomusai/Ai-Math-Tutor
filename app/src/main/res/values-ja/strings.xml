@@ -72,7 +72,6 @@
     <string name="chat_thinking">考え中…</string>
     <string name="chat_feedback_thanks">フィードバックありがとうございます！</string>
     <string name="chat_copied">クリップボードにコピーしました</string>
-    <string name="chat_saved">チャットを保存しました</string>
     <string name="chat_unsaved">保存から削除しました</string>
     <string name="chat_reported">ありがとうございます。この回答を確認します</string>
     <string name="chat_answer_title_default">回答</string>
@@ -122,9 +121,7 @@
     <string name="form_no_text_found">写真から文字が見つかりませんでした</string>
     <string name="cd_add_text_from_photo">写真から文字を追加</string>
     <string name="history_title">履歴</string>
-    <string name="bookmarks_title">ブックマーク</string>
     <string name="history_all">すべて</string>
-    <string name="history_scan">スキャン</string>
     <string name="history_elite">エリートツール</string>
     <string name="history_language">言語</string>
     <string name="history_chat">チャット</string>
@@ -133,7 +130,6 @@
     <string name="history_yesterday">昨日</string>
     <string name="history_empty_title">履歴はまだありません</string>
     <string name="history_empty_sub">チャットはここに表示されます</string>
-    <string name="bookmarks_empty_title">ブックマークはまだありません</string>
     <string name="bookmarks_empty_sub">チャットを保存すると簡単に見つけられます！</string>
     <string name="dialog_sure">よろしいですか？</string>
     <string name="dialog_delete_chat_body">続行するとチャットは完全に削除されます</string>
@@ -156,7 +152,6 @@
     <string name="listen_speed">速度</string>
     <string name="listen_play">聞く</string>
     <string name="listen_stop">停止</string>
-    <string name="prompt_browsing_body">AI Tutorにウェブ検索を頼んで、答えを用意してもらえます。</string>
     <string name="prompt_browsing_hint">例：人工知能</string>
     <string name="prompt_text_label">テキスト：</string>
     <string name="prompt_youtube_body">YouTubeのリンクを貼ると、AI Tutorが動画を要約したり質問に答えたりします。</string>
@@ -258,6 +253,21 @@
     <string name="cd_clear">テキストを消去</string>
     <string name="form_reading_file">ファイルを読み込み中…</string>
     <string name="scan_crop_hint">角をドラッグして問題だけを残してください</string>
+    <string name="scan_help_with">何をお手伝いしましょう？</string>
+    <string name="scan_try_solve">問題を解く</string>
+    <string name="scan_try_explain_image">画像を説明</string>
+    <string name="scan_try_read">文章を読んで要約</string>
+    <string name="scan_try_scan_problem">問題をスキャンして解く</string>
+    <string name="improve_title">どう改善すればいいですか？</string>
+    <string name="improve_body">この回答がお役に立てずすみません。何が良くなかったか教えてください。改善に役立てます。</string>
+    <string name="improve_share">フィードバックを送る</string>
+    <string name="improve_later">今はしない</string>
+    <string name="scan_crop_one">問題を1つだけ切り取ってください</string>
+    <string name="chat_saved">ブックマークに保存しました！</string>
+    <string name="history_scan">スキャン</string>
+    <string name="bookmarks_title">ブックマーク</string>
+    <string name="bookmarks_empty_title">ブックマークはまだありません</string>
+    <string name="prompt_browsing_body">何でも聞いてください。AI Tutorがウェブを検索して答えを用意します。</string>
     <string-array name="santa_suggestions">
         <item>🎁 家族へのプレゼント選びを手伝って</item>
         <item>🎲 家族で遊べるゲーム</item>

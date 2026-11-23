@@ -135,14 +135,21 @@ class ScanFragment : Fragment() {
 
         binding.homeCamera.setOnClickListener { cameraPermission.launch(Manifest.permission.CAMERA) }
         binding.homeGallery.setOnClickListener { pickGallery() }
-        binding.tryExplain.setOnClickListener {
-            nav.navigate(R.id.toolFormFragment, bundleOf("featureId" to Feature.LEARNING.id))
+        // "What can I help with?" chips (Figma 2221:12218)
+        binding.trySolve.setOnClickListener {
+            setMode(Mode.GENERAL)
+            cameraPermission.launch(Manifest.permission.CAMERA)
+        }
+        binding.tryExplainImage.setOnClickListener {
+            setMode(Mode.GENERAL)
+            pickGallery()
         }
         binding.trySummarize.setOnClickListener {
             nav.navigate(R.id.toolFormFragment, bundleOf("featureId" to Feature.SUMMARIZER.id))
         }
-        binding.tryTranslate.setOnClickListener {
-            nav.navigate(R.id.toolFormFragment, bundleOf("featureId" to Feature.LANGUAGE.id))
+        binding.tryScanProblem.setOnClickListener {
+            setMode(Mode.MATH)
+            cameraPermission.launch(Manifest.permission.CAMERA)
         }
 
         setMode(mode)
@@ -290,7 +297,7 @@ class ScanFragment : Fragment() {
         closeReview.isEnabled = true
         b.reviewGroup.isVisible = true
         b.reviewTitle.setText(mode.title)
-        b.reviewPill.setText(R.string.scan_check_text)
+        b.reviewPill.setText(if (mode == Mode.TRANSLATE) R.string.scan_check_text else R.string.scan_crop_one)
         b.reviewPill.setBackgroundResource(R.drawable.bg_toast)
         b.reviewActions.isVisible = true
         b.scanLine.isVisible = false
