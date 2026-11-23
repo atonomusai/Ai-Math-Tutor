@@ -42,6 +42,7 @@ Last updated: 23 Nov 2026. Project: `D:\Client\Aitutormathhelpertimeline` (git).
 | Chat | Daily-limit dialog where the question was sent (reset time + Get PRO); splash never waits on network | `ui/chat/`, `ui/splash/` |
 | Chat | Typing bar like Figma "Keyboard open" (2190:10220): handle, text on its own line, + / mic / send pill | `fragment_chat.xml` |
 | Forms | Crop step after a photo in the tool forms | `dialog_crop_photo.xml`, `ToolFormFragment` |
+| Figma pass | Scan home "What can I help with?" chips, review pill per mode, "How can I improve?" sheet after thumbs-down, Bookmark texts (23 Nov) | `ui/scan/`, `ui/chat/` |
 | Languages | All app text translated: Spanish, German, French, Italian, Russian, Portuguese, Japanese | `res/values-*/strings.xml` |
 
 ## Still to do
