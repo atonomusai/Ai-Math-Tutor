@@ -106,8 +106,9 @@ class ListenFragment : Fragment() {
         val engine = tts ?: return
         val text = binding.input.text?.toString()?.trim().orEmpty()
         if (text.isEmpty()) return
-        engine.language = Locale.forLanguageTag(languageTags[language] ?: "en")
-        Voices.apply(engine, voiceId, speed.removeSuffix("x").toFloatOrNull() ?: 1f)
+        val locale = Locale.forLanguageTag(languageTags[language] ?: "en")
+        engine.language = locale
+        Voices.apply(engine, voiceId, speed.removeSuffix("x").toFloatOrNull() ?: 1f, locale)
         // Long text is split into chunks the engine accepts.
         text.chunked(TextToSpeech.getMaxSpeechInputLength() - 1).forEachIndexed { i, part ->
             engine.speak(part, if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, "listen_$i")

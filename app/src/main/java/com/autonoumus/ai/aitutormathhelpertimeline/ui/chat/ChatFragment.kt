@@ -234,7 +234,7 @@ class ChatFragment : Fragment(), ChatActions {
             return
         }
         fun speak(e: TextToSpeech) {
-            Voices.apply(e, voiceId)
+            Voices.apply(e, voiceId, locale = androidx.core.os.ConfigurationCompat.getLocales(resources.configuration)[0])
             // Long answers are split into pieces the engine accepts.
             val pieces = text.chunked(TextToSpeech.getMaxSpeechInputLength() - 1)
             pieces.forEachIndexed { i, piece ->

@@ -38,7 +38,7 @@ object ChoiceSheets {
             onTap = { id ->
                 val engine = tts
                 if (ready && engine != null) {
-                    Voices.apply(engine, id)
+                    Voices.apply(engine, id, locale = androidx.core.os.ConfigurationCompat.getLocales(context.resources.configuration)[0])
                     engine.speak(context.getString(R.string.settings_voice_sample, Voices.byId(id).name), TextToSpeech.QUEUE_FLUSH, null, "sample")
                 }
             },
