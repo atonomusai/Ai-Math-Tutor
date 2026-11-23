@@ -202,12 +202,13 @@ class ChatFragment : Fragment(), ChatActions {
             set.connect(R.id.input, ConstraintSet.START, ConstraintSet.PARENT_ID, ConstraintSet.START)
             set.connect(R.id.input, ConstraintSet.END, ConstraintSet.PARENT_ID, ConstraintSet.END)
             set.connect(R.id.input, ConstraintSet.BOTTOM, R.id.add, ConstraintSet.TOP, dp(14))
-            set.setMargin(R.id.input, ConstraintSet.START, 0)
-            set.setMargin(R.id.input, ConstraintSet.END, 0)
+            set.setMargin(R.id.input, ConstraintSet.START, dp(12))
+            set.setMargin(R.id.input, ConstraintSet.END, dp(12))
         }
         set.applyTo(bar)
         binding.input.minHeight = dp(if (typing) 24 else 40)
-        bar.setPadding(bar.paddingLeft, dp(if (typing) 10 else 12), bar.paddingRight, dp(if (typing) 12 else 28))
+        // Side gaps are 12dp margins on the buttons (Figma), so only top/bottom padding changes here.
+        bar.setPadding(0, dp(if (typing) 10 else 12), 0, dp(if (typing) 12 else 28))
         binding.send.isEnabled = hasText
         binding.send.alpha = if (hasText) 1f else 0.5f
         val santa = viewModel.feature == Feature.SANTA

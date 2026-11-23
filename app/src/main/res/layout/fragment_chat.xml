@@ -247,7 +247,6 @@
         android:layout_height="wrap_content"
         android:background="@drawable/bg_input_bar"
         android:minHeight="80dp"
-        android:paddingHorizontal="12dp"
         android:paddingTop="12dp"
         android:paddingBottom="28dp"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -272,6 +271,7 @@
             android:contentDescription="@string/cd_add"
             android:foreground="?attr/selectableItemBackgroundBorderless"
             android:src="@drawable/ic_add_black"
+            android:layout_marginStart="12dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent" />
 
@@ -305,6 +305,7 @@
             android:contentDescription="@string/cd_mic"
             android:foreground="?attr/selectableItemBackgroundBorderless"
             android:src="@drawable/ic_mic_black"
+            app:layout_goneMarginEnd="12dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/send" />
 
@@ -314,6 +315,7 @@
             android:layout_width="70dp"
             android:layout_height="40dp"
             android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
             android:background="@drawable/bg_send_brand"
             android:contentDescription="@string/cd_send"
             android:foreground="?attr/selectableItemBackground"
