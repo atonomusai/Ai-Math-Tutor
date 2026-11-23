@@ -14,14 +14,14 @@
             android:strokeWidth="1.5">
             <aapt:attr name="android:fillColor">
                 <gradient android:type="linear" android:startX="10.75" android:startY="0.75" android:endX="10.75" android:endY="20.75">
-                    <item android:color="#FFE4FF01" android:offset="0" />
-                    <item android:color="#FF50FF01" android:offset="1" />
+                    <item android:color="#FFD1A5FC" android:offset="0" />
+                    <item android:color="#FFAB58F4" android:offset="1" />
                 </gradient>
             </aapt:attr>
             <aapt:attr name="android:strokeColor">
                 <gradient android:type="linear" android:startX="10.75" android:startY="0.75" android:endX="10.75" android:endY="20.75">
-                    <item android:color="#FFE4FF01" android:offset="0" />
-                    <item android:color="#FF50FF01" android:offset="1" />
+                    <item android:color="#FFD1A5FC" android:offset="0" />
+                    <item android:color="#FFAB58F4" android:offset="1" />
                 </gradient>
             </aapt:attr>
         </path>

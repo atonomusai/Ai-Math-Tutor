@@ -8,13 +8,13 @@
     <color name="transparent_bg_3">#1A000000</color>        <!-- Transparent BG/Transparent BG 3 -->
 
     <!-- Brand -->
-    <color name="brand_01">#FFE4FF01</color>                <!-- Brand Color 01/400 -->
-    <color name="brand_02">#FF50FF01</color>                <!-- Brand Color 02/400 -->
+    <color name="brand_01">#FFD1A5FC</color>                <!-- Brand Color 01/300 (purple) -->
+    <color name="brand_02">#FFAB58F4</color>                <!-- Brand Color 02/500 (purple) -->
 
     <!-- Text -->
     <color name="text_title">#FFFFFFFF</color>              <!-- Text/Title Text -->
     <color name="text_sub">#FF88898D</color>                <!-- Text/Sub Text -->
-    <color name="text_selected">#FFD4EA00</color>           <!-- Text/Selected Text -->
+    <color name="text_selected">#FFAB58F4</color>           <!-- Text/Selected Text -->
 
     <!-- Icons -->
     <color name="icon_default">#FFFAFAFA</color>            <!-- Icon/Icons -->

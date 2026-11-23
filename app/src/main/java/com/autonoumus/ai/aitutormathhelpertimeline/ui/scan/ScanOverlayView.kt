@@ -11,7 +11,7 @@ import android.view.View
 
 /**
  * Figma "Subtract" over the camera: black at 90% everywhere except a rounded frame
- * (380 x 348 dp, radius 16, 16 dp from the sides), outlined 3 dp in yellow (#D4EA00).
+ * (380 x 348 dp, radius 16, 16 dp from the sides), outlined 3 dp in brand purple (#AB58F4).
  */
 class ScanOverlayView @JvmOverloads constructor(
     context: Context,
@@ -23,7 +23,7 @@ class ScanOverlayView @JvmOverloads constructor(
     private val border = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 3 * density
-        color = Color.parseColor("#D4EA00")
+        color = Color.parseColor("#AB58F4")
     }
     private val path = Path()
 

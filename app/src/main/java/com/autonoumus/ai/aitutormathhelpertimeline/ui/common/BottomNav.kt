@@ -65,7 +65,7 @@ object BottomNav {
     )
 }
 
-/** Paints the text with the Figma brand gradient (#E4FF01 to #50FF01, left to right). */
+/** Paints the text with the Figma brand gradient (#D1A5FC to #AB58F4, left to right). */
 fun TextView.applyBrandGradient() {
     setTextColor(ContextCompat.getColor(context, R.color.white))
     doOnLayout {

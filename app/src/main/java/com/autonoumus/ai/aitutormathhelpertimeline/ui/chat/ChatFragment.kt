@@ -108,6 +108,12 @@ class ChatFragment : Fragment(), ChatActions {
 
         adapter = ChatAdapter(this)
         binding.messages.layoutManager = LinearLayoutManager(requireContext()).apply { stackFromEnd = false }
+        // When the keyboard opens the list gets shorter: keep the latest message in view.
+        binding.messages.addOnLayoutChangeListener { view, _, _, _, bottom, _, _, _, oldBottom ->
+            val list = view as androidx.recyclerview.widget.RecyclerView
+            val count = list.adapter?.itemCount ?: 0
+            if (bottom < oldBottom && count > 0) list.post { list.scrollToPosition(count - 1) }
+        }
         binding.messages.adapter = adapter
         binding.messages.itemAnimator = null // smooth streaming
 

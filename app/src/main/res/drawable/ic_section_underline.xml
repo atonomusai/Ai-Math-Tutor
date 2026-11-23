@@ -11,10 +11,10 @@
         android:strokeWidth="4">
         <aapt:attr name="android:strokeColor">
             <gradient
-                android:endColor="#FF50FF01"
+                android:endColor="#FFAB58F4"
                 android:endX="58"
                 android:endY="3"
-                android:startColor="#00E4FF01"
+                android:startColor="#00D1A5FC"
                 android:startX="0"
                 android:startY="3"
                 android:type="linear" />

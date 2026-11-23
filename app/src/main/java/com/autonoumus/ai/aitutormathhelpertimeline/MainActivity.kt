@@ -32,11 +32,14 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Keep screens clear of the status and navigation bars. Screens that draw behind
-        // the bars (camera, splash) will handle insets themselves.
+        // Keep screens clear of the status bar, navigation bar and keyboard. Edge-to-edge
+        // switches off the old adjustResize behaviour, so the keyboard height (IME inset) is
+        // added here: the message bar and every form then sit right above the keyboard.
+        // WindowInsetsCompat reports the keyboard on all versions (Android 6 to 16+).
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+            view.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
             insets
         }
     }

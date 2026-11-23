@@ -14,20 +14,20 @@
             android:strokeWidth="1.5">
         <aapt:attr name="android:fillColor">
                 <gradient
-                    android:endColor="#FF50FF01"
+                    android:endColor="#FFAB58F4"
                     android:endX="4.75"
                     android:endY="21.75"
-                    android:startColor="#FFE4FF01"
+                    android:startColor="#FFD1A5FC"
                     android:startX="4.75"
                     android:startY="13.75"
                     android:type="linear" />
             </aapt:attr>
         <aapt:attr name="android:strokeColor">
                 <gradient
-                    android:endColor="#FF50FF01"
+                    android:endColor="#FFAB58F4"
                     android:endX="4.75"
                     android:endY="21.75"
-                    android:startColor="#FFE4FF01"
+                    android:startColor="#FFD1A5FC"
                     android:startX="4.75"
                     android:startY="13.75"
                     android:type="linear" />
@@ -38,20 +38,20 @@
             android:strokeWidth="1.5">
         <aapt:attr name="android:fillColor">
                 <gradient
-                    android:endColor="#FF50FF01"
+                    android:endColor="#FFAB58F4"
                     android:endX="16.75"
                     android:endY="21.75"
-                    android:startColor="#FFE4FF01"
+                    android:startColor="#FFD1A5FC"
                     android:startX="16.75"
                     android:startY="13.75"
                     android:type="linear" />
             </aapt:attr>
         <aapt:attr name="android:strokeColor">
                 <gradient
-                    android:endColor="#FF50FF01"
+                    android:endColor="#FFAB58F4"
                     android:endX="16.75"
                     android:endY="21.75"
-                    android:startColor="#FFE4FF01"
+                    android:startColor="#FFD1A5FC"
                     android:startX="16.75"
                     android:startY="13.75"
                     android:type="linear" />
@@ -62,20 +62,20 @@
             android:strokeWidth="1.5">
         <aapt:attr name="android:fillColor">
                 <gradient
-                    android:endColor="#FF50FF01"
+                    android:endColor="#FFAB58F4"
                     android:endX="4.75"
                     android:endY="9.75"
-                    android:startColor="#FFE4FF01"
+                    android:startColor="#FFD1A5FC"
                     android:startX="4.75"
                     android:startY="1.75"
                     android:type="linear" />
             </aapt:attr>
         <aapt:attr name="android:strokeColor">
                 <gradient
-                    android:endColor="#FF50FF01"
+                    android:endColor="#FFAB58F4"
                     android:endX="4.75"
                     android:endY="9.75"
-                    android:startColor="#FFE4FF01"
+                    android:startColor="#FFD1A5FC"
                     android:startX="4.75"
                     android:startY="1.75"
                     android:type="linear" />
@@ -87,20 +87,20 @@
             android:strokeLineJoin="round">
         <aapt:attr name="android:fillColor">
                 <gradient
-                    android:endColor="#FF50FF01"
+                    android:endColor="#FFAB58F4"
                     android:endX="16.75"
                     android:endY="10.75"
-                    android:startColor="#FFE4FF01"
+                    android:startColor="#FFD1A5FC"
                     android:startX="16.75"
                     android:startY="0.75"
                     android:type="linear" />
             </aapt:attr>
         <aapt:attr name="android:strokeColor">
                 <gradient
-                    android:endColor="#FF50FF01"
+                    android:endColor="#FFAB58F4"
                     android:endX="16.75"
                     android:endY="10.75"
-                    android:startColor="#FFE4FF01"
+                    android:startColor="#FFD1A5FC"
                     android:startX="16.75"
                     android:startY="0.75"
                     android:type="linear" />

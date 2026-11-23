@@ -10,8 +10,8 @@
         android:pathData="M 22,0 L 62,0 A 22,22 0 0,1 84,22 L 84,22 A 22,22 0 0,1 62,44 L 22,44 A 22,22 0 0,1 0,22 L 0,22 A 22,22 0 0,1 22,0 Z">
         <aapt:attr name="android:fillColor">
             <gradient android:startX="42" android:startY="0" android:endX="42" android:endY="44" android:type="linear">
-                <item android:color="#FFE4FF01" android:offset="0" />
-                <item android:color="#FF50FF01" android:offset="1" />
+                <item android:color="#FFD1A5FC" android:offset="0" />
+                <item android:color="#FFAB58F4" android:offset="1" />
             </gradient>
         </aapt:attr>
     </path>

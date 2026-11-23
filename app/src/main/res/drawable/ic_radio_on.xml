@@ -8,10 +8,10 @@
     <group>
         <path
             android:pathData="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22Z"
-            android:strokeColor="#FFD4EA00"
+            android:strokeColor="#FFAB58F4"
             android:strokeWidth="1.5" />
         <path
             android:pathData="M12 18C15.3137 18 18 15.3137 18 12C18 8.68629 15.3137 6 12 6C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18Z"
-            android:fillColor="#FFD4EA00" />
+            android:fillColor="#FFAB58F4" />
     </group>
 </vector>

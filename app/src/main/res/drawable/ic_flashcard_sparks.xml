@@ -12,10 +12,10 @@
         android:strokeLineCap="round">
         <aapt:attr name="android:strokeColor">
             <gradient
-                android:endColor="#FF50FF01"
+                android:endColor="#FFAB58F4"
                 android:endX="6"
                 android:endY="22"
-                android:startColor="#FFE4FF01"
+                android:startColor="#FFD1A5FC"
                 android:startX="6"
                 android:startY="21"
                 android:type="linear" />
@@ -27,10 +27,10 @@
         android:strokeLineCap="round">
         <aapt:attr name="android:strokeColor">
             <gradient
-                android:endColor="#FF50FF01"
+                android:endColor="#FFAB58F4"
                 android:endX="12"
                 android:endY="14"
-                android:startColor="#FFE4FF01"
+                android:startColor="#FFD1A5FC"
                 android:startX="12"
                 android:startY="7"
                 android:type="linear" />
@@ -42,10 +42,10 @@
         android:strokeLineCap="round">
         <aapt:attr name="android:strokeColor">
             <gradient
-                android:endColor="#FF50FF01"
+                android:endColor="#FFAB58F4"
                 android:endX="22.5"
                 android:endY="9"
-                android:startColor="#FFE4FF01"
+                android:startColor="#FFD1A5FC"
                 android:startX="22.5"
                 android:startY="1"
                 android:type="linear" />

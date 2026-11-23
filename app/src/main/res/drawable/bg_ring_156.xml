@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Get Started: ring around the owl -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
-    <stroke android:width="2dp" android:color="#40D4EA00" />
+    <stroke android:width="2dp" android:color="#40AB58F4" />
 </shape>
