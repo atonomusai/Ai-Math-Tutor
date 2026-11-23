@@ -2,8 +2,8 @@
 <!-- line under section titles, clear yellow to green (from Figma) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
-    android:width="58dp"
-    android:height="4dp"
+    android:width="110dp"
+    android:height="6dp"
     android:viewportWidth="58"
     android:viewportHeight="4">
     <path
@@ -14,7 +14,7 @@
                 android:endColor="#FFAB58F4"
                 android:endX="58"
                 android:endY="3"
-                android:startColor="#00D1A5FC"
+                android:startColor="#676003"
                 android:startX="0"
                 android:startY="3"
                 android:type="linear" />
