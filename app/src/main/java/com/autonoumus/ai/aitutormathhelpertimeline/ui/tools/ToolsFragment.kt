@@ -1,5 +1,7 @@
 package com.autonoumus.ai.aitutormathhelpertimeline.ui.tools
 
+import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ViewSectionHeaderBinding
+import androidx.core.view.doOnLayout
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -67,6 +69,8 @@ class ToolsFragment : Fragment() {
             Sheets.eliteTools(requireContext()) { feature -> openFeature(feature) }
         }
         binding.aiHeader.sectionTitle.setText(R.string.ai_tools)
+        alignUnderline(binding.eliteHeader)
+        alignUnderline(binding.aiHeader)
 
         listOf(
             ToolTile(binding.toolBrowsing, Feature.BROWSING, R.string.tool_browsing_title, R.string.tool_browsing_sub, R.drawable.img_tool_browsing, 81, 84),
@@ -125,5 +129,27 @@ class ToolsFragment : Fragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    /**
+     * Figma puts the purple line under the gap between the two words: from the last letter of the
+     * first word to the end of the second word's second letter ("AI Tools": under "I To",
+     * "Elite Tools": under "e To"). Measured from the real text so every language lines up the same.
+     */
+    private fun alignUnderline(header: ViewSectionHeaderBinding) {
+        val title = header.sectionTitle
+        title.doOnLayout {
+            val layout = title.layout ?: return@doOnLayout
+            val text = title.text.toString()
+            val gap = text.indexOf(' ')
+            if (gap < 1 || gap + 3 > text.length) return@doOnLayout
+            val start = layout.getPrimaryHorizontal(gap - 1)
+            val end = layout.getPrimaryHorizontal(gap + 3)
+            if (end <= start) return@doOnLayout
+            header.sectionUnderline.updateLayoutParams<android.view.ViewGroup.MarginLayoutParams> {
+                width = (end - start).toInt()
+                marginStart = title.left + title.paddingLeft + start.toInt()
+            }
+        }
     }
 }

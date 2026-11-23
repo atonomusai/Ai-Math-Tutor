@@ -7,16 +7,6 @@
     android:layout_width="match_parent"
     android:layout_height="47dp">
 
-
-    <ImageView
-        android:id="@+id/sectionUnderline"
-        android:layout_width="100dp"
-        android:layout_height="4dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="40dp"
-        android:importantForAccessibility="no"
-        android:src="@drawable/ic_section_underline" />
-
     <TextView
         android:id="@+id/sectionTitle"
         style="@style/Text.SectionTitle"
@@ -25,6 +15,16 @@
         android:layout_marginStart="16dp"
         android:layout_marginTop="19.6dp"
         tools:text="Elite Tools" />
+
+    <ImageView
+        android:id="@+id/sectionUnderline"
+        android:layout_width="58dp"
+        android:layout_height="4dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="39dp"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/ic_section_underline" />
 
     <TextView
         android:id="@+id/seeAll"
