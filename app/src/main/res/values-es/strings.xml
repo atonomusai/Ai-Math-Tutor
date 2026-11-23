@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from the English strings.xml. -->
+<resources>
+    <string name="header_subtitle">y ayudante de Matemáticas</string>
+    <string name="flashcard">Tarjetas</string>
+    <string name="start_learning">Empezar a aprender</string>
+    <string name="elite_tools">Herramientas Élite</string>
+    <string name="ai_tools">Herramientas IA</string>
+    <string name="see_all">Ver todo</string>
+    <string name="tool_browsing_title">Chat con\nnavegación</string>
+    <string name="tool_browsing_sub">Respuestas más\nrecientes con\nbúsqueda web</string>
+    <string name="tool_listen_title">Escucha tu\ntexto</string>
+    <string name="tool_listen_sub">Escucha lo que\nquieras</string>
+    <string name="tool_learning_title">Asistente de\naprendizaje</string>
+    <string name="tool_learning_sub">Pregunta, explica,\ntrivia</string>
+    <string name="tool_content_title">Generador de\ncontenido</string>
+    <string name="tool_content_sub">Escribe ensayos,\npoemas, blogs</string>
+    <string name="tool_language_title">Idioma</string>
+    <string name="tool_language_sub">Traducir,\ngramática</string>
+    <string name="tool_essay_title">Ayudante de\nensayos</string>
+    <string name="tool_essay_sub">Mejorar,\nparafrasear</string>
+    <string name="tool_summarizer_title">Resumidor</string>
+    <string name="tool_summarizer_sub">Texto, libro,\npalabras clave</string>
+    <string name="tool_code_title">Mejorador\nde código</string>
+    <string name="tool_code_sub">Analizar, revisar,\noptimizar</string>
+    <string name="nav_tools">Herramientas</string>
+    <string name="nav_scan">Escanear y resolver</string>
+    <string name="nav_history">Historial</string>
+    <string name="tutor_tip">Conoce a tu AI Tutor y ayudante de Matemáticas</string>
+    <string name="close">Cerrar</string>
+    <string name="get_started">Empezar</string>
+    <string name="legal_prefix">Al continuar, aceptas nuestra</string>
+    <string name="privacy_policy">Política de privacidad</string>
+    <string name="terms_of_use">Términos de uso</string>
+    <string name="skip">Omitir</string>
+    <string name="continue_label">Continuar</string>
+    <string name="onb_title_1">¡Solo escanea y deja que AI Tutor lo resuelva por ti!</string>
+    <string name="onb_title_2">Varias categorías, la mejor respuesta</string>
+    <string name="onb_title_3">Obtén resultados únicos al instante</string>
+    <string name="restore">Restaurar</string>
+    <string name="close_paywall">Cerrar</string>
+    <string name="pro_developed_on_prefix">Desarrollado con</string>
+    <string name="pro_f1_title">Escanea y resuelve al instante</string>
+    <string name="pro_f1_sub">Resuelve problemas con un toque</string>
+    <string name="pro_f2_title">Más palabras por mensaje</string>
+    <string name="pro_f2_sub">Escribe mensajes más largos</string>
+    <string name="pro_f3_title">Sin límites</string>
+    <string name="pro_f3_sub">Conversaciones ilimitadas</string>
+    <string name="pro_f4_title">Acceso a todas las categorías</string>
+    <string name="pro_f4_sub">Acceso sin restricciones a todos los temas</string>
+    <string name="pro_trial_title">Prueba gratis de 3 días,</string>
+    <string name="pro_no_payment">Sin pago ahora. Cancela fácilmente</string>
+    <string name="pro_then_price">después %1$s /semana, renovación automática</string>
+    <string name="pro_weekly_title">Plan semanal</string>
+    <string name="pro_weekly_price">%1$s /semana, renovación automática</string>
+    <string name="pro_trial_switch">Prueba gratis activada</string>
+    <string name="pro_trial_switch_off">Activar prueba gratis</string>
+    <string name="pro_terms">Términos</string>
+    <string name="pro_privacy">Privacidad</string>
+    <string name="pro_footer_trial">3 primeros días gratis, después %1$s por semana.\nCancela cuando quieras antes de que termine la prueba</string>
+    <string name="pro_footer_weekly">%1$s por semana. Cancela cuando quieras</string>
+    <string name="trial_enabled_title">Prueba gratis de 3 días</string>
+    <string name="trial_enabled_sub">activada</string>
+    <string name="billing_not_ready">Las compras estarán disponibles pronto.</string>
+    <string name="billing_unavailable">Google Play no está disponible ahora. Inténtalo de nuevo.</string>
+    <string name="billing_pending">Tu pago está pendiente. PRO se activará en cuanto se complete.</string>
+    <string name="billing_saved">¡Gracias! Tu compra está guardada. PRO se activará en un momento; usa Restaurar si no ocurre.</string>
+    <string name="chat_hello">¡Hola! Soy tu AI Tutor y ayudante de Matemáticas, ¡con ganas de ayudarte con tus preguntas! 😊</string>
+    <string name="chat_active">Activo</string>
+    <string name="chat_hint">Escribe tu mensaje aquí</string>
+    <string name="chat_scan_new">Escanear otra pregunta</string>
+    <string name="chat_thinking">Pensando…</string>
+    <string name="chat_feedback_thanks">¡Gracias por tu opinión!</string>
+    <string name="chat_copied">Copiado al portapapeles</string>
+    <string name="chat_saved">Chat guardado</string>
+    <string name="chat_unsaved">Quitado de guardados</string>
+    <string name="chat_reported">Gracias, revisaremos esta respuesta</string>
+    <string name="chat_answer_title_default">Respuesta</string>
+    <string name="chat_answer_title_translate">Texto traducido</string>
+    <string name="cd_back">Atrás</string>
+    <string name="cd_bookmark">Guardar chat</string>
+    <string name="cd_share">Compartir</string>
+    <string name="cd_listen">Escuchar</string>
+    <string name="cd_add">Añadir foto o archivo</string>
+    <string name="cd_mic">Dictado por voz</string>
+    <string name="cd_send">Enviar</string>
+    <string name="cd_copy">Copiar</string>
+    <string name="cd_regenerate">Responder de nuevo</string>
+    <string name="cd_like">Buena respuesta</string>
+    <string name="cd_dislike">Mala respuesta</string>
+    <string name="cd_report">Reportar</string>
+    <string name="cd_forward">Compartir respuesta</string>
+    <string name="scan_hi">¡Hola! Soy tu AI Tutor</string>
+    <string name="scan_camera">Cámara</string>
+    <string name="scan_gallery">Galería</string>
+    <string name="scan_try_asking">Prueba a preguntar</string>
+    <string name="scan_try_explain">Explica algo con palabras sencillas</string>
+    <string name="scan_try_summarize">Resume un texto o documento</string>
+    <string name="scan_try_translate">Traduce un texto a otro idioma</string>
+    <string name="scan_mode_translate">Traducir</string>
+    <string name="scan_mode_general">General</string>
+    <string name="scan_mode_math">Matemáticas</string>
+    <string name="scan_hint_general">Haz una foto de una pregunta</string>
+    <string name="scan_hint_math">Haz una foto de un problema de matemáticas</string>
+    <string name="scan_target_language">Idioma de destino:</string>
+    <string name="cd_shutter">Hacer foto</string>
+    <string name="cd_flash">Flash</string>
+    <string name="form_question">Pregunta:</string>
+    <string name="form_topic">Tema:</string>
+    <string name="form_text">Texto:</string>
+    <string name="form_hint_ask">Pregunta lo que quieras</string>
+    <string name="form_hint_explain">Explica un concepto</string>
+    <string name="form_hint_write">Escribe aquí</string>
+    <string name="form_advance">Parámetros avanzados</string>
+    <string name="form_generate">Generar</string>
+    <string name="form_scan_photo">Escanear foto</string>
+    <string name="form_take_photo">Hacer una foto</string>
+    <string name="form_photo_library">Galería de fotos</string>
+    <string name="form_search">Buscar</string>
+    <string name="form_other">Otro</string>
+    <string name="form_other_hint">Escribe el tuyo</string>
+    <string name="form_no_text_found">No se encontró texto en la foto</string>
+    <string name="cd_add_text_from_photo">Añadir texto de una foto</string>
+    <string name="history_title">Historial</string>
+    <string name="bookmarks_title">Guardados</string>
+    <string name="history_all">Todo</string>
+    <string name="history_scan">Escanear</string>
+    <string name="history_elite">Herramientas Élite</string>
+    <string name="history_language">Idioma</string>
+    <string name="history_chat">Chat</string>
+    <string name="history_ai_tools">Herramientas IA</string>
+    <string name="history_today">Hoy</string>
+    <string name="history_yesterday">Ayer</string>
+    <string name="history_empty_title">Aún no hay historial</string>
+    <string name="history_empty_sub">Tus chats aparecerán aquí</string>
+    <string name="bookmarks_empty_title">Aún no hay nada guardado</string>
+    <string name="bookmarks_empty_sub">¡Guarda chats para encontrarlos más fácil!</string>
+    <string name="dialog_sure">¿Estás seguro?</string>
+    <string name="dialog_delete_chat_body">Tu chat se eliminará para siempre si continúas</string>
+    <string name="dialog_delete_chat">Eliminar chat</string>
+    <string name="elite_sheet_sub">Usa herramientas IA con un toque</string>
+    <string name="tool_youtube_title">Resumen de\nYouTube</string>
+    <string name="tool_youtube_sub">Resúmenes detallados\nde vídeos</string>
+    <string name="tool_santa_title">Santa IA</string>
+    <string name="tool_santa_sub">Santa te ayuda a\nelegir regalos</string>
+    <string name="tool_file_title">Subir archivo</string>
+    <string name="tool_file_sub">Busca o pregunta\nlo que quieras en\nun documento</string>
+    <string name="no_connection_title">Sin conexión</string>
+    <string name="no_connection_body">No se pudo contactar con los servidores. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="try_again">Reintentar</string>
+    <string name="cd_settings">Ajustes</string>
+    <string name="cd_bookmarks">Guardados</string>
+    <string name="tool_listen_title_one_line">Escucha tu texto</string>
+    <string name="listen_hint">Escribe o pega un texto para escucharlo</string>
+    <string name="listen_language">Idioma</string>
+    <string name="listen_speed">Velocidad</string>
+    <string name="listen_play">Escuchar</string>
+    <string name="listen_stop">Detener</string>
+    <string name="prompt_browsing_body">Puedes pedirle a AI Tutor que busque en la web y prepare una respuesta para ti.</string>
+    <string name="prompt_browsing_hint">p. ej. Inteligencia artificial</string>
+    <string name="prompt_text_label">Texto:</string>
+    <string name="prompt_youtube_body">Pega un enlace de YouTube y AI Tutor resumirá el vídeo o responderá tus preguntas sobre él.</string>
+    <string name="prompt_link_label">Enlace:</string>
+    <string name="prompt_youtube_hint">p. ej. https://youtu.be/…</string>
+    <string name="prompt_youtube_invalid">Pega un enlace de YouTube válido</string>
+    <string name="prompt_file_body">Puedes preguntar o buscar lo que quieras en un documento, o dejar que AI Tutor lo resuma.</string>
+    <string name="prompt_file_label">Tu archivo</string>
+    <string name="prompt_add_file">Añadir archivo</string>
+    <string name="prompt_file_unreadable">No se pudo leer el archivo. Prueba con un PDF, Word (.docx) o archivo de texto.</string>
+    <string name="prompt_file_default_question">Resume este documento</string>
+    <string name="prompt_ask_ai">Preguntar a la IA</string>
+    <string name="cd_remove_file">Quitar archivo</string>
+    <string name="chat_answer_title_reply">Respuesta de la IA</string>
+    <string name="chat_see_more">Ver más…</string>
+    <string name="chat_see_less">Ver menos…</string>
+    <string name="chat_chip_explain">Explícalo</string>
+    <string name="chat_chip_similar">Pregunta similar</string>
+    <string name="chat_prompt_explain">Explica tu última respuesta de forma más sencilla, paso a paso.</string>
+    <string name="chat_prompt_similar">Dame una pregunta similar para practicar y luego su respuesta.</string>
+    <string name="santa_hello">¡Jo, jo, jo! Puedes enviar tu mensaje o usar una sugerencia, querido. 🎄</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_share">Compartir AI Tutor</string>
+    <string name="settings_share_text">Estoy aprendiendo con AI Tutor &amp; Math Helper. Pruébalo: %1$s</string>
+    <string name="settings_rate">Danos me gusta, valóranos</string>
+    <string name="settings_request_feature">Sugerir función</string>
+    <string name="settings_change_voice">Cambiar voz</string>
+    <string name="settings_change_language">Cambiar idioma</string>
+    <string name="settings_email_support">Soporte por correo</string>
+    <string name="settings_restore">Restaurar compras</string>
+    <string name="settings_promo">Introducir código promocional</string>
+    <string name="settings_privacy">Política de privacidad</string>
+    <string name="settings_terms">Términos de uso</string>
+    <string name="settings_guidelines">Normas de la comunidad</string>
+    <string name="settings_delete_data">Eliminar tus datos</string>
+    <string name="settings_cancel_subscription">Cancelar suscripción</string>
+    <string name="settings_save">Guardar</string>
+    <string name="settings_done">Listo</string>
+    <string name="settings_ok">Aceptar</string>
+    <string name="settings_search_language">Buscar idioma</string>
+    <string name="settings_loading">Cargando…</string>
+    <string name="settings_please_wait">Espera un momento</string>
+    <string name="settings_voice_sample">Hola, soy %1$s. Leeré tus respuestas en voz alta.</string>
+    <string name="settings_delete_body">Tu historial se eliminará para siempre si continúas.</string>
+    <string name="settings_delete_yes">Sí</string>
+    <string name="settings_deleted">Tus datos se han eliminado</string>
+    <string name="settings_no_app">No hay ninguna app para abrir esto</string>
+    <string name="restore_pro">¡Ahora eres suscriptor\nPRO!</string>
+    <string name="restore_none">¡Oh! No se encontró ninguna suscripción.</string>
+    <string name="request_title_label">Título:</string>
+    <string name="request_title_hint">Título de tu idea (opcional)</string>
+    <string name="request_info_label">Información:</string>
+    <string name="request_info_hint">Describe tu idea con detalle</string>
+    <string name="request_submit">Enviar</string>
+    <string name="request_sent">¡Gracias! Hemos recibido tu mensaje.</string>
+    <string name="request_failed">No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="limit_title">Límite diario alcanzado</string>
+    <string name="limit_body">Has usado todas tus preguntas gratis de hoy. Vuelve mañana o hazte PRO para tener muchas más cada día.</string>
+    <string name="limit_body_time">Has usado todas tus preguntas gratis de hoy. Vuelven a las %1$s, o hazte PRO para tener muchas más cada día.</string>
+    <string name="limit_get_pro">Hazte PRO</string>
+    <string name="request_limit">Has enviado muchos mensajes hoy. Inténtalo de nuevo mañana.</string>
+    <string name="support_message_title">Mensaje</string>
+    <string name="support_subject_hint">Asunto (opcional)</string>
+    <string name="support_message_hint">Cuéntanos cómo podemos ayudarte</string>
+    <string name="support_contact_label">Correo:</string>
+    <string name="support_contact_hint">Tu correo, para poder responderte (opcional)</string>
+    <string name="support_choose">Elige una consulta de la lista.</string>
+    <string name="review_title">Gracias por usar\nAI Tutor</string>
+    <string name="review_body">¿Te gusta AI Tutor y ayudante de Matemáticas? ¡No dudes en dejar una reseña!</string>
+    <string name="review_lets_go">¡Vamos!</string>
+    <string name="review_later">Quizás más tarde</string>
+    <string name="scan_check_text">Revisa el texto</string>
+    <string name="scan_scanning">Escaneando…</string>
+    <string name="scan_retake">Repetir</string>
+    <string name="scan_rotate">Girar</string>
+    <string name="scan_confirm">Usar esta foto</string>
+    <string name="scan_help">Ayuda</string>
+    <string name="scan_help_body">¿Problemas para revisar tus respuestas? Consulta consejos para hacer buenas preguntas.</string>
+    <string name="scan_help_tips_title">Consejos para buenas preguntas</string>
+    <string name="scan_failed_title">No se pudo detectar el contenido</string>
+    <string name="scan_failed_body">Intenta hacer la foto de nuevo.</string>
+    <string name="scan_retake_photo">Repetir foto</string>
+    <string name="scan_need_help">¿Necesitas ayuda?</string>
+    <string name="scan_select_language">Seleccionar idioma</string>
+    <string name="msg_great">¡Genial!</string>
+    <string name="msg_nah">¡Nah!</string>
+    <string name="msg_copy">Copiar mensaje</string>
+    <string name="msg_share">Compartir mensaje</string>
+    <string name="msg_export">Exportar mensaje</string>
+    <string name="msg_regenerate">Regenerar</string>
+    <string name="msg_listen">Escuchar mensaje</string>
+    <string name="msg_longer">Hazlo más largo</string>
+    <string name="msg_shorter">Hazlo más corto</string>
+    <string name="msg_report">Reportar IA</string>
+    <string name="msg_prompt_longer">Haz tu última respuesta más larga, con más detalle y ejemplos.</string>
+    <string name="msg_prompt_shorter">Haz tu última respuesta más corta, solo con los puntos clave.</string>
+    <string name="msg_exported">Guardado</string>
+    <string name="cd_pause">Pausa</string>
+    <string name="cd_clear">Borrar texto</string>
+    <string name="form_reading_file">Leyendo archivo…</string>
+    <string name="scan_crop_hint">Arrastra las esquinas para dejar solo la pregunta</string>
+    <string-array name="santa_suggestions">
+        <item>🎁 Ayúdame a elegir regalos para mi familia</item>
+        <item>🎲 Juegos para jugar en familia</item>
+        <item>📝 Resuelve x: $2(x+3) = 5x - 6$</item>
+        <item>🍜 ¿Cómo se dice Feliz Año Nuevo en chino?</item>
+    </string-array>
+    <string-array name="support_questions">
+        <item>¿Cómo empiezo una suscripción?</item>
+        <item>¿Qué ventajas tiene la suscripción?</item>
+        <item>¿En qué materias me ayuda AI Tutor? ¿Hay algún límite?</item>
+        <item>¿Puedo usar mi suscripción en varios dispositivos?</item>
+        <item>¿Necesito crear una cuenta para usar la app o suscribirme?</item>
+        <item>¿Cómo informo de un error o hago sugerencias?</item>
+        <item>¿Mi información personal está segura?</item>
+        <item>¿Cómo accedo a mi historial de conversaciones?</item>
+        <item>¿Puedo eliminar mi historial de conversaciones?</item>
+        <item>¿Cómo uso el escáner para resolver problemas?</item>
+        <item>Otra cosa</item>
+    </string-array>
+    <string-array name="support_answers">
+        <item>¡Suscribirse es fácil! Toca el botón \'PRO\' en la parte superior de Herramientas, elige un plan y confirma con Google Play. ¡Disfruta de las funciones premium!</item>
+        <item>Ser suscriptor tiene varias ventajas:\n\n• Escanear y resolver al instante\n• Resolver problemas con un toque\n• Mensajes más largos\n• Muchas más preguntas cada día\n• Respuestas más rápidas\n• Acceso completo a todas las herramientas</item>
+        <item>¡El cielo es el límite! AI Tutor te ayuda con cualquier tema: de matemáticas a historia, de programación a gramática. Los usuarios gratuitos tienen un número de preguntas al día; los usuarios PRO, muchas más.</item>
+        <item>¡Sí! Si ya tienes AI Tutor PRO, abre Ajustes y toca \'Restaurar compras\' en tu otro dispositivo. Ambos deben usar la misma cuenta de Google Play.</item>
+        <item>No, no necesitas crear una cuenta para usar la app ni para suscribirte. La app funciona sin registro y tu compra queda vinculada a tu cuenta de Google Play.</item>
+        <item>Si tienes dudas o necesitas ayuda con la app, nuestro equipo de soporte está aquí. Elige \'Otra cosa\' abajo para enviarnos un mensaje, o usa \'Sugerir función\' en Ajustes para compartir una idea.\n\nDanos todos los detalles posibles; así podremos entender tu situación y ayudarte mejor.</item>
+        <item>¡Sí! Proteger tu información personal es lo más importante para nosotros. Tu historial se guarda en tu teléfono y solo enviamos las preguntas que haces para responderlas.</item>
+        <item>Es muy sencillo. Toca \'Historial\' en la barra inferior para ver todos tus chats, fíltralos por herramienta y abre cualquiera para continuarlo. Los chats que guardes con el icono de marcador aparecen en Guardados.</item>
+        <item>Sí, puedes eliminar tu historial.\n\n1. Para eliminar un chat, desliza a la izquierda en Historial y confirma.\n2. Para eliminarlo todo, abre Historial, toca el icono de Ajustes y elige \'Eliminar tus datos\'.\n\nUna vez eliminado, el historial no se puede recuperar.</item>
+        <item>Usar el escáner es sencillo:\n\n1. Toca \'Escanear y resolver\' en la barra inferior.\n2. Elige Traducir, General o Matemáticas.\n3. Apunta la cámara a la pregunta o elige una foto de la galería.\n4. Ajusta el marco para cubrir el problema y toca el disparador.\n\nAI Tutor lee el problema y te da la solución paso a paso.</item>
+    </string-array>
+    <string-array name="scan_tips">
+        <item>Haz una sola pregunta completa cada vez.</item>
+        <item>Toca la pantalla para enfocar la pregunta antes de hacer una foto nítida.</item>
+        <item>Si hay poca luz, enciende la linterna.</item>
+        <item>Las preguntas escritas a mano pueden no leerse bien. Escribe con claridad.</item>
+        <item>Asegúrate de que la pregunta esté derecha y sin desenfoque.</item>
+    </string-array>
+</resources>

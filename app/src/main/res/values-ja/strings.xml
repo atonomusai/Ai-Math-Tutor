@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from the English strings.xml. -->
+<resources>
+    <string name="header_subtitle">&amp; 数学ヘルパー</string>
+    <string name="flashcard">フラッシュカード</string>
+    <string name="start_learning">学習をはじめる</string>
+    <string name="elite_tools">エリートツール</string>
+    <string name="ai_tools">AIツール</string>
+    <string name="see_all">すべて表示</string>
+    <string name="tool_browsing_title">ウェブ検索\nチャット</string>
+    <string name="tool_browsing_sub">ウェブ検索で\n最新の答えを\n取得</string>
+    <string name="tool_listen_title">テキストを\n聞く</string>
+    <string name="tool_listen_sub">好きな文章を\n読み上げ</string>
+    <string name="tool_learning_title">学習\nアシスタント</string>
+    <string name="tool_learning_sub">質問・解説・\nクイズ</string>
+    <string name="tool_content_title">コンテンツ\n生成</string>
+    <string name="tool_content_sub">作文・詩・\nブログ</string>
+    <string name="tool_language_title">言語</string>
+    <string name="tool_language_sub">翻訳・\n文法チェック</string>
+    <string name="tool_essay_title">作文\nヘルパー</string>
+    <string name="tool_essay_sub">改善・\n言い換え</string>
+    <string name="tool_summarizer_title">要約</string>
+    <string name="tool_summarizer_sub">文章・本・\nキーワード</string>
+    <string name="tool_code_title">コード\n改善</string>
+    <string name="tool_code_sub">分析・チェック・\n最適化</string>
+    <string name="nav_tools">ツール</string>
+    <string name="nav_scan">スキャン＆解答</string>
+    <string name="nav_history">履歴</string>
+    <string name="tutor_tip">AI Tutor &amp; 数学ヘルパーに会ってみよう</string>
+    <string name="close">閉じる</string>
+    <string name="get_started">はじめる</string>
+    <string name="legal_prefix">続行すると、次に同意したことになります：</string>
+    <string name="privacy_policy">プライバシーポリシー</string>
+    <string name="terms_of_use">利用規約</string>
+    <string name="skip">スキップ</string>
+    <string name="continue_label">続ける</string>
+    <string name="onb_title_1">スキャンするだけでAI Tutorが解いてくれる！</string>
+    <string name="onb_title_2">さまざまなカテゴリで最適な答えを</string>
+    <string name="onb_title_3">あなただけの結果をすぐに</string>
+    <string name="restore">復元</string>
+    <string name="close_paywall">閉じる</string>
+    <string name="pro_developed_on_prefix">使用モデル</string>
+    <string name="pro_f1_title">すぐにスキャン＆解答</string>
+    <string name="pro_f1_sub">ワンタップで問題を解決</string>
+    <string name="pro_f2_title">文字数の上限アップ</string>
+    <string name="pro_f2_sub">長いメッセージも入力可能</string>
+    <string name="pro_f3_title">制限なし</string>
+    <string name="pro_f3_sub">無制限に会話</string>
+    <string name="pro_f4_title">全カテゴリにアクセス</string>
+    <string name="pro_f4_sub">すべてのトピックを制限なく利用</string>
+    <string name="pro_trial_title">3日間の無料トライアル、</string>
+    <string name="pro_no_payment">今は支払い不要。いつでも簡単に解約</string>
+    <string name="pro_then_price">その後 %1$s /週、自動更新</string>
+    <string name="pro_weekly_title">週間プラン</string>
+    <string name="pro_weekly_price">%1$s /週、自動更新</string>
+    <string name="pro_trial_switch">無料トライアル有効</string>
+    <string name="pro_trial_switch_off">無料トライアルを有効にする</string>
+    <string name="pro_terms">規約</string>
+    <string name="pro_privacy">プライバシー</string>
+    <string name="pro_footer_trial">最初の3日間は無料、その後は週 %1$s。\n無料期間終了前ならいつでも解約できます</string>
+    <string name="pro_footer_weekly">週 %1$s。いつでも解約できます</string>
+    <string name="trial_enabled_title">3日間の無料トライアル</string>
+    <string name="trial_enabled_sub">が有効になりました</string>
+    <string name="billing_not_ready">購入はまもなく利用できるようになります。</string>
+    <string name="billing_unavailable">現在Google Playを利用できません。もう一度お試しください。</string>
+    <string name="billing_pending">お支払いは保留中です。完了するとすぐにPROが有効になります。</string>
+    <string name="billing_saved">ありがとうございます！購入を保存しました。まもなくPROが有効になります。有効にならない場合は「復元」を使ってください。</string>
+    <string name="chat_hello">こんにちは！AI Tutor &amp; 数学ヘルパーです。質問があれば何でも聞いてください！😊</string>
+    <string name="chat_active">オンライン</string>
+    <string name="chat_hint">ここにメッセージを入力</string>
+    <string name="chat_scan_new">新しい問題をスキャン</string>
+    <string name="chat_thinking">考え中…</string>
+    <string name="chat_feedback_thanks">フィードバックありがとうございます！</string>
+    <string name="chat_copied">クリップボードにコピーしました</string>
+    <string name="chat_saved">チャットを保存しました</string>
+    <string name="chat_unsaved">保存から削除しました</string>
+    <string name="chat_reported">ありがとうございます。この回答を確認します</string>
+    <string name="chat_answer_title_default">回答</string>
+    <string name="chat_answer_title_translate">翻訳結果</string>
+    <string name="cd_back">戻る</string>
+    <string name="cd_bookmark">チャットを保存</string>
+    <string name="cd_share">共有</string>
+    <string name="cd_listen">聞く</string>
+    <string name="cd_add">写真やファイルを追加</string>
+    <string name="cd_mic">音声入力</string>
+    <string name="cd_send">送信</string>
+    <string name="cd_copy">コピー</string>
+    <string name="cd_regenerate">もう一度回答</string>
+    <string name="cd_like">良い回答</string>
+    <string name="cd_dislike">良くない回答</string>
+    <string name="cd_report">報告</string>
+    <string name="cd_forward">回答を共有</string>
+    <string name="scan_hi">こんにちは！AI Tutorです</string>
+    <string name="scan_camera">カメラ</string>
+    <string name="scan_gallery">ギャラリー</string>
+    <string name="scan_try_asking">聞いてみよう</string>
+    <string name="scan_try_explain">簡単な言葉で説明して</string>
+    <string name="scan_try_summarize">文章や資料を要約して</string>
+    <string name="scan_try_translate">文章を別の言語に翻訳して</string>
+    <string name="scan_mode_translate">翻訳</string>
+    <string name="scan_mode_general">一般</string>
+    <string name="scan_mode_math">数学</string>
+    <string name="scan_hint_general">問題の写真を撮ってください</string>
+    <string name="scan_hint_math">数学の問題の写真を撮ってください</string>
+    <string name="scan_target_language">翻訳先の言語：</string>
+    <string name="cd_shutter">写真を撮る</string>
+    <string name="cd_flash">フラッシュ</string>
+    <string name="form_question">質問：</string>
+    <string name="form_topic">テーマ：</string>
+    <string name="form_text">テキスト：</string>
+    <string name="form_hint_ask">何でも質問</string>
+    <string name="form_hint_explain">概念を説明</string>
+    <string name="form_hint_write">ここに入力</string>
+    <string name="form_advance">詳細設定</string>
+    <string name="form_generate">生成</string>
+    <string name="form_scan_photo">写真をスキャン</string>
+    <string name="form_take_photo">写真を撮る</string>
+    <string name="form_photo_library">フォトライブラリ</string>
+    <string name="form_search">検索</string>
+    <string name="form_other">その他</string>
+    <string name="form_other_hint">自由に入力</string>
+    <string name="form_no_text_found">写真から文字が見つかりませんでした</string>
+    <string name="cd_add_text_from_photo">写真から文字を追加</string>
+    <string name="history_title">履歴</string>
+    <string name="bookmarks_title">ブックマーク</string>
+    <string name="history_all">すべて</string>
+    <string name="history_scan">スキャン</string>
+    <string name="history_elite">エリートツール</string>
+    <string name="history_language">言語</string>
+    <string name="history_chat">チャット</string>
+    <string name="history_ai_tools">AIツール</string>
+    <string name="history_today">今日</string>
+    <string name="history_yesterday">昨日</string>
+    <string name="history_empty_title">履歴はまだありません</string>
+    <string name="history_empty_sub">チャットはここに表示されます</string>
+    <string name="bookmarks_empty_title">ブックマークはまだありません</string>
+    <string name="bookmarks_empty_sub">チャットを保存すると簡単に見つけられます！</string>
+    <string name="dialog_sure">よろしいですか？</string>
+    <string name="dialog_delete_chat_body">続行するとチャットは完全に削除されます</string>
+    <string name="dialog_delete_chat">チャットを削除</string>
+    <string name="elite_sheet_sub">ワンタップでAIツールを使う</string>
+    <string name="tool_youtube_title">YouTube\n要約</string>
+    <string name="tool_youtube_sub">動画を詳しく\n要約</string>
+    <string name="tool_santa_title">サンタAI</string>
+    <string name="tool_santa_sub">サンタがプレゼント\n選びをお手伝い</string>
+    <string name="tool_file_title">ファイルをアップロード</string>
+    <string name="tool_file_sub">資料の中を検索\nしたり質問\nしたりできます</string>
+    <string name="no_connection_title">接続されていません</string>
+    <string name="no_connection_body">サーバーに接続できませんでした。接続を確認してもう一度お試しください。</string>
+    <string name="try_again">再試行</string>
+    <string name="cd_settings">設定</string>
+    <string name="cd_bookmarks">ブックマーク</string>
+    <string name="tool_listen_title_one_line">テキストを聞く</string>
+    <string name="listen_hint">聞きたい文章を入力または貼り付け</string>
+    <string name="listen_language">言語</string>
+    <string name="listen_speed">速度</string>
+    <string name="listen_play">聞く</string>
+    <string name="listen_stop">停止</string>
+    <string name="prompt_browsing_body">AI Tutorにウェブ検索を頼んで、答えを用意してもらえます。</string>
+    <string name="prompt_browsing_hint">例：人工知能</string>
+    <string name="prompt_text_label">テキスト：</string>
+    <string name="prompt_youtube_body">YouTubeのリンクを貼ると、AI Tutorが動画を要約したり質問に答えたりします。</string>
+    <string name="prompt_link_label">リンク：</string>
+    <string name="prompt_youtube_hint">例：https://youtu.be/…</string>
+    <string name="prompt_youtube_invalid">有効なYouTubeリンクを貼り付けてください</string>
+    <string name="prompt_file_body">資料について質問したり検索したり、AI Tutorに要約してもらったりできます。</string>
+    <string name="prompt_file_label">ファイル</string>
+    <string name="prompt_add_file">ファイルを追加</string>
+    <string name="prompt_file_unreadable">このファイルを読み込めませんでした。PDF、Word（.docx）、テキストファイルをお試しください。</string>
+    <string name="prompt_file_default_question">この資料を要約して</string>
+    <string name="prompt_ask_ai">AIに聞く</string>
+    <string name="cd_remove_file">ファイルを削除</string>
+    <string name="chat_answer_title_reply">AIの回答</string>
+    <string name="chat_see_more">もっと見る…</string>
+    <string name="chat_see_less">閉じる…</string>
+    <string name="chat_chip_explain">説明して</string>
+    <string name="chat_chip_similar">類似問題</string>
+    <string name="chat_prompt_explain">直前の回答を、もっと簡単に順を追って説明してください。</string>
+    <string name="chat_prompt_similar">練習用に似た問題を出して、そのあと答えを教えてください。</string>
+    <string name="santa_hello">ホッホッホー！メッセージを送るか、おすすめから選んでね。🎄</string>
+    <string name="settings_title">設定</string>
+    <string name="settings_share">AI Tutorを共有</string>
+    <string name="settings_share_text">AI Tutor &amp; Math Helperで勉強しています。試してみて：%1$s</string>
+    <string name="settings_rate">気に入ったら評価してください</string>
+    <string name="settings_request_feature">機能をリクエスト</string>
+    <string name="settings_change_voice">音声を変更</string>
+    <string name="settings_change_language">言語を変更</string>
+    <string name="settings_email_support">メールサポート</string>
+    <string name="settings_restore">購入を復元</string>
+    <string name="settings_promo">プロモコードを入力</string>
+    <string name="settings_privacy">プライバシーポリシー</string>
+    <string name="settings_terms">利用規約</string>
+    <string name="settings_guidelines">コミュニティガイドライン</string>
+    <string name="settings_delete_data">データを削除</string>
+    <string name="settings_cancel_subscription">サブスクリプションを解約</string>
+    <string name="settings_save">保存</string>
+    <string name="settings_done">完了</string>
+    <string name="settings_ok">OK</string>
+    <string name="settings_search_language">言語を検索</string>
+    <string name="settings_loading">読み込み中…</string>
+    <string name="settings_please_wait">お待ちください</string>
+    <string name="settings_voice_sample">こんにちは、%1$sです。回答を読み上げます。</string>
+    <string name="settings_delete_body">続行すると履歴は完全に削除されます。</string>
+    <string name="settings_delete_yes">はい</string>
+    <string name="settings_deleted">データを削除しました</string>
+    <string name="settings_no_app">これを開けるアプリがありません</string>
+    <string name="restore_pro">PROメンバーに\nなりました</string>
+    <string name="restore_none">サブスクリプションが見つかりませんでした。</string>
+    <string name="request_title_label">タイトル：</string>
+    <string name="request_title_hint">アイデアのタイトル（任意）</string>
+    <string name="request_info_label">詳細：</string>
+    <string name="request_info_hint">アイデアを詳しく書いてください</string>
+    <string name="request_submit">送信</string>
+    <string name="request_sent">ありがとうございます！メッセージを受け取りました。</string>
+    <string name="request_failed">送信できませんでした。接続を確認してもう一度お試しください。</string>
+    <string name="limit_title">1日の上限に達しました</string>
+    <string name="limit_body">今日の無料質問をすべて使いました。明日またご利用いただくか、PROにすると毎日もっと多く質問できます。</string>
+    <string name="limit_body_time">今日の無料質問をすべて使いました。%1$sに回復します。PROにすると毎日もっと多く質問できます。</string>
+    <string name="limit_get_pro">PROにする</string>
+    <string name="request_limit">今日はたくさんのメッセージを送信しました。明日またお試しください。</string>
+    <string name="support_message_title">メッセージ</string>
+    <string name="support_subject_hint">件名（任意）</string>
+    <string name="support_message_hint">どのようなことでお困りですか</string>
+    <string name="support_contact_label">メール：</string>
+    <string name="support_contact_hint">返信用メールアドレス（任意）</string>
+    <string name="support_choose">以下の一覧からお問い合わせ内容を選んでください。</string>
+    <string name="review_title">AI Tutorをご利用\nいただきありがとうございます</string>
+    <string name="review_body">AI Tutor &amp; 数学ヘルパーを楽しんでいますか？ぜひレビューをお寄せください！</string>
+    <string name="review_lets_go">レビューする</string>
+    <string name="review_later">あとで</string>
+    <string name="scan_check_text">テキストを確認</string>
+    <string name="scan_scanning">スキャン中…</string>
+    <string name="scan_retake">撮り直す</string>
+    <string name="scan_rotate">回転</string>
+    <string name="scan_confirm">この写真を使う</string>
+    <string name="scan_help">ヘルプ</string>
+    <string name="scan_help_body">答えの確認がうまくいきませんか？上手な質問のコツを見てみましょう。</string>
+    <string name="scan_help_tips_title">上手な質問のコツ</string>
+    <string name="scan_failed_title">内容を検出できませんでした</string>
+    <string name="scan_failed_body">写真を撮り直してください。</string>
+    <string name="scan_retake_photo">写真を撮り直す</string>
+    <string name="scan_need_help">お困りですか？</string>
+    <string name="scan_select_language">言語を選択</string>
+    <string name="msg_great">いいね！</string>
+    <string name="msg_nah">いまいち！</string>
+    <string name="msg_copy">メッセージをコピー</string>
+    <string name="msg_share">メッセージを共有</string>
+    <string name="msg_export">メッセージを書き出す</string>
+    <string name="msg_regenerate">再生成</string>
+    <string name="msg_listen">メッセージを聞く</string>
+    <string name="msg_longer">もっと長く</string>
+    <string name="msg_shorter">もっと短く</string>
+    <string name="msg_report">AIを報告</string>
+    <string name="msg_prompt_longer">直前の回答を、詳しい説明と例を加えて長くしてください。</string>
+    <string name="msg_prompt_shorter">直前の回答を、要点だけに短くしてください。</string>
+    <string name="msg_exported">保存しました</string>
+    <string name="cd_pause">一時停止</string>
+    <string name="cd_clear">テキストを消去</string>
+    <string name="form_reading_file">ファイルを読み込み中…</string>
+    <string name="scan_crop_hint">角をドラッグして問題だけを残してください</string>
+    <string-array name="santa_suggestions">
+        <item>🎁 家族へのプレゼント選びを手伝って</item>
+        <item>🎲 家族で遊べるゲーム</item>
+        <item>📝 xを求めて：$2(x+3) = 5x - 6$</item>
+        <item>🍜 中国語で「あけましておめでとう」は？</item>
+    </string-array>
+    <string-array name="support_questions">
+        <item>サブスクリプションを始めるには？</item>
+        <item>サブスクリプションの特典は？</item>
+        <item>AI Tutorはどの科目を手伝えますか？制限はありますか？</item>
+        <item>複数の端末でサブスクリプションを使えますか？</item>
+        <item>アプリの利用や購入にアカウント作成は必要ですか？</item>
+        <item>不具合の報告や提案はどうすればいいですか？</item>
+        <item>個人情報は安全ですか？</item>
+        <item>会話履歴はどこで見られますか？</item>
+        <item>会話履歴を削除できますか？</item>
+        <item>スキャン機能で問題を解くには？</item>
+        <item>その他</item>
+    </string-array>
+    <string-array name="support_answers">
+        <item>サブスクリプションは簡単に始められます！ツール画面上部の「PRO」ボタンをタップし、プランを選んでGoogle Playで確定してください。プレミアム機能をお楽しみください！</item>
+        <item>サブスクリプションにはさまざまな特典があります：\n\n• すぐにスキャン＆解答\n• ワンタップで問題を解決\n• より長いメッセージ\n• 毎日もっと多くの質問\n• より速い回答\n• すべてのツールを利用可能</item>
+        <item>どんな分野でもOK！AI Tutorは数学から歴史、プログラミングから文法まで、あらゆるテーマで学習をサポートします。無料ユーザーは1日の質問数に上限があり、PROユーザーはもっと多く質問できます。</item>
+        <item>はい！すでにAI Tutor PROをお持ちなら、もう一方の端末で設定を開き「購入を復元」をタップしてください。両方の端末で同じGoogle Playアカウントを使う必要があります。</item>
+        <item>いいえ、アプリの利用にもサブスクリプションの購入にもアカウントは不要です。登録なしで使え、購入はGoogle Playアカウントに紐づきます。</item>
+        <item>ご質問やお困りごとがあれば、サポートチームがお手伝いします。下の「その他」を選んでメッセージを送るか、設定の「機能をリクエスト」でアイデアをお寄せください。\n\nできるだけ詳しく書いていただくと、状況を把握して的確にサポートできます。</item>
+        <item>はい！個人情報の保護は私たちにとって最も大切なことです。チャット履歴はお使いのスマートフォンに保存され、回答のために送信するのはあなたの質問だけです。</item>
+        <item>とても簡単です。下部バーの「履歴」をタップするとすべてのチャットが表示され、ツールごとに絞り込んだり、開いて続きを話したりできます。ブックマークで保存したチャットは「ブックマーク」にあります。</item>
+        <item>はい、会話履歴は削除できます。\n\n1. 1件だけ削除：履歴でチャットを左にスワイプして確定します。\n2. すべて削除：履歴を開き、設定アイコンをタップして「データを削除」を選びます。\n\n削除した履歴は元に戻せませんのでご注意ください。</item>
+        <item>スキャン機能の使い方は簡単です：\n\n1. 下部バーの「スキャン＆解答」をタップします。\n2. 翻訳・一般・数学から選びます。\n3. カメラを問題に向けるか、ギャラリーから写真を選びます。\n4. 枠を問題に合わせてシャッターをタップします。\n\nAI Tutorが問題を読み取り、ステップごとの解き方を示します。</item>
+    </string-array>
+    <string-array name="scan_tips">
+        <item>一度に1つの問題だけを撮影してください。</item>
+        <item>画面をタップして問題にピントを合わせ、はっきり撮影してください。</item>
+        <item>暗い場合はライトをつけてください。</item>
+        <item>手書きの問題は正しく読み取れないことがあります。はっきり書いてください。</item>
+        <item>問題がまっすぐで、ぼやけていないか確認してください。</item>
+    </string-array>
+</resources>

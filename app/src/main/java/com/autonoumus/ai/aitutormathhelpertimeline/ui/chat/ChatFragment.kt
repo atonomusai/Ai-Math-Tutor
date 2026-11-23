@@ -12,6 +12,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.constraintlayout.widget.ConstraintSet
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
@@ -109,11 +110,14 @@ class ChatFragment : Fragment(), ChatActions {
         binding.messages.adapter = adapter
         binding.messages.itemAnimator = null // smooth streaming
 
+        collapsedBar.clone(binding.inputBar)
         binding.input.doAfterTextChanged { updateActionButton() }
+        binding.input.setOnFocusChangeListener { _, _ -> updateActionButton() }
         updateActionButton()
-        binding.action.setOnClickListener {
+        binding.action.setOnClickListener { startVoiceTyping() }
+        binding.send.setOnClickListener {
             val text = binding.input.text.toString()
-            if (text.isBlank()) startVoiceTyping() else {
+            if (text.isNotBlank()) {
                 viewModel.send(text)
                 binding.input.text = null
             }
@@ -167,23 +171,41 @@ class ChatFragment : Fragment(), ChatActions {
         binding.chips.isVisible = show || feature.group == FeatureGroup.SCAN
     }
 
+    private val collapsedBar = ConstraintSet()
+
+    /**
+     * Resting: + | hint | mic. Typing (focused or has text): handle on top, the text on its own
+     * line, + on the left, mic and the send pill on the right (Figma 2190:10220). Send is brand
+     * purple, red for Santa AI (2183:11900).
+     */
     private fun updateActionButton() {
+        val bar = binding.inputBar
         val hasText = !binding.input.text.isNullOrBlank()
-        binding.action.setImageResource(if (hasText) R.drawable.ic_send_black else R.drawable.ic_mic_black)
-        // While typing the send button becomes a wide pill: brand green (Figma 2190:10220),
-        // red for Santa AI (2183:11900).
-        val santa = viewModel.feature == Feature.SANTA
+        val typing = hasText || binding.input.hasFocus()
         val density = resources.displayMetrics.density
-        binding.action.layoutParams = binding.action.layoutParams.apply { width = ((if (hasText) 68 else 40) * density).toInt() }
-        binding.action.setBackgroundResource(
-            when {
-                !hasText -> R.drawable.bg_circle_white
-                santa -> R.drawable.bg_send_santa
-                else -> R.drawable.bg_send_brand
-            },
-        )
-        if (hasText && santa) binding.action.setColorFilter(requireContext().getColor(R.color.white)) else binding.action.clearColorFilter()
-        binding.action.contentDescription = getString(if (hasText) R.string.cd_send else R.string.cd_mic)
+        fun dp(v: Int) = (v * density).toInt()
+        val set = ConstraintSet().apply { clone(collapsedBar) }
+        if (typing) {
+            set.setVisibility(R.id.inputHandle, View.VISIBLE)
+            set.setVisibility(R.id.send, View.VISIBLE)
+            set.clear(R.id.input)
+            set.constrainWidth(R.id.input, 0)
+            set.constrainHeight(R.id.input, ConstraintSet.WRAP_CONTENT)
+            set.connect(R.id.input, ConstraintSet.TOP, R.id.inputHandle, ConstraintSet.BOTTOM, dp(4))
+            set.connect(R.id.input, ConstraintSet.START, ConstraintSet.PARENT_ID, ConstraintSet.START)
+            set.connect(R.id.input, ConstraintSet.END, ConstraintSet.PARENT_ID, ConstraintSet.END)
+            set.connect(R.id.input, ConstraintSet.BOTTOM, R.id.add, ConstraintSet.TOP, dp(14))
+            set.setMargin(R.id.input, ConstraintSet.START, 0)
+            set.setMargin(R.id.input, ConstraintSet.END, 0)
+        }
+        set.applyTo(bar)
+        binding.input.minHeight = dp(if (typing) 24 else 40)
+        bar.setPadding(bar.paddingLeft, dp(if (typing) 10 else 12), bar.paddingRight, dp(if (typing) 12 else 28))
+        binding.send.isEnabled = hasText
+        binding.send.alpha = if (hasText) 1f else 0.5f
+        val santa = viewModel.feature == Feature.SANTA
+        binding.send.setBackgroundResource(if (santa) R.drawable.bg_send_santa else R.drawable.bg_send_brand)
+        if (santa) binding.send.setColorFilter(requireContext().getColor(R.color.white)) else binding.send.clearColorFilter()
     }
 
     private fun startVoiceTyping() {

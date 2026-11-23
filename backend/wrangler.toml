@@ -19,6 +19,9 @@ migrations_dir = "migrations"
 [vars]
 # Firebase project id (Project settings > General), used to check the app's sign-in token.
 FIREBASE_PROJECT_ID = "ai-tutor-dfb1e"
+# Google Play package name, used to check subscriptions (service account key is the secret
+# PLAY_SERVICE_ACCOUNT_JSON).
+PLAY_PACKAGE_NAME = "com.autonoumus.ai.aitutormathhelpertimeline"
 # Tried in this order; on "limit reached" or "busy" the next one is used.
 GEMINI_MODELS = "gemini-3.1-flash-lite,gemini-3.5-flash-lite"
 GROQ_MODELS = "openai/gpt-oss-120b,openai/gpt-oss-20b"

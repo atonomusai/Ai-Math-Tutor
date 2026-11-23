@@ -6,9 +6,13 @@ export interface Env {
   GEMINI_API_KEY: string;
   GROQ_API_KEY: string;
   TAVILY_API_KEY: string;
+  /** Google Play service account key (JSON) used to check subscriptions. */
+  PLAY_SERVICE_ACCOUNT_JSON?: string;
 
   // Settings
   FIREBASE_PROJECT_ID: string;
+  /** The app's package name on Google Play. */
+  PLAY_PACKAGE_NAME?: string;
   GEMINI_MODELS: string;
   GROQ_MODELS: string;
   GROQ_VISION_MODEL: string;
@@ -29,6 +33,8 @@ export interface Env {
   GROQ_BASE_URL?: string;
   TAVILY_BASE_URL?: string;
   FIREBASE_JWKS_URL?: string;
+  GOOGLE_OAUTH_URL?: string;
+  ANDROID_PUBLISHER_BASE_URL?: string;
 }
 
 export const list = (value: string | undefined): string[] =>

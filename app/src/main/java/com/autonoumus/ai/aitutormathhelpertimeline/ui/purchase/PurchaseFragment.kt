@@ -19,21 +19,26 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.navOptions
 import com.autonoumus.ai.aitutormathhelpertimeline.R
+import com.autonoumus.ai.aitutormathhelpertimeline.core.billing.Billing
+import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.Sheets
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.FragmentPurchaseBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemProFeatureBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.applyTextGradient
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
- * Paywall (Figma "In App Purchase"). UI only for now: prices are demo text until Google Play
- * Billing is added. Opened after onboarding (shows "3-day free trial is enabled" first) and
- * from the PRO button. Closing goes to Tools.
+ * Paywall (Figma "In App Purchase"). Prices and the free trial come from Google Play
+ * ([Billing]); the button opens Google Play's payment sheet. Opened after onboarding (shows
+ * "3-day free trial is enabled" first) and from the PRO button. Closing goes to Tools.
  */
 @AndroidEntryPoint
 class PurchaseFragment : Fragment() {
@@ -41,6 +46,10 @@ class PurchaseFragment : Fragment() {
     private var _binding: FragmentPurchaseBinding? = null
     private val binding get() = _binding!!
     private var trialOn = true
+    private var trialAvailable = true
+    private var price: String? = null
+
+    @Inject lateinit var billing: Billing
 
     private val fromOnboarding get() = arguments?.getBoolean(ARG_FROM_ONBOARDING) == true
 
@@ -69,8 +78,23 @@ class PurchaseFragment : Fragment() {
         renderOffer()
 
         binding.closeButton.setOnClickListener { close() }
-        binding.restoreButton.setOnClickListener { toast(R.string.restore_none) }
-        binding.buyButton.setOnClickListener { toast(R.string.billing_not_ready) }
+        binding.restoreButton.setOnClickListener { restore() }
+        binding.buyButton.setOnClickListener { buy() }
+
+        // Real price in the user's currency; hide the trial switch for people who already used it.
+        viewLifecycleOwner.lifecycleScope.launch {
+            val plan = billing.loadPlan() ?: return@launch
+            price = plan.weeklyPrice
+            trialAvailable = plan.hasTrial
+            if (!trialAvailable) trialOn = false
+            binding.trialSwitchRow.isVisible = trialAvailable
+            renderOffer()
+        }
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                billing.results.collect { onPurchase(it) }
+            }
+        }
         binding.termsLink.setOnClickListener { open(R.string.terms_url) }
         binding.privacyLink.setOnClickListener { open(R.string.privacy_url) }
 
@@ -97,7 +121,7 @@ class PurchaseFragment : Fragment() {
 
     /** Trial on: "3-Day Free Trial," + no payment now. Off: plain weekly plan. */
     private fun renderOffer() {
-        val price = getString(R.string.pro_demo_price)
+        val price = price ?: getString(R.string.pro_demo_price)
         binding.trialSwitch.setImageResource(if (trialOn) R.drawable.ic_toggle_on else R.drawable.ic_toggle_off)
         binding.trialSwitchLabel.setText(if (trialOn) R.string.pro_trial_switch else R.string.pro_trial_switch_off)
         binding.offerTitle.setText(if (trialOn) R.string.pro_trial_title else R.string.pro_weekly_title)
@@ -118,6 +142,40 @@ class PurchaseFragment : Fragment() {
         val semi = ResourcesCompat.getFont(requireContext(), R.font.dm_sans_semibold) ?: Typeface.DEFAULT_BOLD
         text.setSpan(FontSpan(semi), start, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         return text
+    }
+
+    private fun buy() {
+        binding.buyButton.isEnabled = false
+        viewLifecycleOwner.lifecycleScope.launch {
+            val opened = billing.buy(requireActivity(), withTrial = trialOn && trialAvailable)
+            _binding?.buyButton?.isEnabled = true
+            if (!opened) toast(R.string.billing_unavailable)
+        }
+    }
+
+    private fun onPurchase(result: Billing.Result) {
+        when (result) {
+            Billing.Result.Pro -> Sheets.restoreResult(requireContext(), pro = true) { close() }
+            Billing.Result.Saved -> toast(R.string.billing_saved)
+            Billing.Result.Pending -> toast(R.string.billing_pending)
+            is Billing.Result.Failed, Billing.Result.Unavailable -> toast(R.string.billing_unavailable)
+            Billing.Result.NotFound -> Sheets.restoreResult(requireContext(), pro = false)
+            Billing.Result.Cancelled -> Unit
+        }
+    }
+
+    /** Restore (top right): same check as Settings > Restore Purchases. */
+    private fun restore() {
+        val loading = Sheets.loading(requireContext())
+        viewLifecycleOwner.lifecycleScope.launch {
+            val result = billing.restore()
+            loading.dismiss()
+            when (result) {
+                Billing.Result.Pro -> Sheets.restoreResult(requireContext(), pro = true) { close() }
+                Billing.Result.NotFound -> Sheets.restoreResult(requireContext(), pro = false)
+                else -> onPurchase(result)
+            }
+        }
     }
 
     private fun close() {

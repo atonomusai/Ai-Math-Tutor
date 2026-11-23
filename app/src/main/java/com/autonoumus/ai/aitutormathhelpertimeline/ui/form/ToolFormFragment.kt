@@ -1,5 +1,10 @@
 package com.autonoumus.ai.aitutormathhelpertimeline.ui.form
 
+import com.autonoumus.ai.aitutormathhelpertimeline.databinding.DialogCropPhotoBinding
+import android.graphics.Matrix
+import android.graphics.BitmapFactory
+import android.graphics.Bitmap
+import android.app.Dialog
 import android.util.Base64
 import com.autonoumus.ai.aitutormathhelpertimeline.core.network.BackendApi
 import com.autonoumus.ai.aitutormathhelpertimeline.core.network.ImageDto
@@ -68,10 +73,10 @@ class ToolFormFragment : Fragment() {
     }
 
     private val pickPhoto = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null) recognize(uri)
+        if (uri != null) cropThenRecognize(uri)
     }
     private val takePhoto = registerForActivityResult(ActivityResultContracts.TakePicture()) { saved ->
-        if (saved) photoUri?.let { recognize(it) }
+        if (saved) photoUri?.let { cropThenRecognize(it) }
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -230,6 +235,35 @@ class ToolFormFragment : Fragment() {
             pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         }
         dialog.show()
+    }
+
+    /** Lets the student keep only the question (drag the frame, rotate), then reads its text. */
+    private fun cropThenRecognize(uri: Uri) {
+        val context = requireContext()
+        viewLifecycleOwner.lifecycleScope.launch {
+            val photo = withContext(Dispatchers.IO) {
+                ImageUtils.saveForUpload(context.applicationContext, uri)?.let { BitmapFactory.decodeFile(it) }
+            } ?: return@launch recognize(uri)
+            var bitmap: Bitmap = photo
+            val b = DialogCropPhotoBinding.inflate(layoutInflater)
+            val dialog = Dialog(context, android.R.style.Theme_Black_NoTitleBar_Fullscreen)
+            dialog.setContentView(b.root)
+            b.cropImage.setBitmap(bitmap)
+            b.cropClose.setOnClickListener { dialog.dismiss() }
+            b.cropRotate.setOnClickListener {
+                bitmap = Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, Matrix().apply { postRotate(90f) }, true)
+                b.cropImage.setBitmap(bitmap)
+            }
+            b.cropUse.setOnClickListener {
+                val cropped = b.cropImage.croppedBitmap() ?: bitmap
+                dialog.dismiss()
+                viewLifecycleOwner.lifecycleScope.launch {
+                    val path = withContext(Dispatchers.IO) { ImageUtils.saveBitmap(context.applicationContext, cropped) }
+                    recognize(Uri.fromFile(File(path)))
+                }
+            }
+            dialog.show()
+        }
     }
 
     /**

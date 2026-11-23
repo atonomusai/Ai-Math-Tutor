@@ -1,6 +1,6 @@
 # AI Tutor & Math Helper: progress
 
-Last updated: 11 Nov 2026. Project: `D:\Client\Aitutormathhelpertimeline` (git). Design: Figma file
+Last updated: 23 Nov 2026. Project: `D:\Client\Aitutormathhelpertimeline` (git). Design: Figma file
 `1l0QY7UPrtk3uLw0QbuHn5` ("AI – Tutor – Maths Helper"), page "UI Screens" (`0:1`), components page `24:850`.
 
 ## Decisions (fixed)
@@ -38,16 +38,20 @@ Last updated: 11 Nov 2026. Project: `D:\Client\Aitutormathhelpertimeline` (git).
 | Screen | Settings: Change Voice, Change Language, Request Feature, E-mail Support FAQ, Restore Purchases, Promo code (Play redeem), Delete Your Data, Cancel Subscription | `ui/settings/` |
 | Backend | **Live** at `https://ai-tutor.zoyaawan4900.workers.dev/` (11 Nov 2026): D1 `ai_tutor`, Firebase project `ai-tutor-dfb1e`, Gemini/Groq/Tavily keys verified with `/health?keys=1`; redeploy with `backend/deploy.ps1` or `npx wrangler deploy` | `backend/` |
 | Backend | `/v1/feedback` (Request Feature, support messages) into D1 `feedback`; 35-check test passes | `backend/` |
+| PRO | Google Play Billing: real weekly price and 3-day trial on the PRO screen, buy, Restore (PRO screen and Settings); `/v1/purchase` checks the token with Google Play and writes `entitlements` (PRO = 300 questions a day); 46-check test passes | `core/billing/Billing.kt`, `backend/src/purchase.ts` |
+| Chat | Daily-limit dialog where the question was sent (reset time + Get PRO); splash never waits on network | `ui/chat/`, `ui/splash/` |
+| Chat | Typing bar like Figma "Keyboard open" (2190:10220): handle, text on its own line, + / mic / send pill | `fragment_chat.xml` |
+| Forms | Crop step after a photo in the tool forms | `dialog_crop_photo.xml`, `ToolFormFragment` |
+| Languages | All app text translated: Spanish, German, French, Italian, Russian, Portuguese, Japanese | `res/values-*/strings.xml` |
 
 ## Still to do
 
 - Build in Android Studio and fix any compile errors (all code was written without a local Gradle build).
-- Google Play Billing on the Purchase screen; the backend `entitlements` table then marks PRO users
-  (Restore Purchases already reads `pro` from `/v1/config`).
-- Firebase: add `google-services.json`, switch `AuthModule` to a Firebase token provider, enable the
-  Firebase lines in `app/build.gradle.kts`.
+- Play Console: create subscription `pro_weekly` (weekly base plan + a 3-day free-trial offer).
+- Play Console > Users and permissions: invite a Google Cloud service account (View financial data),
+  download its JSON key, then in `backend`: `type key.json | npx wrangler secret put PLAY_SERVICE_ACCOUNT_JSON`
+  and `npx wrangler d1 migrations apply ai_tutor --remote` then `npx wrangler deploy`
 - Real links for Privacy Policy, Terms and Community Guidelines (`privacy_url`, `terms_url`, `guidelines_url` in strings.xml).
-- Translations for the 8 app languages (only English text exists; the AI already replies in the chosen language).
 
 ## Figma access
 

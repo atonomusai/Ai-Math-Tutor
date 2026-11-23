@@ -34,6 +34,11 @@ const token = (sub, opts = {}) =>
 
 const { server, seen } = await startMock(MOCK_PORT, jwk);
 
+// Fake Google Play service account (its key only has to sign; the mock accepts any assertion)
+const { privateKey: playKey } = await generateKeyPair("RS256", { extractable: true });
+const { exportPKCS8 } = await import("jose");
+const playAccount = JSON.stringify({ client_email: "play@test.iam.gserviceaccount.com", private_key: await exportPKCS8(playKey) });
+
 // Fresh local database
 execSync("rm -rf .wrangler/state && npx wrangler d1 migrations apply ai_tutor --local", { stdio: "ignore" });
 
@@ -48,6 +53,10 @@ const vars = {
   TAVILY_BASE_URL: MOCK,
   GEMINI_MODELS: "gemini-busy,gemini-ok",
   FREE_DAILY_LIMIT: "5",
+  PLAY_SERVICE_ACCOUNT_JSON: playAccount,
+  PLAY_PACKAGE_NAME: "com.test.app",
+  GOOGLE_OAUTH_URL: `${MOCK}/token`,
+  ANDROID_PUBLISHER_BASE_URL: MOCK,
 };
 const args = ["wrangler", "dev", "--port", String(WORKER_PORT), "--ip", "127.0.0.1", "--show-interactive-dev-session=false"];
 for (const [k, v] of Object.entries(vars)) args.push("--var", `${k}:${v}`);
@@ -200,6 +209,26 @@ try {
   check("feedback wrong kind -> 400", (await fb(alice, { kind: "spam", text: "x" })).status === 400);
   const rows = execSync(`npx wrangler d1 execute ai_tutor --local --json --command "SELECT kind, title, body FROM feedback ORDER BY id"`, { encoding: "utf8" });
   check("feedback rows in D1", rows.includes("Please add flashcards export") && rows.includes("App is great"), rows.slice(0, 200));
+
+  // Google Play subscription -> PRO
+  const buy = (tok, purchaseToken) =>
+    fetch(`${BASE}/v1/purchase`, { method: "POST", headers: { authorization: `Bearer ${tok}`, "content-type": "application/json" }, body: JSON.stringify({ purchaseToken }) });
+  const frank = await token("frank");
+  let pr = await buy(frank, "good-token");
+  let prJson = await pr.json();
+  check("active subscription -> pro", pr.status === 200 && prJson.pro === true && prJson.productId === "pro_weekly", JSON.stringify(prJson));
+  const frankCfg = await (await fetch(`${BASE}/v1/config`, { headers: { authorization: `Bearer ${frank}` } })).json();
+  check("pro user gets the PRO limit", frankCfg.pro === true && frankCfg.dailyLimit === 300, JSON.stringify(frankCfg));
+  const gina = await token("gina");
+  pr = await buy(gina, "good-token");
+  const frankAfter = await (await fetch(`${BASE}/v1/config`, { headers: { authorization: `Bearer ${frank}` } })).json();
+  const ginaCfg = await (await fetch(`${BASE}/v1/config`, { headers: { authorization: `Bearer ${gina}` } })).json();
+  check("restore on a new phone moves PRO", ginaCfg.pro === true && frankAfter.pro === false, `${ginaCfg.pro} ${frankAfter.pro}`);
+  prJson = await (await buy(frank, "old-token")).json();
+  check("expired subscription -> not pro", prJson.pro === false && prJson.error === "expired", JSON.stringify(prJson));
+  pr = await buy(frank, "made-up");
+  check("unknown purchase token -> 400", pr.status === 400);
+  check("purchase without token -> 400", (await buy(frank, "")).status === 400);
 } catch (e) {
   failures.push(String(e?.stack || e));
   console.log(e);

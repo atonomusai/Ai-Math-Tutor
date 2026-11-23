@@ -114,6 +114,9 @@ dependencies {
     implementation(libs.mlkit.text.recognition)
     implementation(libs.mlkit.translate)
 
+    // Google Play subscriptions (PRO)
+    implementation(libs.play.billing)
+
     // Firebase: Anonymous Auth (backend sign-in), Remote Config, Crashlytics, Analytics
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)

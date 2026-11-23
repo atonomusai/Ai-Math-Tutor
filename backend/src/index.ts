@@ -7,6 +7,7 @@ import { publicFeatureList } from "./features";
 import { transcribe } from "./providers/groq";
 import { dailyLimit, giveBack, resetAt, take, used } from "./usage";
 import { ocrImage } from "./ocr";
+import { PurchaseError, saveEntitlement, verifySubscription } from "./purchase";
 
 /**
  * AI Tutor & Math Helper backend (Cloudflare Worker).
@@ -16,6 +17,7 @@ import { ocrImage } from "./ocr";
  *   POST /v1/transcribe   voice to text (multipart "file")
  *   POST /v1/ocr          text in a photo, any language or handwriting ({image:{mimeType,data}})
  *   POST /v1/feedback     feature request or support message from Settings
+ *   POST /v1/purchase     Google Play subscription token -> PRO ({purchaseToken})
  * Every /v1 call needs "Authorization: Bearer <Firebase ID token>".
  */
 type Vars = { userId: string };
@@ -134,6 +136,26 @@ app.post("/v1/feedback", async (c) => {
     .bind(userId, kind, short(body.title, 200), text, short(body.contact, 200), short(body.appVersion, 40))
     .run();
   return c.json({ ok: true });
+});
+
+app.post("/v1/purchase", async (c) => {
+  const userId = c.get("userId");
+  const body: any = await c.req.json().catch(() => {
+    throw new BadRequest("body must be JSON");
+  });
+  const purchaseToken = typeof body?.purchaseToken === "string" ? body.purchaseToken.trim() : "";
+  if (!purchaseToken || purchaseToken.length > 1000) throw new BadRequest("purchaseToken is required");
+  try {
+    const v = await verifySubscription(c.env, purchaseToken);
+    if (!v.active) return c.json({ pro: false, error: "expired", expiresAt: v.expiresAt || null }, 200);
+    await saveEntitlement(c.env, userId, purchaseToken, v);
+    return c.json({ pro: true, expiresAt: v.expiresAt, productId: v.productId });
+  } catch (e) {
+    if (!(e instanceof PurchaseError)) throw e;
+    console.error("purchase check:", e.code, e.message);
+    if (e.code === "invalid") return c.json({ pro: false, error: "invalid" }, 400);
+    return c.json({ pro: false, error: e.code === "not_configured" ? "not_configured" : "busy" }, 503);
+  }
 });
 
 app.notFound((c) => c.json({ error: "not_found" }, 404));

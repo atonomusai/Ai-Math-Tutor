@@ -82,6 +82,28 @@ export function startMock(port, publicJwk) {
       return res.end(JSON.stringify({ text: " hello world " }));
     }
 
+    // Google sign-in for the Play service account
+    if (req.method === "POST" && url.pathname === "/token") {
+      const ok = raw.includes("assertion=");
+      res.writeHead(ok ? 200 : 400, { "content-type": "application/json" });
+      return res.end(JSON.stringify({ access_token: "play-access", expires_in: 3600 }));
+    }
+
+    // Google Play subscriptions v2
+    const p = url.pathname.match(/^\/androidpublisher\/v3\/applications\/([^/]+)\/purchases\/subscriptionsv2\/tokens\/(.+)$/);
+    if (req.method === "GET" && p) {
+      if (req.headers.authorization !== "Bearer play-access") { res.writeHead(401); return res.end(); }
+      const tok = decodeURIComponent(p[2]);
+      const day = 24 * 3600 * 1000;
+      const subs = {
+        "good-token": { subscriptionState: "SUBSCRIPTION_STATE_ACTIVE", lineItems: [{ productId: "pro_weekly", expiryTime: new Date(Date.now() + 7 * day).toISOString() }] },
+        "old-token": { subscriptionState: "SUBSCRIPTION_STATE_EXPIRED", lineItems: [{ productId: "pro_weekly", expiryTime: new Date(Date.now() - day).toISOString() }] },
+      };
+      if (!subs[tok]) { res.writeHead(404, { "content-type": "application/json" }); return res.end("{}"); }
+      res.writeHead(200, { "content-type": "application/json" });
+      return res.end(JSON.stringify(subs[tok]));
+    }
+
     if (url.pathname === "/search") {
       res.writeHead(200, { "content-type": "application/json" });
       return res.end(JSON.stringify({

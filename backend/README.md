@@ -14,6 +14,7 @@ All `/v1` calls need `Authorization: Bearer <Firebase ID token>` (from Anonymous
 | GET | `/v1/config` | Features, today's limit, used today, reset time |
 | POST | `/v1/chat` | Every AI feature, streamed as Server-Sent Events |
 | POST | `/v1/transcribe` | Voice to text (multipart `file`, optional `language`) |
+| POST | `/v1/purchase` | Google Play subscription → PRO: `{purchaseToken}`. Checked with Google Play (Android Publisher API, service account in secret `PLAY_SERVICE_ACCOUNT_JSON`, package `PLAY_PACKAGE_NAME`); active → `{pro: true, expiresAt}` and the user gets `PRO_DAILY_LIMIT`. Restoring on a new phone moves PRO to that phone |
 | POST | `/v1/feedback` | Feature request or support message from Settings: `{kind: "feature"\|"support", title?, text, contact?, appVersion?}`. Stored in the D1 `feedback` table; read them with `npx wrangler d1 execute ai_tutor --remote --command "SELECT * FROM feedback ORDER BY id DESC LIMIT 50"` |
 
 ### POST /v1/chat

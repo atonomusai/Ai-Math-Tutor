@@ -81,6 +81,9 @@
     <string name="trial_enabled_title">3-day free trial</string>
     <string name="trial_enabled_sub">is enabled</string>
     <string name="billing_not_ready">Purchases will be available soon.</string>
+    <string name="billing_unavailable">Google Play isn\'t available right now. Please try again.</string>
+    <string name="billing_pending">Your payment is pending. PRO turns on as soon as it completes.</string>
+    <string name="billing_saved">Thanks! Your purchase is saved. PRO turns on in a moment; use Restore if it doesn\'t.</string>
     <!-- Chat (Figma: AI - Tutor & Maths Helper, General, Thank you) -->
     <string name="chat_hello">Hello! I\'m your AI - Tutor &amp; Math\'s Helper, eager to help you with your questions! 😊</string>
     <string name="chat_active">Active</string>

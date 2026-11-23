@@ -10,6 +10,8 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.core.view.updateLayoutParams
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.DialogConfirmBinding
+import com.autonoumus.ai.aitutormathhelpertimeline.databinding.DialogLoadingBinding
+import com.autonoumus.ai.aitutormathhelpertimeline.databinding.SheetResultBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemToolCardBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.SheetEliteToolsBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.SheetNoConnectionBinding
@@ -72,6 +74,27 @@ object Sheets {
             .parse(iso.take(19)) ?: return null
         android.text.format.DateFormat.getTimeFormat(context).format(date)
     }.getOrNull()
+
+    /** "Loading... Please wait" (Figma 2192:14046). Call dismiss() when done. */
+    fun loading(context: Context): Dialog = Dialog(context).apply {
+        setContentView(DialogLoadingBinding.inflate(LayoutInflater.from(context)).root)
+        window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        setCancelable(false)
+        show()
+    }
+
+    /** Restore Purchases result (Figma 2192:14720 / 2192:14343): happy or sad owl. */
+    fun restoreResult(context: Context, pro: Boolean, onOk: () -> Unit = {}) {
+        val dialog = BottomSheetDialog(context)
+        val b = SheetResultBinding.inflate(LayoutInflater.from(context))
+        dialog.setContentView(b.root)
+        (b.root.parent as? View)?.setBackgroundColor(Color.TRANSPARENT)
+        b.image.setImageResource(if (pro) R.drawable.img_owl_happy else R.drawable.img_owl_sad)
+        b.title.setText(if (pro) R.string.restore_pro else R.string.restore_none)
+        b.ok.setOnClickListener { dialog.dismiss() }
+        dialog.setOnDismissListener { onOk() }
+        dialog.show()
+    }
 
     /** "No Connection" sheet with Try Again (Figma 2216:8516). */
     fun noConnection(context: Context, onRetry: () -> Unit) {

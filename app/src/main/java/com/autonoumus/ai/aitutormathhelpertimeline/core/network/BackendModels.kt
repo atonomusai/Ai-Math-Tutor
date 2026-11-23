@@ -97,6 +97,19 @@ sealed interface ChatEvent {
     data class Error(val code: String, val message: String, val resetAt: String? = null) : ChatEvent
 }
 
+/** Body of POST /v1/purchase */
+@Serializable
+data class PurchaseRequest(val purchaseToken: String)
+
+/** POST /v1/purchase. error: "expired", "invalid", "not_configured", "busy". */
+@Serializable
+data class PurchaseResponse(
+    val pro: Boolean = false,
+    val expiresAt: String? = null,
+    val productId: String? = null,
+    val error: String? = null,
+)
+
 /** Body of POST /v1/feedback (Request Feature, E-mail Support). */
 @Serializable
 data class FeedbackRequest(

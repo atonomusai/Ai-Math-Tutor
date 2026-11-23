@@ -29,4 +29,8 @@ interface BackendApi {
     /** Feature request or support message from Settings. */
     @POST("v1/feedback")
     suspend fun feedback(@Body body: FeedbackRequest): OkResponse
+
+    /** Google Play subscription token -> PRO on the backend (checked with Google Play). */
+    @POST("v1/purchase")
+    suspend fun purchase(@Body body: PurchaseRequest): PurchaseResponse
 }

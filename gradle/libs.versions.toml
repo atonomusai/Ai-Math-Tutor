@@ -24,6 +24,7 @@ camerax = "1.4.1"
 mlkitTextRecognition = "16.0.1"
 mlkitTranslate = "17.0.3"
 firebaseBom = "33.7.0"
+playBilling = "7.1.1"
 googleServices = "4.4.2"
 crashlyticsPlugin = "3.0.2"
 junit = "4.13.2"
@@ -74,6 +75,7 @@ mlkit-text-recognition = { group = "com.google.mlkit", name = "text-recognition"
 mlkit-translate = { group = "com.google.mlkit", name = "translate", version.ref = "mlkitTranslate" }
 
 # Firebase (added on Day 4 once google-services.json is in app/)
+play-billing = { group = "com.android.billingclient", name = "billing-ktx", version.ref = "playBilling" }
 firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
 firebase-auth = { group = "com.google.firebase", name = "firebase-auth" }
 firebase-config = { group = "com.google.firebase", name = "firebase-config" }

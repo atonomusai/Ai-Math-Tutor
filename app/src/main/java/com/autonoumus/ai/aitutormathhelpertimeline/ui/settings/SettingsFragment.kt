@@ -1,10 +1,7 @@
 package com.autonoumus.ai.aitutormathhelpertimeline.ui.settings
 
-import android.app.Dialog
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -23,16 +20,14 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.autonoumus.ai.aitutormathhelpertimeline.BuildConfig
 import com.autonoumus.ai.aitutormathhelpertimeline.R
+import com.autonoumus.ai.aitutormathhelpertimeline.core.billing.Billing
 import com.autonoumus.ai.aitutormathhelpertimeline.core.database.AppDatabase
 import com.autonoumus.ai.aitutormathhelpertimeline.core.datastore.AppPreferences
 import com.autonoumus.ai.aitutormathhelpertimeline.core.network.BackendApi
 import com.autonoumus.ai.aitutormathhelpertimeline.core.util.AppLanguages
-import com.autonoumus.ai.aitutormathhelpertimeline.databinding.DialogLoadingBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.FragmentSettingsBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemSettingsRowBinding
-import com.autonoumus.ai.aitutormathhelpertimeline.databinding.SheetResultBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.Sheets
-import com.google.android.material.bottomsheet.BottomSheetDialog
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -47,6 +42,7 @@ class SettingsFragment : Fragment() {
 
     @Inject lateinit var preferences: AppPreferences
     @Inject lateinit var api: BackendApi
+    @Inject lateinit var billing: Billing
     @Inject lateinit var database: AppDatabase
 
     private var _binding: FragmentSettingsBinding? = null
@@ -148,34 +144,26 @@ class SettingsFragment : Fragment() {
         }
     }
 
-    /** Asks the backend whether this user has PRO (Figma: Loading, then one of two sheets). */
+    /**
+     * Restore Purchases: Google Play subscriptions on this account are re-checked with the
+     * backend (Figma: Loading, then one of two sheets). Without Google Play, asks the backend.
+     */
     private fun restorePurchases() {
         val context = requireContext()
-        val loading = Dialog(context).apply {
-            setContentView(DialogLoadingBinding.inflate(layoutInflater).root)
-            window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-            setCancelable(false)
-            show()
-        }
+        val loading = Sheets.loading(context)
         viewLifecycleOwner.lifecycleScope.launch {
-            val pro = runCatching { withContext(Dispatchers.IO) { api.config().pro } }
+            val result = billing.restore()
+            val pro = when (result) {
+                Billing.Result.Pro -> Result.success(true)
+                Billing.Result.NotFound -> Result.success(false)
+                else -> runCatching { withContext(Dispatchers.IO) { api.config().pro } }
+            }
             loading.dismiss()
             pro.fold(
-                onSuccess = { showResult(it) },
+                onSuccess = { Sheets.restoreResult(context, it) },
                 onFailure = { Sheets.noConnection(context) { restorePurchases() } },
             )
         }
-    }
-
-    private fun showResult(pro: Boolean) {
-        val dialog = BottomSheetDialog(requireContext())
-        val b = SheetResultBinding.inflate(layoutInflater)
-        dialog.setContentView(b.root)
-        (b.root.parent as? View)?.setBackgroundColor(Color.TRANSPARENT)
-        b.image.setImageResource(if (pro) R.drawable.img_owl_happy else R.drawable.img_owl_sad)
-        b.title.setText(if (pro) R.string.restore_pro else R.string.restore_none)
-        b.ok.setOnClickListener { dialog.dismiss() }
-        dialog.show()
     }
 
     /** Google Play redeems promo codes for subscriptions on its own page. */
