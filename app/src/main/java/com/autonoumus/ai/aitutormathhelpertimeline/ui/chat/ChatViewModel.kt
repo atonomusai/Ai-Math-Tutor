@@ -64,6 +64,7 @@ class ChatViewModel @Inject constructor(
     /** Attached document's name, shown on the first question (File Upload). */
     private var fileName: String? = state.get<String>("fileName")
     private val docsDir = File(app.filesDir, "documents")
+    private val imagesDir = File(app.filesDir, CHAT_IMAGES_DIR)
 
     private val _items = MutableStateFlow<List<ChatItem>>(emptyList())
     val items: StateFlow<List<ChatItem>> = _items
@@ -131,8 +132,13 @@ class ChatViewModel @Inject constructor(
         }
         val firstUser = saved.firstOrNull { it.role == "user" }?.id
         _items.value = saved.map { m ->
-            if (m.role == "user") userItem(m.id, m.content, null, fileName.takeIf { m.id == firstUser })
-            else ChatItem.Ai(m.id, aiTitle, m.content, feedback = m.feedback)
+            if (m.role == "user") {
+                // Photos stay on the phone; if one was removed (e.g. restored on a new phone) the text still shows.
+                val photo = m.imagePath?.takeIf { File(it).exists() }
+                userItem(m.id, m.content, photo, m.fileName ?: fileName.takeIf { m.id == firstUser })
+            } else {
+                ChatItem.Ai(m.id, aiTitle, m.content, feedback = m.feedback)
+            }
         }.markLast()
         fileName = null
     }
@@ -159,8 +165,9 @@ class ChatViewModel @Inject constructor(
 
         viewModelScope.launch {
             val shown = question.ifEmpty { youtubeUrl.orEmpty() }
-            val id = save("user", shown, questionTitle = file ?: question)
-            _items.value = (_items.value.filterNot { it is ChatItem.Suggestion } + userItem(id, shown, photo, file)).markLast()
+            val id = save("user", shown, questionTitle = file ?: question, photo = photo, file = file)
+            val keptPhoto = withContext(Dispatchers.IO) { messages.getById(id)?.imagePath } ?: photo
+            _items.value = (_items.value.filterNot { it is ChatItem.Suggestion } + userItem(id, shown, keptPhoto, file)).markLast()
             fileName = null
             ask(photo)
             photoPath = null
@@ -274,7 +281,13 @@ class ChatViewModel @Inject constructor(
     }
 
     /** Saves a message, creating the conversation on the first one. Returns the message id. */
-    private suspend fun save(role: String, content: String, questionTitle: String = ""): Long =
+    private suspend fun save(
+        role: String,
+        content: String,
+        questionTitle: String = "",
+        photo: String? = null,
+        file: String? = null,
+    ): Long =
         withContext(Dispatchers.IO) {
             val now = System.currentTimeMillis()
             if (conversationId <= 0) {
@@ -287,8 +300,25 @@ class ChatViewModel @Inject constructor(
             } else {
                 conversations.getById(conversationId)?.let { conversations.update(it.copy(updatedAt = now)) }
             }
-            messages.insert(MessageEntity(conversationId = conversationId, role = role, content = content, createdAt = now))
+            val kept = photo?.let { keepPhoto(it, now) }
+            messages.insert(
+                MessageEntity(
+                    conversationId = conversationId, role = role, content = content, createdAt = now,
+                    imagePath = kept, fileName = file,
+                ),
+            )
         }
+
+    /**
+     * Photos arrive in the cache folder, which Android may empty. A copy goes to
+     * files/chat_images/<chat id>/ so the photo is still there when the chat is opened from History.
+     */
+    private fun keepPhoto(path: String, now: Long): String? = runCatching {
+        val dir = File(imagesDir, conversationId.toString()).apply { mkdirs() }
+        val target = File(dir, "$now.jpg")
+        File(path).copyTo(target, overwrite = true)
+        target.absolutePath
+    }.getOrNull()
 
     /** Keeps the document's text with the chat (on the phone only) for follow-ups and History. */
     private fun saveDocument() {
@@ -306,5 +336,10 @@ class ChatViewModel @Inject constructor(
             val bytes = File(path).readBytes()
             ImageDto("image/jpeg", Base64.encodeToString(bytes, Base64.NO_WRAP))
         }.getOrNull()
+    }
+
+    companion object {
+        /** Folder (inside filesDir) with the photos sent in each chat, one sub-folder per chat id. */
+        const val CHAT_IMAGES_DIR = "chat_images"
     }
 }

@@ -192,7 +192,7 @@ class SettingsFragment : Fragment() {
             lifecycleScope.launch {
                 withContext(Dispatchers.IO) {
                     database.clearAllTables()
-                    listOf("documents", "uploads").forEach { File(app.filesDir, it).deleteRecursively() }
+                    listOf("documents", "uploads", "chat_images").forEach { File(app.filesDir, it).deleteRecursively() }
                     app.cacheDir.listFiles()?.forEach { it.deleteRecursively() }
                 }
                 Toast.makeText(app, R.string.settings_deleted, Toast.LENGTH_SHORT).show()

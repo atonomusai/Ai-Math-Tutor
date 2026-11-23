@@ -1,5 +1,6 @@
 package com.autonoumus.ai.aitutormathhelpertimeline.ui.history
 
+import com.autonoumus.ai.aitutormathhelpertimeline.ui.chat.ChatViewModel
 import android.app.Application
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -44,6 +45,7 @@ class HistoryViewModel @Inject constructor(
         // A File Upload chat also keeps its document text on the phone.
         withContext(Dispatchers.IO) {
             listOf("txt", "name").forEach { File(app.filesDir, "documents/$id.$it").delete() }
+            File(app.filesDir, "${ChatViewModel.CHAT_IMAGES_DIR}/$id").deleteRecursively()
         }
     }
 }
