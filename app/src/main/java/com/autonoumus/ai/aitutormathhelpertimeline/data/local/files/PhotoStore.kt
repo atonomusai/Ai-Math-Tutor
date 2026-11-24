@@ -72,6 +72,9 @@ class PhotoStore @Inject constructor(
     /** The photo turned by 90° (for the crop screens). */
     suspend fun turned(source: Bitmap): Bitmap = withContext(default) { turn(source, 90f) }
 
+    /** Whether a saved photo is still on disk (old chats may point at deleted files). */
+    suspend fun exists(path: String): Boolean = withContext(io) { File(path).exists() }
+
     /** Reads a saved photo back, e.g. to show it for cropping. */
     suspend fun load(path: String): Bitmap? = withContext(io) { BitmapFactory.decodeFile(path) }
 
