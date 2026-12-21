@@ -11,6 +11,9 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- Notification permission screen (Android 13+) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- File Upload: keeps reading a big book while the student leaves the app -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
 
     <!-- Speech recognition and text-to-speech services used by voice typing and Listen Your Text -->
     <queries>
@@ -24,7 +27,7 @@
 
     <application
         android:name=".AiTutorApp"
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
@@ -35,6 +38,11 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AiTutorMathHelper"
         tools:targetApi="31">
+
+        <!-- Google Play installs the OCR model together with the app (it is not inside our APK). -->
+        <meta-data
+            android:name="com.google.mlkit.vision.DEPENDENCIES"
+            android:value="ocr" />
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -56,6 +64,11 @@
                 android:name="autoStoreLocales"
                 android:value="true" />
         </service>
+        <!-- Reads big File Upload books in the background, with a progress notification -->
+        <service
+            android:name=".data.local.files.book.BookReadingService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
         <!-- Lets the camera app save full-size photos for text recognition (tool forms) -->
         <provider
             android:name="androidx.core.content.FileProvider"

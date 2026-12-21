@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Toast over content (chat): Figma's glass also blurs what is behind it, which Android views
+     can't do cheaply, so the glass pill gets a solid black base. On black it looks exactly like
+     Figma (white 10-12.5% glass on black); over an answer card the text no longer shows through. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/black" />
+            <corners android:radius="100dp" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/bg_toast" />
+</layer-list>

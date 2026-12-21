@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Santa AI send button (Figma: red pill) -->
+<!-- Santa AI send button (Figma 2183:11900, node I2183:11956;2094:11943):
+     70 x 40 pill, Error/500 #EF4444 (top) -> Error/300 #FCA5A5 (bottom) -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
     <gradient
         android:angle="270"
-        android:endColor="#FFE53935"
-        android:startColor="#FFFF8A80" />
+        android:endColor="#FFFCA5A5"
+        android:startColor="#FFEF4444" />
     <corners android:radius="100dp" />
 </shape>

@@ -65,11 +65,18 @@ class HistoryAdapter(
             val c = item.conversation
             val feature = Feature.fromId(c.featureId)
             val category = HistoryFilter.of(c.featureId)
-            b.title.text = feature?.title ?: c.title
-            b.tag.setText(category.label)
+            val ctx = b.root.context
+            // Title = what the student asked (or the file name); the tag says which tool and mode.
+            val asked = MarkdownLite.mathOnly(c.title).replace('\n', ' ').trim()
+            val toolName = feature?.title ?: ctx.getString(category.label)
+            b.title.text = asked.takeIf { it.isNotBlank() && it != feature?.title } ?: toolName
+            b.tag.text = if (category.label == R.string.history_scan) "${ctx.getString(R.string.history_scan)} · $toolName" else toolName
             b.tagIcon.setImageResource(category.icon)
-            b.tagIcon.setColorFilter(b.root.context.getColor(R.color.text_sub))
-            b.preview.text = MarkdownLite.render(item.preview ?: c.title).toString().replace('\n', ' ')
+            b.tagIcon.setColorFilter(ctx.getColor(R.color.text_sub))
+            // Time first, then the start of the answer, so chats on the same day are easy to tell apart.
+            val time = DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(c.updatedAt))
+            val answer = MarkdownLite.plain(item.preview.orEmpty()).replace('\n', ' ').trim()
+            b.preview.text = if (answer.isEmpty()) time else "$time · $answer"
             b.bookmark.setImageResource(if (c.isBookmarked) R.drawable.ic_bookmark_18_filled else R.drawable.ic_bookmark_18)
             b.card.setOnClickListener { onOpen(item) }
             b.bookmark.setOnClickListener { onBookmark(item) }

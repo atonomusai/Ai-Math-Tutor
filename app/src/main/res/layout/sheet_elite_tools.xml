@@ -29,13 +29,7 @@
             android:layout_marginTop="19.6dp"
             android:text="@string/elite_tools" />
 
-        <ImageView
-            android:layout_width="56dp"
-            android:layout_height="4dp"
-            android:layout_marginTop="39dp"
-            android:importantForAccessibility="no"
-            android:scaleType="fitXY"
-            android:src="@drawable/ic_section_underline" />
+        <!-- PO: no coloured line through the "Elite Tools" title. -->
 
         <TextView
             android:layout_width="wrap_content"

@@ -1,7 +1,5 @@
 package com.autonoumus.ai.aitutormathhelpertimeline.ui.scan
 
-import android.Manifest
-import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.Paint
 import android.os.Bundle
@@ -35,6 +33,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.autonoumus.ai.aitutormathhelpertimeline.R
+import com.autonoumus.ai.aitutormathhelpertimeline.domain.repository.UserPreferencesRepository
+import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.PermissionGate
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.FragmentScanBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemScanTipBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.SheetScanFailedBinding
@@ -44,9 +44,11 @@ import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.BottomNav
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.applyBrandGradient
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.form.OptionsSheet
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.form.ToolConfigs
+import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /** Scan & Solve tab: take or pick a photo of a question, then the answer opens in the chat. */
 @AndroidEntryPoint
@@ -70,18 +72,25 @@ class ScanFragment : Fragment() {
     private var mode = Mode.GENERAL
     private var targetLanguage = "English"
     private var imageCapture: ImageCapture? = null
-    private var flashMode = ImageCapture.FLASH_MODE_AUTO
+    /** The bound camera: its torch is the light for scanning paper (stays on while aiming). */
+    private var boundCamera: androidx.camera.core.Camera? = null
 
-    private val cameraPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        showCamera(granted)
+    /**
+     * Flash button: OFF -> AUTO -> ON.
+     * AUTO = the flash fires at the moment of the photo only when the page is too dark (the camera decides).
+     * ON = torch, lights the page while aiming and for the photo.
+     * AUTO is skipped on phones whose camera does not offer auto flash.
+     */
+    private enum class Light { OFF, AUTO, ON }
+    private var light = Light.OFF
+    private var autoFlashSupported = false
 
-        viewLifecycleOwner.lifecycleScope.launch {
-            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                launch { viewModel.capturing.collect { binding.shutter.isEnabled = !it } }
-                launch { viewModel.events.collect { onEvent(it) } }
-            }
-        }
-    }
+    @Inject lateinit var preferences: UserPreferencesRepository
+
+    /** Figma camera permission dialog (2221:12402) -> system dialog -> Settings if turned off for good. */
+    private val camera = PermissionGate(this, PermissionGate.Kind.CAMERA) { preferences }
+
+    private fun askCamera() = camera.request { showCamera(true) }
 
     private fun onEvent(event: ScanEvent) {
         when (event) {
@@ -89,6 +98,18 @@ class ScanFragment : Fragment() {
             ScanEvent.Failed -> {
                 hideReview()
                 showScanFailed()
+            }
+            ScanEvent.NoText -> {
+                hideReview()
+                showScanFailed(R.string.scan_no_text_title, R.string.scan_no_text_body)
+            }
+            ScanEvent.Blurry -> {
+                hideReview()
+                showScanFailed(R.string.scan_blurry_title, R.string.scan_blurry_body)
+            }
+            is ScanEvent.NoMath -> {
+                hideReview()
+                showNoMath(event.path)
             }
             is ScanEvent.Open -> {
                 hideReview()
@@ -132,7 +153,7 @@ class ScanFragment : Fragment() {
         binding.hintPill.setOnClickListener { if (mode == Mode.TRANSLATE) pickLanguage() }
         binding.shutter.setOnClickListener { capture() }
         binding.gallery.setOnClickListener { pickGallery() }
-        binding.flash.setOnClickListener { cycleFlash() }
+        binding.flash.setOnClickListener { cycleLight() }
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, closeReview)
         binding.reviewBack.setOnClickListener { hideReview() }
         binding.retake.setOnClickListener { hideReview() }
@@ -140,12 +161,12 @@ class ScanFragment : Fragment() {
         binding.confirm.setOnClickListener { confirmReview() }
         binding.reviewHelp.setOnClickListener { showHelp() }
 
-        binding.homeCamera.setOnClickListener { cameraPermission.launch(Manifest.permission.CAMERA) }
+        binding.homeCamera.setOnClickListener { askCamera() }
         binding.homeGallery.setOnClickListener { pickGallery() }
         // "What can I help with?" chips (Figma 2221:12218)
         binding.trySolve.setOnClickListener {
             setMode(Mode.GENERAL)
-            cameraPermission.launch(Manifest.permission.CAMERA)
+            askCamera()
         }
         binding.tryExplainImage.setOnClickListener {
             setMode(Mode.GENERAL)
@@ -156,20 +177,52 @@ class ScanFragment : Fragment() {
         }
         binding.tryScanProblem.setOnClickListener {
             setMode(Mode.MATH)
-            cameraPermission.launch(Manifest.permission.CAMERA)
+            askCamera()
         }
 
         setMode(mode)
-        // Keep the frame between the hint pill and the controls on short screens.
-        binding.root.doOnLayout {
-            val density = resources.displayMetrics.density
-            val maxTop = (binding.controls.top - 14 * density - 348 * density) / density
-            binding.overlay.frameTopDp = minOf(201f, maxOf(150f, maxTop))
+        // Figma: hint pill 24 dp above the frame (pill 188-225, frame 249 = 201 below the status bar),
+        // frame 348 tall. On short screens the frame moves up and the pill moves with it, so the pill
+        // never sits on the camera image; if there is still not enough room the frame gets shorter.
+        // Recalculated whenever the controls are laid out: when the screen opens without camera
+        // permission they are hidden (top = 0), and the frame must be placed again once they show.
+        binding.controls.addOnLayoutChangeListener { _, _, top, _, bottom, _, oldTop, _, oldBottom ->
+            // Posted: the pill's margin must not change in the middle of a layout pass.
+            if (top != oldTop || bottom != oldBottom) binding.root.post { layoutFrame() }
         }
 
-        val granted = ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA) ==
-            PackageManager.PERMISSION_GRANTED
-        showCamera(granted)
+        // Capture results must be collected whether or not the camera was allowed before this screen opened
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch { viewModel.capturing.collect { binding.shutter.isEnabled = !it } }
+                launch { viewModel.events.collect { onEvent(it) } }
+            }
+        }
+
+        showCamera(camera.isGranted())
+    }
+
+    private fun layoutFrame() {
+        val b = _binding ?: return
+        // Hidden or not measured yet: nothing to fit against.
+        if (!b.cameraGroup.isVisible || b.controls.height == 0 || b.controls.top <= 0) return
+        val density = resources.displayMetrics.density
+        val bottomLimit = b.controls.top / density - FRAME_TO_CONTROLS
+        val minTop = PILL_MIN_TOP + PILL_HEIGHT + PILL_TO_FRAME
+        val top = (bottomLimit - FRAME_HEIGHT).coerceIn(minTop, FRAME_TOP)
+        val height = (bottomLimit - top).coerceIn(FRAME_MIN_HEIGHT, FRAME_HEIGHT)
+        b.overlay.frameTopDp = top
+        b.overlay.frameHeightDp = height
+        b.hintPill.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+            topMargin = ((top - PILL_TO_FRAME - PILL_HEIGHT) * density).toInt()
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Back from Settings with the camera turned on: show the camera without asking again.
+        val b = _binding ?: return
+        if (!b.cameraGroup.isVisible && camera.isGranted()) showCamera(true)
     }
 
     private fun showCamera(granted: Boolean) {
@@ -186,13 +239,23 @@ class ScanFragment : Fragment() {
             val preview = Preview.Builder().build().also { it.setSurfaceProvider(binding.preview.surfaceProvider) }
             val capture = ImageCapture.Builder()
                 .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
-                .setFlashMode(flashMode)
+                .setFlashMode(ImageCapture.FLASH_MODE_OFF) // set from [light] in applyLight()
                 .build()
             imageCapture = capture
-            runCatching {
+            val bound = runCatching {
                 provider.unbindAll()
                 provider.bindToLifecycle(viewLifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, preview, capture)
-            }
+            }.getOrNull()
+            boundCamera = bound
+            val b = _binding ?: return@addListener
+            val hasFlash = bound?.cameraInfo?.hasFlashUnit() == true
+            // No flash on this phone (or no camera): hide the button instead of a button that does nothing.
+            b.flash.isVisible = hasFlash
+            autoFlashSupported = hasFlash && bound != null && supportsAutoFlash(bound)
+            if (!hasFlash) light = Light.OFF
+            if (light == Light.AUTO && !autoFlashSupported) light = Light.OFF
+            // Also brings the light back when returning to the screen with it on.
+            applyLight()
         }, ContextCompat.getMainExecutor(context))
     }
 
@@ -236,15 +299,46 @@ class ScanFragment : Fragment() {
         }
     }
 
-    private fun cycleFlash() {
-        flashMode = when (flashMode) {
-            ImageCapture.FLASH_MODE_AUTO -> ImageCapture.FLASH_MODE_ON
-            ImageCapture.FLASH_MODE_ON -> ImageCapture.FLASH_MODE_OFF
-            else -> ImageCapture.FLASH_MODE_AUTO
+    private fun cycleLight() {
+        if (boundCamera?.cameraInfo?.hasFlashUnit() != true) return
+        light = when (light) {
+            Light.OFF -> if (autoFlashSupported) Light.AUTO else Light.ON
+            Light.AUTO -> Light.ON
+            Light.ON -> Light.OFF
         }
-        imageCapture?.flashMode = flashMode
-        binding.flash.alpha = if (flashMode == ImageCapture.FLASH_MODE_OFF) 0.4f else 1f
+        applyLight()
     }
+
+    /** Torch only in ON; photo flash AUTO only in AUTO (ON already lights the photo with the torch). */
+    private fun applyLight() {
+        boundCamera?.cameraControl?.enableTorch(light == Light.ON)
+        imageCapture?.flashMode = if (light == Light.AUTO) ImageCapture.FLASH_MODE_AUTO else ImageCapture.FLASH_MODE_OFF
+        val b = _binding ?: return
+        b.flash.setImageResource(
+            when (light) {
+                Light.OFF -> R.drawable.ic_flash_off
+                Light.AUTO -> R.drawable.ic_flash_auto
+                Light.ON -> R.drawable.ic_flash_on
+            }
+        )
+        // Says the current state; a tap moves to the next one.
+        b.flash.contentDescription = getString(
+            when (light) {
+                Light.OFF -> R.string.cd_flash_off
+                Light.AUTO -> R.string.cd_flash_auto
+                Light.ON -> R.string.cd_flash_on
+            }
+        )
+        b.flash.alpha = 1f
+    }
+
+    /** True when the back camera offers "flash only when dark" (Camera2 AE mode ON_AUTO_FLASH). */
+    @androidx.annotation.OptIn(markerClass = [androidx.camera.camera2.interop.ExperimentalCamera2Interop::class])
+    private fun supportsAutoFlash(cam: androidx.camera.core.Camera): Boolean = runCatching {
+        val modes = androidx.camera.camera2.interop.Camera2CameraInfo.from(cam.cameraInfo)
+            .getCameraCharacteristic(android.hardware.camera2.CameraCharacteristics.CONTROL_AE_AVAILABLE_MODES)
+        modes?.contains(android.hardware.camera2.CameraMetadata.CONTROL_AE_MODE_ON_AUTO_FLASH) == true
+    }.getOrDefault(false)
 
     private fun pickGallery() {
         pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
@@ -279,8 +373,9 @@ class ScanFragment : Fragment() {
         b.reviewTitle.setText(mode.title)
         b.reviewPill.setText(if (mode == Mode.TRANSLATE) R.string.scan_check_text else R.string.scan_crop_one)
         b.reviewPill.setBackgroundResource(R.drawable.bg_toast)
+        b.reviewPill.setTextColor(requireContext().getColor(R.color.text_title))
         b.reviewActions.isVisible = true
-        b.scanLine.isVisible = false
+        b.scanLine.stop()
         // Same place and size as the yellow frame on the camera.
         val frame = b.overlay.frame
         if (frame.width() > 0) {
@@ -288,6 +383,11 @@ class ScanFragment : Fragment() {
                 width = frame.width().toInt()
                 height = frame.height().toInt()
                 topMargin = frame.top.toInt()
+            }
+            // Pill 24 dp above the photo, like on the camera (Figma Toast y 188, frame y 249)
+            val density = resources.displayMetrics.density
+            b.reviewPill.updateLayoutParams<FrameLayout.LayoutParams> {
+                topMargin = (frame.top - (PILL_TO_FRAME + PILL_HEIGHT) * density).toInt()
             }
         }
         b.reviewImage.setBitmap(review.photo)
@@ -297,7 +397,7 @@ class ScanFragment : Fragment() {
         viewModel.cancelScan()
         closeReview.isEnabled = false
         _binding?.reviewGroup?.isVisible = false
-        _binding?.scanLine?.animate()?.cancel()
+        _binding?.scanLine?.stop()
     }
 
     private fun rotateReview() {
@@ -311,22 +411,43 @@ class ScanFragment : Fragment() {
         val path = reviewPath ?: return
         b.reviewImage.locked = true
         b.reviewPill.setText(R.string.scan_scanning)
+        // Figma Toast 2086:9291: red gradient, black text
         b.reviewPill.setBackgroundResource(R.drawable.bg_toast_red)
+        b.reviewPill.setTextColor(Color.BLACK)
         b.reviewActions.isVisible = false
-        b.scanLine.isVisible = true
-        b.scanLine.translationY = 0f
-        b.scanLine.animate().translationY(b.reviewFrame.height.toFloat() - b.scanLine.height)
-            .setDuration(900).withEndAction { _binding?.scanLine?.translationY = 0f }.start()
+        // Keeps sweeping over the photo until the result (or failure) closes this view
+        b.scanLine.start(travel = b.reviewFrame.height.toFloat())
 
-        viewModel.scan(path, area = b.reviewImage.cropArea(), trustEmpty = mode == Mode.GENERAL)
+        viewModel.scan(path, area = b.reviewImage.cropArea(), trustEmpty = mode == Mode.GENERAL, math = mode == Mode.MATH)
     }
 
-    /** "Unable to detect the content" (Figma 2185:16489). */
-    private fun showScanFailed() {
+    /** Math mode with notes but no math: send it as a General question, or retake. */
+    private fun showNoMath(path: String) {
         val dialog = BottomSheetDialog(requireContext())
         val sheet = SheetScanFailedBinding.inflate(layoutInflater)
         dialog.setContentView(sheet.root)
         (sheet.root.parent as? View)?.setBackgroundColor(Color.TRANSPARENT)
+        sheet.failedTitle.setText(R.string.scan_no_math_title)
+        sheet.failedBody.setText(R.string.scan_no_math_body)
+        sheet.retakePhoto.setText(R.string.scan_use_general)
+        sheet.retakePhoto.setOnClickListener {
+            dialog.dismiss()
+            findNavController().navigate(R.id.chatFragment, bundleOf("featureId" to Feature.SCAN_GENERAL.id, "imagePath" to path))
+        }
+        sheet.needHelp.setText(R.string.scan_retake_photo)
+        sheet.needHelp.paintFlags = sheet.needHelp.paintFlags or Paint.UNDERLINE_TEXT_FLAG
+        sheet.needHelp.setOnClickListener { dialog.dismiss() }
+        dialog.show()
+    }
+
+    /** "Unable to detect the content" (Figma 2185:16489), or why: empty page, blurry photo. */
+    private fun showScanFailed(@androidx.annotation.StringRes title: Int = R.string.scan_failed_title, @androidx.annotation.StringRes body: Int = R.string.scan_failed_body) {
+        val dialog = BottomSheetDialog(requireContext())
+        val sheet = SheetScanFailedBinding.inflate(layoutInflater)
+        dialog.setContentView(sheet.root)
+        (sheet.root.parent as? View)?.setBackgroundColor(Color.TRANSPARENT)
+        sheet.failedTitle.setText(title)
+        sheet.failedBody.setText(body)
         sheet.retakePhoto.setOnClickListener { dialog.dismiss() }
         sheet.needHelp.paintFlags = sheet.needHelp.paintFlags or Paint.UNDERLINE_TEXT_FLAG
         sheet.needHelp.setOnClickListener {
@@ -342,12 +463,28 @@ class ScanFragment : Fragment() {
         val sheet = SheetScanHelpBinding.inflate(layoutInflater)
         dialog.setContentView(sheet.root)
         (sheet.root.parent as? View)?.setBackgroundColor(Color.TRANSPARENT)
+        val density = resources.displayMetrics.density
         resources.getStringArray(R.array.scan_tips).forEachIndexed { i, tip ->
             val row = ItemScanTipBinding.inflate(layoutInflater, sheet.tips, false)
             row.number.text = (i + 1).toString()
             row.text.text = tip
+            val image = HELP_IMAGES.getOrNull(i)
+            row.image.isVisible = image != null
+            if (image != null) row.image.setImageResource(image)
+            if (i >= 2) {
+                // Good / bad pair: the export includes the ✓ / ✗ badges, 8 dp above and 9 dp to the
+                // right of the photos (Figma 2218:9885), and the 1 dp outside strokes.
+                row.image.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                    topMargin = (4 * density).toInt()
+                    marginStart = (-1 * density).toInt()
+                    marginEnd = (-9 * density).toInt()
+                }
+            }
             sheet.tips.addView(row.root)
         }
+        // Open fully: the tips are longer than the default half-height sheet.
+        dialog.behavior.skipCollapsed = true
+        dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
         dialog.show()
     }
 
@@ -365,5 +502,25 @@ class ScanFragment : Fragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    private companion object {
+        /** Example photos per help tip (Figma 2218:9871, 9878, 9885, 9899, 9913), 3x WebP. */
+        val HELP_IMAGES = listOf(
+            R.drawable.img_help_tip1,
+            R.drawable.img_help_tip2,
+            R.drawable.img_help_tip3,
+            R.drawable.img_help_tip4,
+            R.drawable.img_help_tip5,
+        )
+        /** Scan frame layout in dp (Figma "Scan & Solve" camera frames, minus the 48 dp status bar). */
+        const val FRAME_TOP = 201f
+        const val FRAME_HEIGHT = 348f
+        const val FRAME_MIN_HEIGHT = 220f
+        const val FRAME_TO_CONTROLS = 14f
+        const val PILL_HEIGHT = 37f
+        const val PILL_TO_FRAME = 24f
+        /** Below the header with the PRO button (64 dp) */
+        const val PILL_MIN_TOP = 72f
     }
 }

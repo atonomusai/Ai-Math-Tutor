@@ -44,6 +44,47 @@ export async function take(env: Env, key: string, limit: number): Promise<number
   return row?.count ?? null;
 }
 
+/**
+ * The keys a user's daily allowance is counted on. PRO is bought on the account, so PRO users are
+ * counted on their uid only. Free users are counted on their uid AND their phone: reinstalling
+ * the app (new uid) or sending a made-up phone id (same uid) does not give new free questions.
+ */
+export function allowanceKeys(prefix: string, userId: string, deviceId: string | null, pro: boolean): string[] {
+  const keys = [`${prefix}${userId}`];
+  if (deviceId && !pro) keys.push(`${prefix}dev:${deviceId}`);
+  return keys;
+}
+
+/** Highest count of today among [keys]. */
+export async function usedAny(env: Env, keys: string[]): Promise<number> {
+  let max = 0;
+  for (const k of keys) max = Math.max(max, await used(env, k));
+  return max;
+}
+
+/**
+ * Takes one unit on every key. If any key is already at [limit], the units taken are given back
+ * and null is returned. Otherwise returns the highest new count.
+ */
+export async function takeAll(env: Env, keys: string[], limit: number): Promise<number | null> {
+  const taken: string[] = [];
+  let max = 0;
+  for (const k of keys) {
+    const n = await take(env, k, limit);
+    if (n === null) {
+      await giveBackAll(env, taken);
+      return null;
+    }
+    taken.push(k);
+    max = Math.max(max, n);
+  }
+  return max;
+}
+
+export async function giveBackAll(env: Env, keys: string[]): Promise<void> {
+  for (const k of keys) await giveBack(env, k);
+}
+
 /** Gives the unit back when no answer could be produced. */
 export async function giveBack(env: Env, key: string): Promise<void> {
   await env.DB.prepare(

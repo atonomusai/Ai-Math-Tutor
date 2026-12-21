@@ -50,9 +50,12 @@
                 android:src="@drawable/ic_settings" />
         </FrameLayout>
 
+        <!-- Filters scroll sideways; the fade shows there are more -->
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:fadingEdgeLength="32dp"
+            android:requiresFadingEdge="horizontal"
             android:scrollbars="none">
 
             <LinearLayout
@@ -60,7 +63,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:paddingHorizontal="16dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="32dp"
                 android:paddingVertical="12dp" />
         </HorizontalScrollView>
 

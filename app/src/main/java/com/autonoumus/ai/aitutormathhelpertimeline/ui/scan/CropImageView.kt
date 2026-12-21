@@ -50,7 +50,7 @@ class CropImageView @JvmOverloads constructor(
     }
     private val handle = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        strokeWidth = 4 * density
+        strokeWidth = 6 * density
         strokeCap = Paint.Cap.ROUND
         color = ContextCompat.getColor(context, R.color.text_selected)
     }
@@ -97,7 +97,10 @@ class CropImageView @JvmOverloads constructor(
         val h = bmp.height * scale
         imageRect.set((width - w) / 2f, (height - h) / 2f, (width + w) / 2f, (height + h) / 2f)
         if (resetCrop) {
+            // Start a little inside the photo so the corner handles are clearly visible and
+            // read as "drag me" (at the photo's edge they blended into it).
             crop.set(imageRect)
+            crop.inset(imageRect.width() * START_INSET, imageRect.height() * START_INSET)
         }
     }
 
@@ -113,14 +116,19 @@ class CropImageView @JvmOverloads constructor(
         val half = frame.strokeWidth / 2f
         canvas.drawRoundRect(crop.left + half, crop.top + half, crop.right - half, crop.bottom - half, radius, radius, frame)
 
-        // Corner handles
-        val l = 18 * density
+        // Corner handles: long, thick L-marks with a dark outline so they show on any photo
+        val l = 28 * density
         val edge = handle.strokeWidth / 2f
         val (x0, y0, x1, y1) = listOf(crop.left + edge, crop.top + edge, crop.right - edge, crop.bottom - edge)
         canvas.drawLine(x0, y0 + l, x0, y0, handle); canvas.drawLine(x0, y0, x0 + l, y0, handle)
         canvas.drawLine(x1 - l, y0, x1, y0, handle); canvas.drawLine(x1, y0, x1, y0 + l, handle)
         canvas.drawLine(x0, y1 - l, x0, y1, handle); canvas.drawLine(x0, y1, x0 + l, y1, handle)
         canvas.drawLine(x1 - l, y1, x1, y1, handle); canvas.drawLine(x1, y1, x1, y1 - l, handle)
+    }
+
+    private companion object {
+        /** The frame starts 6% inside each edge of the photo. */
+        const val START_INSET = 0.06f
     }
 
     @SuppressLint("ClickableViewAccessibility")

@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Bottom bar pill -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="rectangle">
-    <solid android:color="@color/transparent_bg_2" />
-    <stroke
-        android:width="1dp"
-        android:color="@color/stroke_2" />
-    <corners android:radius="100dp" />
-</shape>
+<!-- Bottom bar pill (Figma "File Manager UI Navigatios" 296x68): Figma Glass effect, white 10% (see GlassDrawable) -->
+<drawable xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    class="com.autonoumus.ai.aitutormathhelpertimeline.ui.common.GlassDrawable"
+    app:glassCornerRadius="100dp" />

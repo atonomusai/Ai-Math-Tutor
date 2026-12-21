@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- GlassDrawable (ui/common/GlassDrawable.kt): Figma "Glass" effect surfaces -->
+    <declare-styleable name="GlassDrawable">
+        <!-- Corner radius; larger than half the height gives a pill -->
+        <attr name="glassCornerRadius" format="dimension" />
+        <attr name="glassShape" format="enum">
+            <enum name="rectangle" value="0" />
+            <enum name="oval" value="1" />
+        </attr>
+        <!-- Fill at the top; the bottom is a little lighter, like Figma's render -->
+        <attr name="glassFill" format="color" />
+    </declare-styleable>
+</resources>

@@ -14,6 +14,17 @@ let jwksUrl: string | undefined;
 
 export class AuthError extends Error {}
 
+/**
+ * The phone's own id, sent by the app as "X-Device-Id": a SHA-256 hash (64 hex characters) of
+ * Android's ANDROID_ID, which stays the same after the app is deleted and installed again or its
+ * data is cleared. A new install gets a new Firebase uid, so the free daily count is kept per
+ * phone as well as per uid. Returns null when the header is missing or malformed (old app versions).
+ */
+export function deviceIdFromRequest(req: Request): string | null {
+  const id = (req.headers.get("X-Device-Id") ?? "").trim().toLowerCase();
+  return /^[0-9a-f]{64}$/.test(id) ? id : null;
+}
+
 export async function userIdFromRequest(req: Request, env: Env): Promise<string> {
   if (env.AUTH_DISABLED === "true") {
     // Local testing only.

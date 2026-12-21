@@ -1,5 +1,7 @@
 package com.autonoumus.ai.aitutormathhelpertimeline.ui.chat
 
+import androidx.annotation.ArrayRes
+import androidx.annotation.StringRes
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.UiText
 
 /** One row in the chat list. */
@@ -11,8 +13,11 @@ sealed interface ChatItem {
         override val key = "welcome"
     }
 
-    /** A tappable suggested question (Santa AI): item [index] of R.array.santa_suggestions. */
-    data class Suggestion(val index: Int) : ChatItem {
+    /**
+     * A tappable suggested question under the greeting: item [index] of the string array [list]
+     * (R.array.santa_suggestions for Santa AI, R.array.tutor_suggestions for AI Tutor).
+     */
+    data class Suggestion(@ArrayRes val list: Int, val index: Int) : ChatItem {
         override val key = "s$index"
     }
 
@@ -42,6 +47,10 @@ sealed interface ChatItem {
         val feedback: Int = 0,
         val isLast: Boolean = false,
         val error: Boolean = false,
+        /** Shown under the loading lines until the first words arrive ("Searching the web…"). 0 = none. */
+        @StringRes val status: Int = 0,
+        /** Interactive Trivia: the finished answer is drawn as a tappable quiz. */
+        val quiz: Boolean = false,
     ) : ChatItem {
         override val key = "a$id"
     }

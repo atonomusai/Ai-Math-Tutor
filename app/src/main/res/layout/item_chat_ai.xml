@@ -52,6 +52,7 @@
                 android:visibility="gone">
 
                 <ImageView
+                    android:id="@+id/wave"
                     android:layout_width="72dp"
                     android:layout_height="18dp"
                     android:importantForAccessibility="no"
@@ -90,6 +91,52 @@
             android:textIsSelectable="true"
             android:textSize="16sp"
             tools:text="It seems you've shared an image…" />
+
+        <!-- While the answer hasn't started: shimmering lines (like ChatGPT) instead of "Thinking…" -->
+        <com.autonoumus.ai.aitutormathhelpertimeline.ui.common.ShimmerLinesView
+            android:id="@+id/shimmer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:contentDescription="@string/chat_thinking"
+            android:visibility="gone" />
+
+        <!-- What is happening while the answer hasn't started (Searching the web…, Reading your image…) -->
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/dm_sans"
+            android:textColor="@color/text_sub"
+            android:textSize="14sp"
+            android:visibility="gone"
+            tools:text="Searching the web…" />
+
+        <!-- On a failed answer (busy, timed out, cut off) -->
+        <TextView
+            android:id="@+id/retry"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_chip_outline"
+            android:fontFamily="@font/dm_sans_medium"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:minWidth="120dp"
+            android:paddingHorizontal="16dp"
+            android:text="@string/try_again"
+            android:textColor="@color/text_title"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+        <!-- Interactive Trivia: one card per question with tappable options (filled in code) -->
+        <LinearLayout
+            android:id="@+id/quiz"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone" />
     </LinearLayout>
 
     <LinearLayout

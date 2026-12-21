@@ -22,11 +22,12 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 /** Figma dialogs and bottom sheets shared by several screens. */
 object Sheets {
 
-    /** "Are you sure?" dialog with one red action (e.g. Delete chat). */
+    /** Confirm dialog with a red action (e.g. Delete chat) and Cancel. [title] names the action. */
     fun confirm(
         context: Context,
         @StringRes body: Int,
         @StringRes action: Int,
+        @StringRes title: Int = R.string.dialog_sure,
         onCancel: () -> Unit = {},
         onConfirm: () -> Unit,
     ) {
@@ -34,9 +35,12 @@ object Sheets {
         val dialog = Dialog(context)
         dialog.setContentView(b.root)
         dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        b.title.setText(title)
         b.body.setText(body)
         b.action.setText(action)
         b.close.setOnClickListener { dialog.cancel() }
+        b.cancel.setOnClickListener { dialog.cancel() }
+        Links.widenTouch(b.close)
         b.action.setOnClickListener {
             dialog.dismiss()
             onConfirm()
@@ -55,11 +59,15 @@ object Sheets {
         dialog.setContentView(b.root)
         dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         b.title.setText(R.string.limit_title)
-        val time = resetAt?.let { localTime(context, it) }
+        val time = resetAt?.let { timeLeft(context, it) }
         b.body.text = if (time != null) context.getString(R.string.limit_body_time, time) else context.getString(R.string.limit_body)
         b.action.setText(R.string.limit_get_pro)
-        b.action.setTextColor(context.getColor(R.color.text_title))
+        // White button (bg_cta_primary): black label, like every other primary button in the app.
+        b.action.setTextColor(context.getColor(R.color.black))
         b.close.setOnClickListener { dialog.dismiss() }
+        b.cancel.setText(R.string.review_later)
+        b.cancel.setOnClickListener { dialog.dismiss() }
+        Links.widenTouch(b.close)
         b.action.setOnClickListener {
             dialog.dismiss()
             onGetPro()
@@ -67,12 +75,15 @@ object Sheets {
         dialog.show()
     }
 
-    /** "2026-11-23T00:00:00Z" -> "5:00 AM" in the phone's time zone; null if it can't be read. */
-    private fun localTime(context: Context, iso: String): String? = runCatching {
+    /** "2026-11-23T00:00:00Z" -> "7 h 20 min" from now (no time zone to work out); null if it can't be read. */
+    private fun timeLeft(context: Context, iso: String): String? = runCatching {
         val date = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", java.util.Locale.US)
             .apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }
             .parse(iso.take(19)) ?: return null
-        android.text.format.DateFormat.getTimeFormat(context).format(date)
+        val minutes = ((date.time - System.currentTimeMillis()) / 60_000L).coerceAtLeast(1L)
+        val h = (minutes / 60).toInt()
+        val m = (minutes % 60).toInt()
+        if (h > 0) context.getString(R.string.time_hours_minutes, h, m) else context.getString(R.string.time_minutes, m)
     }.getOrNull()
 
     /** "Loading... Please wait" (Figma 2192:14046). Call dismiss() when done. */
@@ -89,7 +100,8 @@ object Sheets {
         val b = SheetResultBinding.inflate(LayoutInflater.from(context))
         dialog.setContentView(b.root)
         (b.root.parent as? View)?.setBackgroundColor(Color.TRANSPARENT)
-        b.image.setImageResource(if (pro) R.drawable.img_owl_happy else R.drawable.img_owl_sad)
+        // Neutral owl for "no subscription found": a normal result, not a failure.
+        b.image.setImageResource(if (pro) R.drawable.img_owl_happy else R.drawable.img_owl_confused)
         b.title.setText(if (pro) R.string.restore_pro else R.string.restore_none)
         b.ok.setOnClickListener { dialog.dismiss() }
         dialog.setOnDismissListener { onOk() }

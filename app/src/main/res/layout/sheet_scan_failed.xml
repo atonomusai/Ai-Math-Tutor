@@ -25,17 +25,21 @@
         android:paddingHorizontal="8dp"
         android:paddingVertical="32dp">
 
+        <!-- Confused owl with "?" (Figma image 757, 2327:4857): 94 x 80 -->
         <ImageView
-            android:layout_width="93dp"
-            android:layout_height="81dp"
+            android:layout_width="94dp"
+            android:layout_height="80dp"
             android:importantForAccessibility="no"
-            android:src="@drawable/img_owl_sad" />
+            android:scaleType="fitCenter"
+            android:src="@drawable/img_owl_confused" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:fontFamily="@font/dm_sans"
+            android:id="@+id/failedTitle"
+            android:gravity="center"
             android:text="@string/scan_failed_title"
             android:textColor="@color/text_title"
             android:textSize="20sp"
@@ -47,8 +51,9 @@
             android:layout_marginTop="8dp"
             android:fontFamily="@font/dm_sans"
             android:gravity="center"
+            android:id="@+id/failedBody"
             android:text="@string/scan_failed_body"
-            android:textColor="@color/text_transparent"
+            android:textColor="@color/text_sub"
             android:textSize="16sp" />
     </LinearLayout>
 
@@ -71,6 +76,8 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:fontFamily="@font/dm_sans"
+        android:minHeight="48dp"
+        android:gravity="center"
         android:padding="8dp"
         android:text="@string/scan_need_help"
         android:textColor="@color/text_title"

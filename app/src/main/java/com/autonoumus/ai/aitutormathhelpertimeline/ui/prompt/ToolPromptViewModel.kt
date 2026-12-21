@@ -3,56 +3,49 @@ package com.autonoumus.ai.aitutormathhelpertimeline.ui.prompt
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.autonoumus.ai.aitutormathhelpertimeline.data.local.files.DocumentReader
+import com.autonoumus.ai.aitutormathhelpertimeline.data.local.files.book.BookLibrary
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.PendingInput
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 
 /** The document chosen on the File Upload sheet. */
 data class AttachedFileState(
     val name: String? = null,
+    /** Whole text of a small document, or a reference to a book indexed on the phone. */
     val text: String? = null,
     val reading: Boolean = false,
     val unreadable: Boolean = false,
+    val noSpace: Boolean = false,
+    val pagesRead: Int = 0,
+    val totalPages: Int = 0,
 ) {
     val ready: Boolean get() = text != null && !reading
 }
 
+/**
+ * File Upload sheet. Documents of any size (books up to 25,000 pages) are read page by page by
+ * [BookLibrary] in the app's scope, so reading continues if the sheet is closed and reopened.
+ */
 @HiltViewModel
 class ToolPromptViewModel @Inject constructor(
-    private val documents: DocumentReader,
+    private val library: BookLibrary,
     private val pending: PendingInput,
 ) : ViewModel() {
 
-    private val _file = MutableStateFlow(AttachedFileState())
-    val file: StateFlow<AttachedFileState> = _file.asStateFlow()
+    val file: StateFlow<AttachedFileState> = library.state
+        .map { AttachedFileState(it.name, it.result, it.reading, it.unreadable, it.noSpace, it.pagesRead, it.totalPages) }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, AttachedFileState())
 
-    private var readJob: Job? = null
+    fun readFile(uri: Uri) = library.start(uri)
 
-    fun readFile(uri: Uri) {
-        readJob?.cancel()
-        _file.value = AttachedFileState(reading = true)
-        readJob = viewModelScope.launch {
-            val name = documents.displayName(uri)
-            _file.update { it.copy(name = name) }
-            val text = documents.read(uri)
-            _file.value = if (text == null) AttachedFileState(unreadable = true) else AttachedFileState(name = name, text = text)
-        }
-    }
+    fun removeFile() = library.clear()
 
-    fun removeFile() {
-        readJob?.cancel()
-        _file.value = AttachedFileState()
-    }
-
-    /** Hands the document's text to the chat screen. */
+    /** Hands the document (text or book reference) to the chat screen. */
     fun prepareChat() {
-        pending.put(fileText = _file.value.text)
+        pending.put(fileText = library.take().result)
     }
 }

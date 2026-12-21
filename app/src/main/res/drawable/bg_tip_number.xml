@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Help tip number (Figma 2218:9882): 32 dp circle, Information/500 #3B82F6 -> Information/300 #93C5FD -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="oval">
-    <solid android:color="#FF3B6FE0" />
+    <gradient
+        android:angle="270"
+        android:endColor="#FF93C5FD"
+        android:startColor="#FF3B82F6" />
 </shape>

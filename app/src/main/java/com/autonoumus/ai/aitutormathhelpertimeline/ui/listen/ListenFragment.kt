@@ -61,7 +61,9 @@ class ListenFragment : Fragment() {
         binding.input.filters = arrayOf(InputFilter.LengthFilter(MAX))
         binding.addFromPhoto.isVisible = false
         binding.generate.setText(R.string.listen_play)
-        binding.input.doAfterTextChanged { updateButton() }
+        binding.input.doAfterTextChanged { if (!speaking) updateButton() }
+        binding.clear.setOnClickListener { stop(); binding.input.text = null }
+        com.autonoumus.ai.aitutormathhelpertimeline.ui.common.Links.widenTouch(binding.clear)
         binding.generate.setOnClickListener { if (speaking) stop() else speak() }
         renderParams()
         updateButton()
@@ -70,7 +72,14 @@ class ListenFragment : Fragment() {
             if (status != TextToSpeech.SUCCESS) return@TextToSpeech
             tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
                 override fun onStart(id: String?) = setSpeaking(true)
-                override fun onDone(id: String?) = setSpeaking(false)
+                // Done when the last part finishes (long text is read in several parts).
+                override fun onDone(id: String?) { if (id == lastPartId || id == SAMPLE_ID) setSpeaking(false) }
+                /** The word being read: highlighted in the text, and how far along it is. */
+                override fun onRangeStart(id: String?, start: Int, end: Int, frame: Int) {
+                    val part = id?.removePrefix("listen_")?.toIntOrNull() ?: return
+                    val offset = partStarts.getOrNull(part) ?: return
+                    activity?.runOnUiThread { highlight(offset + start, offset + end) }
+                }
                 @Deprecated("Deprecated in Java")
                 override fun onError(id: String?) = setSpeaking(false)
             })
@@ -80,7 +89,7 @@ class ListenFragment : Fragment() {
     private fun renderParams() {
         binding.params.removeAllViews()
         addParam(getString(R.string.listen_language), language, ToolConfigs.LANGUAGES, searchable = true) { language = it }
-        addParam(getString(R.string.listen_speed), speed, speeds, searchable = false) { speed = it }
+        addParam(getString(R.string.listen_speed), speed, speeds, searchable = false) { speed = it; if (!speaking) previewSpeed(it) }
     }
 
     private fun addParam(label: String, value: String, options: List<String>, searchable: Boolean, onPick: (String) -> Unit) {
@@ -96,15 +105,35 @@ class ListenFragment : Fragment() {
         binding.params.addView(row.root)
     }
 
+    /** Where each spoken part starts in the text, and the id of the last part. */
+    private var partStarts: List<Int> = emptyList()
+    private var lastPartId: String? = null
+    private val wordHighlight by lazy { android.text.style.BackgroundColorSpan(0x66AB58F4) }
+
+    private fun highlight(start: Int, end: Int) {
+        val text = _binding?.input?.text ?: return
+        if (start < 0 || end > text.length || start >= end) return
+        text.removeSpan(wordHighlight)
+        text.setSpan(wordHighlight, start, end, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        binding.counter.text = getString(R.string.listen_progress, end * 100 / text.length.coerceAtLeast(1))
+    }
+
     private fun speak() {
         val engine = tts ?: return
-        val text = binding.input.text?.toString()?.trim().orEmpty()
-        if (text.isEmpty()) return
+        val text = binding.input.text?.toString().orEmpty()
+        if (text.isBlank()) return
+        // The keyboard would cover half the screen while listening.
+        androidx.core.view.WindowCompat.getInsetsController(requireActivity().window, binding.input)
+            .hide(androidx.core.view.WindowInsetsCompat.Type.ime())
+        binding.input.clearFocus()
         val locale = Locale.forLanguageTag(languageTags[language] ?: "en")
         engine.language = locale
         Voices.apply(engine, viewModel.voiceId.value, speed.removeSuffix("x").toFloatOrNull() ?: 1f, locale)
         // Long text is split into chunks the engine accepts.
-        text.chunked(TextToSpeech.getMaxSpeechInputLength() - 1).forEachIndexed { i, part ->
+        val parts = text.chunked(TextToSpeech.getMaxSpeechInputLength() - 1)
+        partStarts = parts.runningFold(0) { at, part -> at + part.length }.dropLast(1)
+        lastPartId = "listen_${parts.lastIndex}"
+        parts.forEachIndexed { i, part ->
             engine.speak(part, if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, "listen_$i")
         }
     }
@@ -114,16 +143,30 @@ class ListenFragment : Fragment() {
         setSpeaking(false)
     }
 
+    /** A short sample at the chosen speed, so the student hears the difference before listening. */
+    private fun previewSpeed(value: String) {
+        val engine = tts ?: return
+        val locale = Locale.forLanguageTag(languageTags[language] ?: "en")
+        engine.language = locale
+        Voices.apply(engine, viewModel.voiceId.value, value.removeSuffix("x").toFloatOrNull() ?: 1f, locale)
+        engine.speak(getString(R.string.listen_speed_sample), TextToSpeech.QUEUE_FLUSH, null, SAMPLE_ID)
+    }
+
     private fun setSpeaking(value: Boolean) {
         activity?.runOnUiThread {
             speaking = value
             _binding?.generate?.setText(if (value) R.string.listen_stop else R.string.listen_play)
+            if (!value) {
+                _binding?.input?.text?.removeSpan(wordHighlight)
+                if (_binding != null) updateButton()
+            }
         }
     }
 
     private fun updateButton() {
         val counterText = getString(R.string.form_counter, binding.input.text?.length ?: 0, MAX)
         binding.counter.text = counterText
+        binding.clear.isVisible = !binding.input.text.isNullOrEmpty()
         val enabled = binding.input.text?.isNotBlank() == true
         binding.generate.isEnabled = enabled
         binding.generate.setBackgroundResource(if (enabled) R.drawable.bg_cta_primary else R.drawable.bg_cta_disabled)
@@ -138,6 +181,8 @@ class ListenFragment : Fragment() {
     }
 
     private companion object {
+        /** Read on the phone (no AI cost), so the same 5000 for everyone. */
         const val MAX = 5000
+        const val SAMPLE_ID = "speed_sample"
     }
 }

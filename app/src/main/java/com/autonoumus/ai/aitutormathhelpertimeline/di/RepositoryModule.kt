@@ -12,6 +12,8 @@ import com.autonoumus.ai.aitutormathhelpertimeline.domain.repository.Conversatio
 import com.autonoumus.ai.aitutormathhelpertimeline.domain.repository.FeedbackRepository
 import com.autonoumus.ai.aitutormathhelpertimeline.domain.repository.TextRecognitionRepository
 import com.autonoumus.ai.aitutormathhelpertimeline.domain.repository.UserPreferencesRepository
+import com.autonoumus.ai.aitutormathhelpertimeline.data.repository.DocumentContextRepositoryImpl
+import com.autonoumus.ai.aitutormathhelpertimeline.domain.repository.DocumentContextRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -27,4 +29,5 @@ abstract class RepositoryModule {
     @Binds abstract fun bindFeedbackRepository(impl: FeedbackRepositoryImpl): FeedbackRepository
     @Binds abstract fun bindTextRecognitionRepository(impl: TextRecognitionRepositoryImpl): TextRecognitionRepository
     @Binds abstract fun bindAccountRepository(impl: AccountRepositoryImpl): AccountRepository
+    @Binds abstract fun bindDocumentContextRepository(impl: DocumentContextRepositoryImpl): DocumentContextRepository
 }

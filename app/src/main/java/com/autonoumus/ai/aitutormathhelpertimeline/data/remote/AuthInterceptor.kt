@@ -5,18 +5,16 @@ import okhttp3.Response
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** Adds the sign-in token to every backend request. */
+/** Adds the sign-in token and this phone's id (see [DeviceIdProvider]) to every backend request. */
 @Singleton
 class AuthInterceptor @Inject constructor(
     private val tokens: AuthTokenProvider,
+    private val device: DeviceIdProvider,
 ) : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
         val token = runCatching { tokens.currentToken() }.getOrNull()
-        val request = if (token.isNullOrBlank()) {
-            chain.request()
-        } else {
-            chain.request().newBuilder().header("Authorization", "Bearer $token").build()
-        }
-        return chain.proceed(request)
+        val builder = chain.request().newBuilder().header("X-Device-Id", device.id)
+        if (!token.isNullOrBlank()) builder.header("Authorization", "Bearer $token")
+        return chain.proceed(builder.build())
     }
 }

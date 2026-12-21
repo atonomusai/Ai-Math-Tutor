@@ -11,10 +11,13 @@ interface UserPreferencesRepository {
     val tutorTipDismissed: Flow<Boolean>
     /** True once the "Thanks for using" review sheet has been shown. */
     val reviewAsked: Flow<Boolean>
+    /** Runtime permissions the system dialog has been shown for at least once (to spot "denied for good"). */
+    val askedPermissions: Flow<Set<String>>
 
     suspend fun setOnboardingDone(done: Boolean)
     suspend fun setAppLanguage(code: String)
     suspend fun setDefaultVoice(voice: String)
     suspend fun setTutorTipDismissed()
     suspend fun setReviewAsked()
+    suspend fun markPermissionAsked(permission: String)
 }

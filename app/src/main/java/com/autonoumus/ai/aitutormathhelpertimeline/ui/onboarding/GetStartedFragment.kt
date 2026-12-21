@@ -1,7 +1,5 @@
 package com.autonoumus.ai.aitutormathhelpertimeline.ui.onboarding
 
-import android.Manifest
-import android.content.pm.PackageManager
 import android.graphics.RenderEffect
 import android.graphics.Shader
 import android.os.Build
@@ -9,19 +7,20 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.autonoumus.ai.aitutormathhelpertimeline.R
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.FragmentGetStartedBinding
+import com.autonoumus.ai.aitutormathhelpertimeline.domain.repository.UserPreferencesRepository
+import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.PermissionGate
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.setLegalLine
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 /**
- * Get Started (Figma 2126:9516). On Android 13+ the button first shows the system
- * "Allow notifications?" dialog over this screen, blurred like Figma 2126:9683, then
- * opens onboarding whatever the answer.
+ * Get Started (Figma 2126:9516). On Android 13+ the button first shows our
+ * "Allow notifications?" dialog (Figma 2126:9705) over this screen, blurred like Figma 2126:9683;
+ * Allow opens the system dialog. Onboarding opens whatever the answer.
  */
 @AndroidEntryPoint
 class GetStartedFragment : Fragment() {
@@ -29,10 +28,9 @@ class GetStartedFragment : Fragment() {
     private var _binding: FragmentGetStartedBinding? = null
     private val binding get() = _binding!!
 
-    private val askNotifications = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
-        setBlur(false)
-        openOnboarding()
-    }
+    @Inject lateinit var preferences: UserPreferencesRepository
+
+    private val notifications = PermissionGate(this, PermissionGate.Kind.NOTIFICATIONS) { preferences }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentGetStartedBinding.inflate(inflater, container, false)
@@ -43,15 +41,16 @@ class GetStartedFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         binding.legal.setLegalLine()
         binding.getStartedButton.setOnClickListener {
-            val needsAsk = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-                ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.POST_NOTIFICATIONS) !=
-                PackageManager.PERMISSION_GRANTED
-            if (needsAsk) {
-                setBlur(true)
-                askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
-            } else {
+            if (notifications.isGranted()) {
+                openOnboarding()
+                return@setOnClickListener
+            }
+            setBlur(true)
+            val done = {
+                setBlur(false)
                 openOnboarding()
             }
+            notifications.request(onDenied = done, onGranted = done)
         }
     }
 

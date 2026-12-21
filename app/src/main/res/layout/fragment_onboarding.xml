@@ -76,23 +76,29 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/progress" />
 
-    <!-- Illustration (309 x 494) with its frames cross-fading -->
+    <!-- Illustration (Figma x 32..380, y 152..646 = 348 x 494, so cards that stick out of the phone
+         are not cut). Keeps its ratio: 348 dp wide on 412 dp phones, shrinks on narrow or short
+         screens and never overlaps the title. Images are 3x in drawable-xxhdpi, so lower-density
+         phones decode a smaller bitmap. -->
     <ImageView
         android:id="@+id/illustration"
-        android:layout_width="309dp"
+        android:layout_width="0dp"
         android:layout_height="0dp"
+        android:layout_marginHorizontal="32dp"
         android:layout_marginTop="49.5dp"
         android:layout_marginBottom="56dp"
+        android:adjustViewBounds="true"
         android:importantForAccessibility="no"
-        android:scaleType="fitStart"
+        android:scaleType="fitCenter"
         android:src="@drawable/img_onb_1a"
-        android:translationX="-5.5dp"
         app:layout_constraintBottom_toTopOf="@id/title"
+        app:layout_constraintDimensionRatio="348:494"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHeight_max="494dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/skip"
-        app:layout_constraintVertical_bias="0" />
+        app:layout_constraintVertical_bias="0"
+        app:layout_constraintWidth_max="348dp" />
 
     <TextView
         android:id="@+id/title"

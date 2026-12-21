@@ -23,6 +23,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.autonoumus.ai.aitutormathhelpertimeline.R
+import com.autonoumus.ai.aitutormathhelpertimeline.domain.repository.UserPreferencesRepository
+import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.Links
+import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.PermissionGate
 import com.autonoumus.ai.aitutormathhelpertimeline.data.local.files.DocumentReader
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.DialogCropPhotoBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.FragmentToolFormBinding
@@ -35,6 +38,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import dagger.hilt.android.AndroidEntryPoint
 import java.io.File
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * Form for Learning Assistant, Content Generator, Language, Essay Helper, Summarizer and
@@ -59,12 +63,35 @@ class ToolFormFragment : Fragment() {
     private var cropBinding: DialogCropPhotoBinding? = null
 
     private val pickFile = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) readFile(uri)
+        if (uri != null) {
+            // Code Enhancer takes code or text files only (a CV or a PDF is not code).
+            if (config.code && !isCodeFile(uri)) {
+                Toast.makeText(requireContext(), R.string.form_code_files_only, Toast.LENGTH_LONG).show()
+            } else {
+                readFile(uri)
+            }
+        }
     }
+
+    private fun isCodeFile(uri: Uri): Boolean {
+        val name = runCatching {
+            requireContext().contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)
+                ?.use { c -> if (c.moveToFirst()) c.getString(0) else null }
+        }.getOrNull().orEmpty()
+        return name.substringAfterLast('.', "").lowercase() in ToolConfigs.CODE_EXTENSIONS
+    }
+
+    /** Characters allowed in the box: 1500 free, 5000 PRO. */
+    private var maxChars = ToolConfig.FREE_CHARS
 
     private val pickPhoto = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) viewModel.photoChosen(uri)
     }
+    @Inject lateinit var preferences: UserPreferencesRepository
+
+    /** Figma camera permission dialog (2221:12402) before the system camera opens. */
+    private val camera = PermissionGate(this, PermissionGate.Kind.CAMERA) { preferences }
+
     private val takePhoto = registerForActivityResult(ActivityResultContracts.TakePicture()) { saved ->
         if (saved) photoUri?.let { viewModel.photoChosen(it) }
     }
@@ -83,12 +110,32 @@ class ToolFormFragment : Fragment() {
 
         binding.title.text = feature.title
         binding.back.setOnClickListener { findNavController().navigateUp() }
-        binding.input.filters = arrayOf(InputFilter.LengthFilter(config.maxChars))
+        maxChars = config.freeChars
+        binding.input.filters = arrayOf(InputFilter.LengthFilter(maxChars))
         binding.input.doAfterTextChanged { updateCounter() }
         binding.clear.setOnClickListener { binding.input.text = null }
-        binding.addFile.setOnClickListener { pickFile.launch(DocumentReader.PICKER_TYPES) }
+        Links.widenTouch(binding.clear)
+        if (config.code) {
+            // Code: monospace, no auto-correct or capitals, indentation kept.
+            binding.input.typeface = android.graphics.Typeface.MONOSPACE
+            binding.input.inputType = android.text.InputType.TYPE_CLASS_TEXT or
+                android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE or android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            binding.input.setHorizontallyScrolling(false)
+        }
+        // One attach control (PO): the + in the text box offers photo or document. The file row
+        // below only shows the attached document (name, reading progress, remove).
+        binding.removeFile.setOnClickListener { viewModel.removeFile() }
         binding.addFromPhoto.setOnClickListener { choosePhotoSource() }
         binding.generate.setOnClickListener { generate(feature) }
+        // Clear space between Generate and the keyboard (PO): 16dp normally, more while typing.
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(binding.generate) { v, insets ->
+            val typing = insets.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime())
+            val margin = (resources.displayMetrics.density * if (typing) 24 else 16).toInt()
+            (v.layoutParams as? ViewGroup.MarginLayoutParams)?.let { lp ->
+                if (lp.bottomMargin != margin) { lp.bottomMargin = margin; v.layoutParams = lp }
+            }
+            insets
+        }
 
         buildChips()
         selectChip(chipIndex)
@@ -99,6 +146,14 @@ class ToolFormFragment : Fragment() {
                 launch { viewModel.events.collect { onEvent(it) } }
                 launch { viewModel.cropPhoto.collect { showCrop(it) } }
                 launch { viewModel.recognizing.collect { binding.addFromPhoto.isEnabled = !it } }
+                launch { viewModel.file.collect { renderFile(it) } }
+                launch {
+                    viewModel.pro.collect { pro ->
+                        maxChars = if (pro) config.proChars else config.freeChars
+                        binding.input.filters = arrayOf(InputFilter.LengthFilter(maxChars))
+                        updateCounter()
+                    }
+                }
             }
         }
     }
@@ -125,7 +180,21 @@ class ToolFormFragment : Fragment() {
         }
         binding.inputLabel.setText(chip.inputLabel)
         binding.input.setHint(chip.hint)
-        binding.addFile.isVisible = chip.allowFile
+        binding.modeHelper.isVisible = chip.helper != 0
+        if (chip.helper != 0) binding.modeHelper.setText(chip.helper)
+        // Bring the selected tab fully into view, so its name is never cut ("Continue w…").
+        binding.chips.getChildAt(index)?.let { tab ->
+            binding.chipScroll.post {
+                val scroll = binding.chipScroll
+                val left = tab.left - scroll.paddingLeft - (16 * resources.displayMetrics.density).toInt()
+                val right = tab.right - scroll.width + (40 * resources.displayMetrics.density).toInt()
+                when {
+                    scroll.scrollX > left -> scroll.smoothScrollTo(left.coerceAtLeast(0), 0)
+                    scroll.scrollX < right -> scroll.smoothScrollTo(right, 0)
+                }
+            }
+        }
+        renderFile(viewModel.file.value)
         openParam = null
         renderParams()
     }
@@ -136,7 +205,9 @@ class ToolFormFragment : Fragment() {
         binding.paramsCard.isVisible = chip.params.isNotEmpty()
         binding.params.removeAllViews()
         chip.params.forEach { param ->
-            val value = chosen.getOrPut(param.key) { param.options.first() }
+            // Language lists start with the phone's language.
+            val options = if (param.searchable) deviceLanguageFirst(param.options) else param.options
+            val value = chosen.getOrPut(param.key) { options.first() }
             val row = ItemFormParamBinding.inflate(layoutInflater, binding.params, false)
             val open = openParam == param.key
             row.label.text = param.label
@@ -155,14 +226,14 @@ class ToolFormFragment : Fragment() {
                 }
                 // Long lists (languages) show the first few; Search opens the full list.
                 val shown = if (param.searchable) {
-                    (param.options.take(LANGUAGE_CHIPS) + value).distinct()
+                    (options.take(LANGUAGE_CHIPS) + value).distinct()
                 } else {
-                    (param.options + value).distinct()
+                    (options + value).distinct()
                 }
                 shown.forEach { option -> row.options.addView(optionChip(option, option == value) { pick(option) }) }
                 when {
                     param.searchable -> row.options.addView(optionChip(getString(R.string.form_search), false, search = true) {
-                        OptionsSheet.show(requireContext(), param.label, param.options, value, true, param.allowOther) { pick(it) }
+                        OptionsSheet.show(requireContext(), param.label, options, value, true, param.allowOther) { pick(it) }
                     })
                     param.allowOther -> row.options.addView(optionChip(getString(R.string.form_other), false) {
                         OptionsSheet.askOther(requireContext(), param.label) { pick(it) }
@@ -176,17 +247,51 @@ class ToolFormFragment : Fragment() {
     private fun optionChip(text: String, selected: Boolean, search: Boolean = false, onClick: () -> Unit): View {
         val b = ItemParamOptionBinding.inflate(layoutInflater, null, false)
         b.text.text = text
-        b.text.setTextColor(requireContext().getColor(if (selected) R.color.text_selected else R.color.text_transparent))
+        // Unselected chips at readable contrast (white 70%), selected in brand purple.
+        b.text.setTextColor(requireContext().getColor(if (selected) R.color.text_selected else R.color.text_option))
         b.root.setBackgroundResource(if (selected) R.drawable.bg_param_option_selected else R.drawable.bg_param_option)
         b.icon.isVisible = search
         b.root.setOnClickListener { onClick() }
         return b.root
     }
 
-    /** Explain Concept: the document's text is added to the question box. */
-    private fun readFile(uri: Uri) {
-        binding.addFileText.setText(R.string.form_reading_file)
-        viewModel.readFile(uri)
+    private fun readFile(uri: Uri) = viewModel.readFile(uri)
+
+    /** "Interactive Trivia · Beginner", "Translate · Spanish": shown on the student's first message. */
+    private fun modeLabel(chip: FormChip, options: Map<String, String>): String {
+        val main = chip.params.firstOrNull()?.let { options[it.key] }
+        return if (main.isNullOrBlank()) chip.label else "${chip.label} · $main"
+    }
+
+    /** The attached file: name, pages read while reading, remove button; errors shown once. */
+    private fun renderFile(file: com.autonoumus.ai.aitutormathhelpertimeline.ui.prompt.AttachedFileState) {
+        val b = _binding ?: return
+        when {
+            file.noSpace -> {
+                Toast.makeText(requireContext(), R.string.prompt_file_no_space, Toast.LENGTH_LONG).show()
+                viewModel.removeFile()
+                return
+            }
+            file.unreadable -> {
+                Toast.makeText(requireContext(), R.string.prompt_file_unreadable, Toast.LENGTH_SHORT).show()
+                viewModel.removeFile()
+                return
+            }
+        }
+        fileName = file.name
+        b.addFileText.text = when {
+            file.reading && file.totalPages > 0 ->
+                getString(R.string.prompt_file_reading_pages, file.name.orEmpty(), "%,d".format(file.pagesRead), "%,d".format(file.totalPages))
+            file.reading && file.pagesRead > 0 ->
+                getString(R.string.prompt_file_reading_parts, file.name.orEmpty(), "%,d".format(file.pagesRead))
+            file.reading -> file.name ?: getString(R.string.form_reading_file)
+            file.name != null -> file.name
+            else -> getString(R.string.prompt_add_file)
+        }
+        b.fileProgress.isVisible = file.reading
+        b.removeFile.isVisible = file.reading || file.name != null
+        b.addFile.isVisible = config.chips[chipIndex].allowFile && (file.reading || file.name != null)
+        updateCounter()
     }
 
     private fun onEvent(event: ToolFormEvent) {
@@ -201,25 +306,41 @@ class ToolFormFragment : Fragment() {
                 b.addFileText.text = fileName ?: getString(R.string.prompt_add_file)
                 Toast.makeText(requireContext(), R.string.prompt_file_unreadable, Toast.LENGTH_SHORT).show()
             }
-            is ToolFormEvent.PhotoText -> append(event.text, separator = "\n")
+            is ToolFormEvent.PhotoText -> {
+                append(event.text, separator = "\n")
+                // A screenshot of an app reads as junk ("6:37 Essay Topic: Write here…"): ask to check it.
+                if (event.noisy) Toast.makeText(requireContext(), R.string.form_check_scanned_text, Toast.LENGTH_LONG).show()
+            }
             ToolFormEvent.NoTextFound -> Toast.makeText(requireContext(), R.string.form_no_text_found, Toast.LENGTH_SHORT).show()
+            ToolFormEvent.AdultContent -> Toast.makeText(requireContext(), R.string.adult_content_blocked, Toast.LENGTH_LONG).show()
         }
     }
 
     private fun append(text: String, separator: String) {
         val current = binding.input.text?.toString().orEmpty()
-        binding.input.setText((if (current.isBlank()) text else "$current$separator$text").take(config.maxChars))
+        binding.input.setText((if (current.isBlank()) text else "$current$separator$text").take(maxChars))
         binding.input.setSelection(binding.input.text?.length ?: 0)
     }
 
     private fun updateCounter() {
         val length = binding.input.text?.length ?: 0
-        binding.counter.text = getString(R.string.form_counter, length, config.maxChars)
+        // Free users see what PRO allows: "0/1500 · PRO 5000".
+        binding.counter.text = if (maxChars < config.proChars) {
+            getString(R.string.form_counter_free, length, maxChars, config.proChars)
+        } else {
+            getString(R.string.form_counter, length, maxChars)
+        }
         binding.clear.isVisible = length > 0
-        val enabled = binding.input.text?.isNotBlank() == true
+        // A question, or an attached file that has finished reading (the box is optional then).
+        val file = viewModel.file.value
+        val typed = binding.input.text?.toString()?.trim().orEmpty()
+        val enabled = !file.reading && (typed.length >= MIN_CHARS || file.ready)
         binding.generate.isEnabled = enabled
         binding.generate.setBackgroundResource(if (enabled) R.drawable.bg_cta_primary else R.drawable.bg_cta_disabled)
         binding.generate.setTextColor(requireContext().getColor(if (enabled) R.color.black else R.color.cta_disabled_text))
+        // Says why Generate is off, so the disabled button doesn't look broken.
+        binding.generateHint.isVisible = !enabled && !file.reading
+        binding.generateHint.setText(if (typed.isEmpty()) needHint() else R.string.form_need_more)
     }
 
     /** "Scan photo" sheet (Figma 2148:12236): camera or photo library. */
@@ -230,16 +351,28 @@ class ToolFormFragment : Fragment() {
         (sheet.root.parent as? View)?.setBackgroundColor(Color.TRANSPARENT)
         sheet.takePhoto.setOnClickListener {
             dialog.dismiss()
-            val file = File(requireContext().cacheDir, "form_photo_${System.currentTimeMillis()}.jpg")
-            val uri = FileProvider.getUriForFile(requireContext(), "${requireContext().packageName}.files", file)
-            photoUri = uri
-            takePhoto.launch(uri)
+            // The app declares CAMERA, so the system camera can only be opened once it is allowed.
+            camera.request { openCamera() }
         }
         sheet.photoLibrary.setOnClickListener {
             dialog.dismiss()
             pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         }
+        sheet.chooseFile.isVisible = config.chips[chipIndex].allowFile
+        sheet.chooseFile.setOnClickListener {
+            dialog.dismiss()
+            // One file per question: a new pick replaces the old one.
+            if (!viewModel.file.value.reading) pickFile.launch(DocumentReader.PICKER_TYPES)
+        }
         dialog.show()
+    }
+
+
+    private fun openCamera() {
+        val file = File(requireContext().cacheDir, "form_photo_${System.currentTimeMillis()}.jpg")
+        val uri = FileProvider.getUriForFile(requireContext(), "${requireContext().packageName}.files", file)
+        photoUri = uri
+        takePhoto.launch(uri)
     }
 
     /**
@@ -270,23 +403,50 @@ class ToolFormFragment : Fragment() {
 
     private fun generate(feature: Feature) {
         val text = binding.input.text?.toString()?.trim().orEmpty()
-        if (text.isEmpty()) return
+        val file = viewModel.file.value
+        if (text.length < MIN_CHARS && !file.ready) return
         val chip = config.chips[chipIndex]
         val options = values[chipIndex].orEmpty()
+        val attachedName = file.name.takeIf { file.ready }
         viewModel.prepareChat(options)
         findNavController().navigate(
             R.id.chatFragment,
             bundleOf(
                 "featureId" to feature.id,
                 "subtask" to chip.subtask,
-                "prompt" to text,
+                // Only a file: the chosen option works on the whole document (e.g. Book Summarizer).
+                // Only a file: the message says what is done with it ("Text Summarizer: attached file").
+                "prompt" to text.ifEmpty { getString(R.string.form_use_file_mode, chip.label) },
+                "documentOnly" to text.isEmpty(),
+                "modeLabel" to modeLabel(chip, options),
+                "fileName" to attachedName,
                 "targetLanguage" to options[ToolFormViewModel.TARGET_LANGUAGE],
             ),
         )
+        // Coming back from the answer shows an empty form (PO); the file was already handed over
+        // to the chat. Cleared now, before the form's view state is saved for the back stack.
+        binding.input.text = null
+    }
+
+    /** "Type a question to continue", "Type a topic to continue", "Paste your code to continue"... */
+    private fun needHint(): Int = when (config.chips[chipIndex].inputLabel) {
+        R.string.form_topic -> R.string.form_need_topic
+        R.string.form_code -> R.string.form_need_code
+        R.string.form_concept -> R.string.form_need_concept
+        R.string.form_text, R.string.form_book -> R.string.form_need_text
+        else -> R.string.form_need_question
+    }
+
+    /** The phone's language first in language lists ("Español" users see Spanish first). */
+    private fun deviceLanguageFirst(options: List<String>): List<String> {
+        val english = java.util.Locale.getDefault().getDisplayLanguage(java.util.Locale.ENGLISH)
+        return if (english in options) listOf(english) + (options - english) else options
     }
 
     private companion object {
         const val LANGUAGE_CHIPS = 7
+        /** Shorter input (e.g. "It") gives a useless answer and uses up a question. */
+        const val MIN_CHARS = 3
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

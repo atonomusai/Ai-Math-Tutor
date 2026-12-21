@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Form for the six AI tools (Figma "Learning Assistant", "Content Generator", ...):
-     back + title, sub-task chips, input card with counter, Advance Parameters, Generate. -->
+     back + title, sub-task chips, input card with counter, Advanced Parameters, Generate. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -36,26 +36,49 @@
             tools:text="Learning Assistant" />
     </FrameLayout>
 
+    <!-- Tabs fade at the edges so a cut-off tab reads as "scroll for more" (PO). -->
     <HorizontalScrollView
+        android:id="@+id/chipScroll"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:fadingEdgeLength="40dp"
+        android:requiresFadingEdge="horizontal"
         android:scrollbars="none">
 
+        <!-- End padding so the last tab can scroll fully into view -->
         <LinearLayout
             android:id="@+id/chips"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:paddingHorizontal="16dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="40dp"
             android:paddingVertical="12dp" />
     </HorizontalScrollView>
 
+    <!-- What the selected mode does (Code Enhancer modes, Book Summarizer files) -->
+    <TextView
+        android:id="@+id/modeHelper"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/dm_sans"
+        android:paddingHorizontal="16dp"
+        android:textColor="@color/text_sub"
+        android:textSize="13sp"
+        android:visibility="gone"
+        tools:text="Explains what the code does, part by part" />
+
+    <!-- Scrolls when the keyboard is open, so Advanced Parameters stays reachable; the fade at
+         the bottom shows there is more below. -->
     <ScrollView
+        android:id="@+id/formScroll"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:clipToPadding="false"
-        android:paddingBottom="16dp">
+        android:fadingEdgeLength="24dp"
+        android:paddingBottom="16dp"
+        android:requiresFadingEdge="vertical">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -87,26 +110,30 @@
                         android:textSize="20sp"
                         tools:text="@string/form_question" />
 
-                    <!-- Clears the text (Figma 2160:4937) -->
+                    <!-- Clears the text (Figma 2160:4937): 24dp circle, 36dp touch area -->
                     <ImageButton
                         android:id="@+id/clear"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
                         android:layout_gravity="end|center_vertical"
-                        android:background="@drawable/bg_circle_soft"
+                        android:layout_marginVertical="-6dp"
+                        android:layout_marginEnd="-6dp"
+                        android:background="@drawable/bg_circle_soft_inset6"
                         android:contentDescription="@string/cd_clear"
-                        android:padding="6dp"
+                        android:padding="12dp"
                         android:scaleType="fitCenter"
                         android:src="@drawable/ic_close_white"
                         android:visibility="gone" />
                 </FrameLayout>
 
+                <!-- Grows with the text and shrinks back when it is cleared (wrap_content, no weight:
+                     a weighted box in this scrolling card kept its largest size). minHeight keeps
+                     the empty card at the Figma size. -->
                 <EditText
                     android:id="@+id/input"
                     android:layout_width="match_parent"
-                    android:layout_height="0dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:layout_weight="1"
                     android:background="@null"
                     android:fontFamily="@font/dm_sans"
                     android:gravity="top|start"
@@ -115,7 +142,7 @@
                     android:minHeight="80dp"
                     android:padding="0dp"
                     android:textColor="@color/text_title"
-                    android:textColorHint="@color/text_transparent"
+                    android:textColorHint="@color/text_sub"
                     android:textSize="14sp"
                     tools:hint="@string/form_hint_ask" />
 
@@ -131,7 +158,7 @@
                         android:layout_width="36dp"
                         android:layout_height="36dp"
                         android:background="@drawable/bg_circle_soft"
-                        android:contentDescription="@string/cd_add_text_from_photo"
+                        android:contentDescription="@string/cd_attach"
                         android:foreground="?attr/selectableItemBackgroundBorderless"
                         android:src="@drawable/ic_add_18" />
 
@@ -158,7 +185,6 @@
                 android:layout_height="64dp"
                 android:layout_marginTop="12dp"
                 android:background="@drawable/bg_cta_disabled"
-                android:foreground="?attr/selectableItemBackground"
                 android:gravity="center"
                 android:orientation="horizontal"
                 android:visibility="gone">
@@ -181,9 +207,29 @@
                     android:text="@string/prompt_add_file"
                     android:textColor="@color/text_title"
                     android:textSize="20sp" />
+
+                <ProgressBar
+                    android:id="@+id/fileProgress"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginStart="8dp"
+                    android:indeterminateTint="@color/text_selected"
+                    android:visibility="gone" />
+
+                <ImageButton
+                    android:id="@+id/removeFile"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_marginStart="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_remove_file"
+                    android:padding="4dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_close_white"
+                    android:visibility="gone" />
             </LinearLayout>
 
-            <!-- Advance Parameters -->
+            <!-- Advanced Parameters -->
             <LinearLayout
                 android:id="@+id/paramsCard"
                 android:layout_width="match_parent"
@@ -211,6 +257,19 @@
             </LinearLayout>
         </LinearLayout>
     </ScrollView>
+
+    <!-- Why Generate is off ("Type a topic to continue") -->
+    <TextView
+        android:id="@+id/generateHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:fontFamily="@font/dm_sans"
+        android:gravity="center"
+        android:textColor="@color/text_sub"
+        android:textSize="13sp"
+        android:visibility="gone"
+        tools:text="Type a topic to continue" />
 
     <!-- Generate (Figma CTA 348 x 64, radius 20; disabled until there is text) -->
     <TextView

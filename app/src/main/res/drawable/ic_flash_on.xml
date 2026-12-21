@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Torch on: the bolt of ic_flash_auto (Figma), without the "A" -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M13 2L7.10142 10.4265C6.63748 11.0893 7.11163 12 7.92066 12H15.9194C16.7579 12 17.2241 12.9699 16.7002 13.6247L10 22"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round" />
+</vector>

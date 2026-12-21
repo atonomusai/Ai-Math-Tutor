@@ -54,7 +54,9 @@ object ChoiceSheets {
         context = context,
         title = context.getString(R.string.settings_change_language),
         button = R.string.settings_done,
-        options = AppLanguages.ALL.map { Option(it.code, it.name, it.flag) },
+        // Own names ("Español (Spanish)"), the phone's language first.
+        options = AppLanguages.ALL.sortedByDescending { it.code == java.util.Locale.getDefault().language }
+            .map { Option(it.code, AppLanguages.nativeLabel(it.name), it.flag) },
         selected = AppLanguages.ALL.firstOrNull { it.code == current }?.code ?: "en",
         imageDp = 36,
         showWave = false,
@@ -74,7 +76,7 @@ object ChoiceSheets {
             context = context,
             title = title,
             button = R.string.settings_done,
-            options = options.map { Option(it, it, flags[it] ?: 0) },
+            options = AppLanguages.deviceFirst(options).map { Option(it, AppLanguages.nativeLabel(it), flags[it] ?: 0) },
             selected = selected ?: options.first(),
             imageDp = 36,
             showWave = false,

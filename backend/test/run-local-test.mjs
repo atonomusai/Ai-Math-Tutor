@@ -85,10 +85,12 @@ for (let i = 0; ; i++) {
 }
 
 /** Calls /v1/chat and collects the SSE events. */
-async function chat(tok, body) {
+async function chat(tok, body, device) {
+  const headers = { "content-type": "application/json", authorization: `Bearer ${tok}` };
+  if (device) headers["x-device-id"] = device;
   const res = await fetch(`${BASE}/v1/chat`, {
     method: "POST",
-    headers: { "content-type": "application/json", authorization: `Bearer ${tok}` },
+    headers,
     body: JSON.stringify(body),
   });
   if (!res.headers.get("content-type")?.includes("event-stream")) return { status: res.status, json: await res.json() };
@@ -152,6 +154,35 @@ try {
   const fileSent = seen.filter((s) => s.path.includes("gemini-ok")).at(-1).body.contents[0].parts.at(-1).text;
   check("file_upload puts the file text first", fileSent.includes("Photosynthesis makes sugar.") && r.last?.type === "done");
 
+  // Policy pages for the app's links and the Play listing
+  for (const path of ["/privacy", "/terms", "/guidelines"]) {
+    const page = await fetch(`${BASE}${path}`);
+    const html = await page.text();
+    check(`${path} page served`, page.status === 200 && (page.headers.get("content-type") ?? "").includes("text/html") && html.includes("AI Tutor"));
+  }
+
+  const nora = await token("nora");
+  const searchCount = seen.filter((x) => x.path === "/search").length;
+  r = await chat(nora, { feature: "browsing_chat", messages: ask("modify it"), fileText: "SECRET CV TEXT phone 0300" });
+  const query = seen.filter((x) => x.path === "/search").at(-1)?.body?.query;
+  check("browsing with a file searches the question, not the document", seen.filter((x) => x.path === "/search").length === searchCount + 1 && query === "modify it", query);
+  const withDoc = seen.filter((s) => s.path.includes("gemini-ok")).at(-1).body.contents.at(-1).parts.at(-1).text;
+  check("browsing with a file gives the document to the AI", withDoc.includes("SECRET CV TEXT") && withDoc.includes("modify it"));
+
+  r = await chat(nora, { feature: "learning_assistant", subtask: "trivia", messages: ask("water cycle") });
+  const triviaSys = seen.filter((s) => s.path.includes("gemini-ok")).at(-1).body.systemInstruction.parts[0].text;
+  check("trivia asks for the tappable quiz format", triviaSys.includes("Q1.") && triviaSys.includes("✓"));
+  check("math rule: plain Unicode, no LaTeX", triviaSys.includes("never LaTeX") && !triviaSys.includes("Write all math in LaTeX"));
+
+  r = await chat(nora, { feature: "language", subtask: "grammar", messages: ask("he go school"), options: { text_language: "Spanish" }, appLanguage: "Urdu" });
+  const gSys = seen.filter((s) => s.path.includes("gemini-ok")).at(-1).body.systemInstruction.parts[0].text;
+  check("grammar check never translates, no app-language reply rule", gSys.includes("Never translate") && gSys.includes("text language: Spanish") && !gSys.includes("Reply in Urdu"));
+
+  const otto = await token("otto");
+  r = await chat(otto, { feature: "ai_tutor", messages: ask("SHORTREPLY please") });
+  const ottoCfg = await (await fetch(`${BASE}/v1/config`, { headers: { authorization: `Bearer ${otto}` } })).json();
+  check("cut-off reply -> error, question not counted", r.last?.type === "error" && r.last.code === "empty" && ottoCfg.usedToday === 0, JSON.stringify({ last: r.last, used: ottoCfg.usedToday }));
+
   r = await chat(bob, { feature: "content_generator", subtask: "poem", messages: ask("rain"), options: { tone: "happy" }, appLanguage: "Urdu" });
   const sys = seen.filter((s) => s.path.includes("gemini-ok")).at(-1).body.systemInstruction.parts[0].text;
   check("sub-task, options and app language in prompt", sys.includes("Write a poem") && sys.includes("tone: happy") && sys.includes("Reply in Urdu"));
@@ -177,6 +208,55 @@ try {
   check("daily limit: 5 answers then 429", statuses.slice(0, 5).every((s) => s === 200) && statuses[5] === 429, statuses.join(","));
   r = await chat(erin, { feature: "summarizer", messages: ask("again") });
   check("limit response has reset time", r.json?.error === "limit_reached" && typeof r.json.resetAt === "string");
+
+  // Same phone, app deleted and installed again (new Firebase uid): no new free questions.
+  const PHONE = "a".repeat(64);
+  const cfgOf = async (tok, device) =>
+    (await fetch(`${BASE}/v1/config`, { headers: { authorization: `Bearer ${tok}`, ...(device ? { "x-device-id": device } : {}) } })).json();
+  const henry = await token("henry");
+  for (let i = 0; i < 5; i++) await chat(henry, { feature: "ai_tutor", messages: ask("q" + i) }, PHONE);
+  const henry2 = await token("henry-after-reinstall");
+  r = await chat(henry2, { feature: "ai_tutor", messages: ask("one more") }, PHONE);
+  check("reinstall on the same phone -> still 429", r.status === 429 && r.json?.error === "limit_reached", JSON.stringify(r.json));
+  const h2cfg = await cfgOf(henry2, PHONE);
+  check("config shows the limit on app open after reinstall", h2cfg.usedToday === 5 && h2cfg.limitReached === true, JSON.stringify(h2cfg).slice(0, 120));
+  r = await chat(henry, { feature: "ai_tutor", messages: ask("fake phone id") }, "b".repeat(64));
+  check("same uid with a made-up phone id -> still 429", r.status === 429);
+  const ivy = await token("ivy");
+  r = await chat(ivy, { feature: "ai_tutor", messages: ask("hello") }, "c".repeat(64));
+  check("another phone is not affected", r.status === 200 && r.last?.type === "done");
+  check("bad phone id header is ignored", (await cfgOf(ivy, "not-a-hash")).usedToday === 1);
+
+  // Adult content is refused in every feature and still counts.
+  const jack = await token("jack");
+  r = await chat(jack, { feature: "scan_general", messages: ask("ADULT photo"), image: IMG }, "d".repeat(64));
+  check("adult photo -> adult_content message", r.last?.type === "error" && r.last.code === "adult_content" && r.last.message.includes("adult content is not allowed"), JSON.stringify(r.last));
+  r = await chat(jack, { feature: "ai_tutor", messages: ask("ADULT question") }, "d".repeat(64));
+  check("adult text -> adult_content message", r.last?.code === "adult_content");
+  await new Promise((res) => setTimeout(res, 300));
+  check("blocked questions still count", (await cfgOf(jack, "d".repeat(64))).usedToday === 2);
+  const gemCall = seen.filter((x) => x.path.includes("streamGenerateContent")).at(-1);
+  check("Gemini gets strict safety settings", gemCall.body.safetySettings?.some((s) => s.category === "HARM_CATEGORY_SEXUALLY_EXPLICIT" && s.threshold === "BLOCK_LOW_AND_ABOVE"));
+  check("no-adult rule in every prompt", gemCall.body.systemInstruction.parts[0].text.includes("adult content is not allowed"));
+  const ocrAdult = await fetch(`${BASE}/v1/ocr`, {
+    method: "POST",
+    headers: { authorization: `Bearer ${jack}`, "content-type": "application/json" },
+    body: JSON.stringify({ image: { mimeType: "image/jpeg", data: Buffer.from("ADULT").toString("base64") } }),
+  });
+  check("adult photo in a form -> 422 adult_content", ocrAdult.status === 422 && (await ocrAdult.json()).error === "adult_content");
+
+  // Query rewriting for File Upload
+  const kw = await fetch(`${BASE}/v1/keywords`, {
+    method: "POST",
+    headers: { authorization: `Bearer ${alice}`, "content-type": "application/json" },
+    body: JSON.stringify({ question: "how do plants make food", context: "Biology.pdf - Chapter 3: Plants" }),
+  });
+  const kwJson = await kw.json();
+  check("keywords for a book question", kw.status === 200 && kwJson.keywords.includes("photosynthesis") && kwJson.keywords.length === 3, JSON.stringify(kwJson));
+  const kwSent = seen.filter((x) => x.path.includes(":generateContent")).at(-1);
+  check("keywords call: question and document context, JSON reply", kwSent.raw.includes("how do plants make food") && kwSent.raw.includes("Chapter 3: Plants") && kwSent.body.generationConfig.responseMimeType === "application/json");
+  const kwBad = await fetch(`${BASE}/v1/keywords`, { method: "POST", headers: { authorization: `Bearer ${alice}`, "content-type": "application/json" }, body: "{}" });
+  check("keywords without question -> 400", kwBad.status === 400);
 
   check("unknown feature -> 400", (await chat(alice, { feature: "nope", messages: ask("x") })).status === 400);
   check("listen_text via backend -> 400", (await chat(alice, { feature: "listen_text", messages: ask("x") })).status === 400);

@@ -147,7 +147,7 @@
                     android:layout_marginTop="16dp"
                     android:background="@drawable/bg_circle_soft"
                     android:contentDescription="@string/cd_flash"
-                    android:src="@drawable/ic_flash_auto" />
+                    android:src="@drawable/ic_flash_off" />
             </FrameLayout>
         </LinearLayout>
     </FrameLayout>
@@ -190,7 +190,7 @@
 
             <LinearLayout
                 android:id="@+id/homeCamera"
-                android:layout_width="51dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center_horizontal"
                 android:orientation="vertical">
@@ -220,7 +220,7 @@
 
             <LinearLayout
                 android:id="@+id/homeGallery"
-                android:layout_width="51dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center_horizontal"
                 android:orientation="vertical">
@@ -477,11 +477,13 @@
                 android:layout_height="match_parent"
                 android:contentDescription="@string/scan_crop_hint" />
 
-            <View
+            <!-- Figma 2086:9327: red line + glow, swept over the photo while scanning -->
+            <com.autonoumus.ai.aitutormathhelpertimeline.ui.scan.ScanLineView
                 android:id="@+id/scanLine"
                 android:layout_width="match_parent"
-                android:layout_height="24dp"
-                android:background="@drawable/bg_scan_line"
+                android:layout_height="80dp"
+                android:layout_marginHorizontal="7dp"
+                android:importantForAccessibility="no"
                 android:visibility="gone" />
         </FrameLayout>
 
@@ -524,11 +526,14 @@
 
             <ImageButton
                 android:id="@+id/confirm"
-                android:layout_width="68dp"
-                android:layout_height="68dp"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
                 android:background="@drawable/bg_confirm_circle"
                 android:contentDescription="@string/scan_confirm"
-                android:src="@drawable/ic_check_white" />
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:padding="16dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_tick_01" />
 
             <LinearLayout
                 android:id="@+id/rotate"

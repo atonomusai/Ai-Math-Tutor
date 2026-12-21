@@ -2,6 +2,7 @@ package com.autonoumus.ai.aitutormathhelpertimeline.data.local.files
 
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
+import com.autonoumus.ai.aitutormathhelpertimeline.data.local.files.book.BookRef
 import java.io.File
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -32,6 +33,10 @@ class ChatFiles @Inject constructor(
     }.getOrNull()
 
     fun deleteConversation(conversationId: Long) {
+        // A File Upload book is kept in its own index file (BookLibrary); remove it with the chat.
+        runCatching { documentText(conversationId).takeIf { it.exists() }?.readText() }.getOrNull()
+            ?.let { BookRef.idOf(it) }
+            ?.let { id -> File(File(documents, "books"), "$id.db").delete(); File(File(documents, "books"), "$id.db-journal").delete() }
         documentText(conversationId).delete()
         documentName(conversationId).delete()
         File(images, conversationId.toString()).deleteRecursively()

@@ -65,7 +65,11 @@ object OptionsSheet {
                 } else {
                     (LayoutInflater.from(context).inflate(R.layout.item_sheet_option, b.options, false) as TextView).apply {
                         text = option
-                        setTextColor(context.getColor(if (option == selected) R.color.text_selected else R.color.text_title))
+                        val on = option == selected
+                        setTextColor(context.getColor(if (on) R.color.text_selected else R.color.text_title))
+                        // Selected is shown by a radio mark too, not by colour alone.
+                        setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, if (on) R.drawable.ic_radio_on else R.drawable.ic_radio_off, 0)
+                        if (on) setBackgroundResource(R.drawable.bg_choice_selected)
                     }
                 }
                 row.setOnClickListener {

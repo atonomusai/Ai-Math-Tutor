@@ -8,9 +8,6 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import com.autonoumus.ai.aitutormathhelpertimeline.R
-import android.text.SpannableStringBuilder
-import android.text.Spanned
-import android.text.style.ForegroundColorSpan
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemChatAiBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemChatSuggestionBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemChatUserBubbleBinding
@@ -21,14 +18,18 @@ import java.io.File
 /** What the answer card buttons do. */
 interface ChatActions {
     fun onListen(item: ChatItem.Ai)
+    /** Pause button on the read-aloud player: pause or continue. */
+    fun onPauseResume(item: ChatItem.Ai)
     fun onForward(item: ChatItem.Ai)
     fun onCopy(item: ChatItem.Ai)
     fun onRegenerate(item: ChatItem.Ai)
     fun onFeedback(item: ChatItem.Ai, value: Int)
     fun onReport(item: ChatItem.Ai)
     fun onSuggestion(text: String)
-    /** Long press on an answer: Great!/Nah! and the actions menu. */
+    /** Long press on an answer: Helpful / Not helpful and the actions menu. */
     fun onLongPress(item: ChatItem.Ai)
+    /** Try again on a failed answer. */
+    fun onRetry(item: ChatItem.Ai)
 }
 
 class ChatAdapter(private val actions: ChatActions) :
@@ -43,15 +44,21 @@ class ChatAdapter(private val actions: ChatActions) :
 
     /** Key of the answer being read aloud; its card shows the small player. */
     var speakingKey: String? = null
-        set(value) {
-            if (field == value) return
-            val old = field
-            field = value
-            currentList.forEachIndexed { i, item -> if (item.key == old || item.key == value) notifyItemChanged(i) }
-        }
+        private set
 
-    /** Long answers start folded ("See more..."); keys of the ones the student opened. */
-    private val expanded = mutableSetOf<String>()
+    /** The player is paused: its button shows Play. */
+    private var speakingPaused = false
+
+    fun setPlayer(key: String?, paused: Boolean) {
+        if (speakingKey == key && speakingPaused == paused) return
+        val old = speakingKey
+        speakingKey = key
+        speakingPaused = paused
+        currentList.forEachIndexed { i, item -> if (item.key == old || item.key == key) notifyItemChanged(i) }
+    }
+
+    /** Interactive Trivia choices per answer: answer key -> (question index -> letter). */
+    private val quizPicks = mutableMapOf<String, MutableMap<Int, Char>>()
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         val inflater = LayoutInflater.from(parent.context)
@@ -68,7 +75,7 @@ class ChatAdapter(private val actions: ChatActions) :
         when (val item = getItem(position)) {
             is ChatItem.Welcome -> (holder as WelcomeHolder).b.apply {
                 text.text = item.text.resolve(root.context)
-                // Santa AI's greeting spans the width like its suggestions (Figma 2183:11841).
+                // AI Tutor's and Santa AI's greetings span the width like their suggestions (Figma 2183:11841).
                 val density = root.resources.displayMetrics.density
                 root.setPaddingRelative(root.paddingStart, root.paddingTop, ((if (item.fullWidth) 16 else 48) * density).toInt(), root.paddingBottom)
                 text.layoutParams = text.layoutParams.apply {
@@ -78,7 +85,7 @@ class ChatAdapter(private val actions: ChatActions) :
             is ChatItem.User -> if (holder is BubbleHolder) holder.bind(item) else (holder as UserHolder).bind(item)
             is ChatItem.Ai -> (holder as AiHolder).bind(item)
             is ChatItem.Suggestion -> (holder as SuggestionHolder).b.apply {
-                val suggestion = root.resources.getStringArray(R.array.santa_suggestions).getOrNull(item.index).orEmpty()
+                val suggestion = root.resources.getStringArray(item.list).getOrNull(item.index).orEmpty()
                 text.text = MarkdownLite.render(suggestion)
                 root.setOnClickListener { actions.onSuggestion(suggestion) }
                 text.setOnClickListener { actions.onSuggestion(suggestion) }
@@ -88,7 +95,7 @@ class ChatAdapter(private val actions: ChatActions) :
 
     class BubbleHolder(private val b: ItemChatUserBubbleBinding) : RecyclerView.ViewHolder(b.root) {
         fun bind(item: ChatItem.User) {
-            b.text.text = item.text
+            b.text.text = MarkdownLite.mathOnly(item.text)
             b.text.isVisible = item.text.isNotBlank()
             b.photo.isVisible = item.photoPath != null
             b.photo.clipToOutline = true
@@ -102,8 +109,8 @@ class ChatAdapter(private val actions: ChatActions) :
 
     class UserHolder(private val b: ItemChatUserBinding) : RecyclerView.ViewHolder(b.root) {
         fun bind(item: ChatItem.User) {
-            b.title.text = item.title.resolve(b.root.context)
-            b.text.text = item.text
+            b.title.text = MarkdownLite.mathOnly(item.title.resolve(b.root.context).toString())
+            b.text.text = MarkdownLite.mathOnly(item.text)
             b.text.isVisible = item.text.isNotBlank() && !item.questionAsTitle
             b.photo.isVisible = item.photoPath != null
             b.photo.clipToOutline = true
@@ -119,15 +126,37 @@ class ChatAdapter(private val actions: ChatActions) :
             val ctx = b.root.context
             b.title.text = item.title.resolve(ctx)
             val rendered = if (item.text.isNotEmpty()) MarkdownLite.render(item.text) else null
-            val foldable = rendered != null && !item.streaming && !item.error && rendered.length > FOLD_AT
-            b.text.text = when {
-                rendered == null -> if (item.streaming) ctx.getString(R.string.chat_thinking) else ""
-                !foldable -> rendered
-                item.key in expanded -> withLink(rendered, ctx.getString(R.string.chat_see_less), ctx)
-                else -> withLink(rendered.subSequence(0, foldPoint(rendered)), ctx.getString(R.string.chat_see_more), ctx)
+            // Waiting for the first words: shimmering lines and what is happening, instead of text.
+            val thinking = item.streaming && rendered == null
+            b.shimmer.isVisible = thinking
+            b.status.isVisible = thinking && item.status != 0
+            if (item.status != 0) b.status.setText(item.status)
+            b.text.isVisible = !thinking
+            // The whole answer is shown (no "See more…"): it is what the student came for.
+            b.text.text = rendered ?: ""
+            // Interactive Trivia: the questions become tappable cards once the answer is complete.
+            val quiz = if (item.quiz && !item.streaming && !item.error) QuizParser.parse(item.text) else null
+            b.quiz.isVisible = quiz != null
+            if (quiz != null) {
+                b.text.text = MarkdownLite.render(quiz.intro)
+                b.text.isVisible = quiz.intro.isNotBlank()
+                QuizView.bind(b.quiz, quiz, quizPicks[item.key].orEmpty()) { index, letter ->
+                    quizPicks.getOrPut(item.key) { mutableMapOf() }[index] = letter
+                    notifyItemChanged(bindingAdapterPosition)
+                }
             }
             // Long press opens the actions menu (copy is there), so the text itself is not selectable.
+            // (Set before the links: it resets the movement method.)
             b.text.setTextIsSelectable(false)
+            // Source links (Browsing Chat) open in the browser; long press still opens the menu.
+            if (!item.streaming && item.text.contains("http")) {
+                androidx.core.text.util.LinkifyCompat.addLinks(b.text, android.text.util.Linkify.WEB_URLS)
+                b.text.movementMethod = android.text.method.LinkMovementMethod.getInstance()
+            } else {
+                b.text.movementMethod = null
+            }
+            b.retry.isVisible = item.error && item.isLast
+            b.retry.setOnClickListener { actions.onRetry(item) }
             val longPress = android.view.View.OnLongClickListener {
                 if (!item.streaming && !item.error && item.text.isNotEmpty()) actions.onLongPress(item)
                 true
@@ -135,16 +164,13 @@ class ChatAdapter(private val actions: ChatActions) :
             b.root.setOnLongClickListener(longPress)
             b.text.setOnLongClickListener(longPress)
             b.player.isVisible = item.key == speakingKey
-            b.pause.setOnClickListener { actions.onListen(item) }
-            if (foldable) {
-                b.text.setOnClickListener {
-                    if (!expanded.remove(item.key)) expanded.add(item.key)
-                    notifyItemChanged(bindingAdapterPosition)
-                }
-            } else {
-                b.text.setOnClickListener(null)
-                b.text.isClickable = false
-            }
+            val paused = item.key == speakingKey && speakingPaused
+            b.pause.setImageResource(if (paused) R.drawable.ic_play else R.drawable.ic_pause)
+            b.pause.contentDescription = ctx.getString(if (paused) R.string.cd_play else R.string.cd_pause)
+            b.wave.alpha = if (paused) 0.4f else 1f
+            b.pause.setOnClickListener { actions.onPauseResume(item) }
+            b.text.setOnClickListener(null)
+            b.text.isClickable = false
             b.text.setTextColor(ctx.getColor(if (item.error) R.color.text_sub else R.color.text_title))
             b.listen.isVisible = !item.streaming && !item.error && item.text.isNotEmpty()
             b.actions.isVisible = !item.streaming && !item.error
@@ -162,23 +188,7 @@ class ChatAdapter(private val actions: ChatActions) :
         }
     }
 
-    /** Text + " See more..." in the selected colour (Figma). */
-    private fun withLink(text: CharSequence, link: String, ctx: android.content.Context): CharSequence =
-        SpannableStringBuilder(text).append(' ').apply {
-            val start = length
-            append(link)
-            setSpan(ForegroundColorSpan(ctx.getColor(R.color.text_selected)), start, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-        }
-
-    /** Folds at the end of a paragraph or sentence near [FOLD_AT] characters. */
-    private fun foldPoint(text: CharSequence): Int {
-        val window = text.subSequence(0, FOLD_AT).toString()
-        val end = maxOf(window.lastIndexOf("\n\n"), window.lastIndexOf(". ") + 1)
-        return if (end > FOLD_AT / 2) end else window.lastIndexOf(' ').coerceAtLeast(FOLD_AT / 2)
-    }
-
     private companion object {
-        const val FOLD_AT = 700
         const val TYPE_SUGGESTION = 3
         const val TYPE_BUBBLE = 4
         const val TYPE_WELCOME = 0

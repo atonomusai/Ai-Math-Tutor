@@ -71,7 +71,7 @@
             android:minHeight="80dp"
             android:padding="0dp"
             android:textColor="@color/text_title"
-            android:textColorHint="@color/text_transparent"
+            android:textColorHint="@color/text_sub"
             android:textCursorDrawable="@null"
             android:textSize="14sp"
             tools:hint="@string/prompt_browsing_hint" />

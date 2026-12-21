@@ -1,4 +1,5 @@
 import type { Candidate, ChatInput, Chunk } from "./types";
+import { isBlockedReason, SAFETY_SETTINGS } from "../safety";
 
 /** Google Gemini API (AI Studio key), streaming with ?alt=sse. */
 export function geminiCandidate(model: string, input: ChatInput, apiKey: string, baseUrl?: string): Candidate {
@@ -17,6 +18,7 @@ export function geminiCandidate(model: string, input: ChatInput, apiKey: string,
   const body = JSON.stringify({
     systemInstruction: { parts: [{ text: input.system }] },
     contents,
+    safetySettings: SAFETY_SETTINGS,
     generationConfig: { temperature: input.temperature, maxOutputTokens: input.maxOutputTokens },
   });
 
@@ -41,8 +43,10 @@ export function geminiCandidate(model: string, input: ChatInput, apiKey: string,
       const parts: any[] = cand?.content?.parts ?? [];
       // Skip "thought" parts; only the answer is shown.
       const text = parts.filter((p) => typeof p?.text === "string" && !p.thought).map((p) => p.text).join("");
-      const finish: string | undefined = cand?.finishReason;
+      const raw: string | undefined = cand?.finishReason;
+      // Any safety reason (sexual content, nudity in a photo, ...) is reported as "SAFETY".
       if (json?.promptFeedback?.blockReason) return { finish: "SAFETY" };
+      const finish = isBlockedReason(raw) ? "SAFETY" : raw;
       return { text: text || undefined, finish };
     },
   };

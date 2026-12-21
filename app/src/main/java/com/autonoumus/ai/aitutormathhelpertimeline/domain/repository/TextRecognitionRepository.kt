@@ -8,6 +8,8 @@ interface TextRecognitionRepository {
     /**
      * On the phone first; when that finds almost nothing (Urdu, Arabic, Chinese, handwriting...)
      * the backend reads it. Empty when no text was found.
+     * Throws [com.autonoumus.ai.aitutormathhelpertimeline.domain.model.AdultContentException]
+     * when the backend refuses the photo as adult content.
      */
     suspend fun readAnywhere(photoPath: String): String
 }

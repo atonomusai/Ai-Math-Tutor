@@ -53,8 +53,70 @@
             android:gravity="center"
             android:id="@+id/body"
             android:text="@string/review_body"
-            android:textColor="@color/text_transparent"
+            android:textColor="@color/text_sub"
             android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- Quick reasons after a thumbs-down (one tap sends it) -->
+    <LinearLayout
+        android:id="@+id/reasons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="vertical"
+        android:visibility="gone">
+        <TextView
+            android:id="@+id/reasonWrong"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_round_12"
+            android:fontFamily="@font/dm_sans"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:minHeight="48dp"
+            android:paddingHorizontal="16dp"
+            android:textColor="@color/text_title"
+            android:textSize="16sp" />
+        <TextView
+            android:id="@+id/reasonIrrelevant"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_round_12"
+            android:fontFamily="@font/dm_sans"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:minHeight="48dp"
+            android:paddingHorizontal="16dp"
+            android:textColor="@color/text_title"
+            android:textSize="16sp" />
+        <TextView
+            android:id="@+id/reasonIgnored"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_round_12"
+            android:fontFamily="@font/dm_sans"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:minHeight="48dp"
+            android:paddingHorizontal="16dp"
+            android:textColor="@color/text_title"
+            android:textSize="16sp" />
+        <TextView
+            android:id="@+id/reasonLong"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_round_12"
+            android:fontFamily="@font/dm_sans"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:minHeight="48dp"
+            android:paddingHorizontal="16dp"
+            android:textColor="@color/text_title"
+            android:textSize="16sp" />
     </LinearLayout>
 
     <TextView
@@ -76,6 +138,8 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:fontFamily="@font/dm_sans"
+        android:minHeight="48dp"
+        android:gravity="center"
         android:padding="8dp"
         android:text="@string/review_later"
         android:textColor="@color/text_title"

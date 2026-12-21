@@ -3,6 +3,7 @@ package com.autonoumus.ai.aitutormathhelpertimeline.ui
 import androidx.lifecycle.SavedStateHandle
 import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.FeedbackMessage
 import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.SendResult
+import com.autonoumus.ai.aitutormathhelpertimeline.testing.FakeAccount
 import com.autonoumus.ai.aitutormathhelpertimeline.testing.FakeFeedback
 import com.autonoumus.ai.aitutormathhelpertimeline.testing.FakePreferences
 import com.autonoumus.ai.aitutormathhelpertimeline.testing.MainDispatcherRule
@@ -51,7 +52,7 @@ class SmallViewModelsTest {
 
     @Test fun `tutor tip hides once closed`() = runTest(main.dispatcher) {
         val prefs = FakePreferences()
-        val vm = ToolsViewModel(prefs)
+        val vm = ToolsViewModel(prefs, FakeAccount())
         vm.tutorTipVisible.launchIn(backgroundScope)
         advanceUntilIdle()
         assertTrue(vm.tutorTipVisible.value)

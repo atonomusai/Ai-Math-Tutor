@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Round icon buttons (back, listen): white 10% -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="oval">
-    <solid android:color="@color/transparent_bg_2" />
-</shape>
+<!-- Round icon backgrounds (Figma "Icons With BG"): Figma Glass effect, white 10% (see GlassDrawable) -->
+<drawable xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    class="com.autonoumus.ai.aitutormathhelpertimeline.ui.common.GlassDrawable"
+    app:glassShape="oval" />

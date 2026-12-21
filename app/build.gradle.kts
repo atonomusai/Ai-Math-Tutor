@@ -65,6 +65,16 @@ android {
         // android.util.Log and similar return defaults in JVM unit tests instead of throwing.
         unitTests.isReturnDefaultValues = true
     }
+    androidResources {
+        // Only the languages the app is translated into; drops library translations we never show.
+        localeFilters += listOf("en", "es", "de", "fr", "it", "ru", "pt", "ja")
+    }
+    packaging {
+        resources {
+            // PdfBox brings BouncyCastle for encrypted PDFs; these post-quantum tables (~4 MB) are never used.
+            excludes += "org/bouncycastle/pqc/**"
+        }
+    }
     buildFeatures {
         viewBinding = true
         buildConfig = true
@@ -79,6 +89,8 @@ dependencies {
     // Core and views
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
+    // Chrome Custom Tabs for Privacy Policy / Terms (back to the app with Back)
+    implementation(libs.androidx.browser)
     implementation(libs.material)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.activity.ktx)
@@ -93,6 +105,8 @@ dependencies {
 
     // Hilt
     implementation(libs.hilt.android)
+    implementation(libs.navigation.fragment.ktx)
+    implementation(libs.navigation.ui.ktx)
     ksp(libs.hilt.compiler)
 
     // Local storage
@@ -116,9 +130,14 @@ dependencies {
     implementation(libs.androidx.camera.lifecycle)
     implementation(libs.androidx.camera.view)
     implementation(libs.mlkit.text.recognition)
+    implementation(libs.play.services.base)
+    // Reads the text stored in PDFs (whole books, fast) for File Upload.
+    implementation(libs.pdfbox.android)
 
     // Google Play subscriptions (PRO)
     implementation(libs.play.billing)
+    // Google Play in-app review card (after a liked answer)
+    implementation(libs.play.review)
 
     // Firebase: Anonymous Auth (backend sign-in), Remote Config, Crashlytics, Analytics
     implementation(platform(libs.firebase.bom))

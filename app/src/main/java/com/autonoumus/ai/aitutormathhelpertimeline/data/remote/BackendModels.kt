@@ -75,6 +75,7 @@ data class ConfigResponse(
     val pro: Boolean = false,
     val dailyLimit: Int = 0,
     val usedToday: Int = 0,
+    val limitReached: Boolean = false,
     val resetAt: String = "",
     val features: List<FeatureConfigDto> = emptyList(),
 )
@@ -116,3 +117,10 @@ data class OcrRequest(val image: ImageDto)
 
 @Serializable
 data class OcrResponse(val text: String = "")
+
+/** Body of POST /v1/keywords. [context]: document name and headings found on the phone. */
+@Serializable
+data class KeywordsRequest(val question: String, val context: String? = null)
+
+@Serializable
+data class KeywordsResponse(val keywords: List<String> = emptyList())

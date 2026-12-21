@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- File chip in the question card (Figma: transparent-bg-2, fully round) -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="rectangle">
-    <solid android:color="@color/transparent_bg_2" />
-    <corners android:radius="100dp" />
-</shape>
+<!-- File chip in the question card, fully round: Figma Glass effect, white 10% (see GlassDrawable) -->
+<drawable xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    class="com.autonoumus.ai.aitutormathhelpertimeline.ui.common.GlassDrawable"
+    app:glassCornerRadius="100dp" />

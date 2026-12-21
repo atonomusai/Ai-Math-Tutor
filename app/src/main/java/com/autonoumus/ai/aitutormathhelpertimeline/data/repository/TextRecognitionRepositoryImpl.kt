@@ -8,11 +8,13 @@ import com.autonoumus.ai.aitutormathhelpertimeline.data.remote.ImageDto
 import com.autonoumus.ai.aitutormathhelpertimeline.data.remote.OcrRequest
 import com.autonoumus.ai.aitutormathhelpertimeline.di.DefaultDispatcher
 import com.autonoumus.ai.aitutormathhelpertimeline.domain.repository.TextRecognitionRepository
-import com.google.android.gms.tasks.Tasks
+import com.autonoumus.ai.aitutormathhelpertimeline.data.local.files.OcrModel
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
+import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.AdultContentException
 import kotlinx.coroutines.CancellationException
+import retrofit2.HttpException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
@@ -24,6 +26,7 @@ import javax.inject.Singleton
  */
 @Singleton
 class TextRecognitionRepositoryImpl @Inject constructor(
+    @dagger.hilt.android.qualifiers.ApplicationContext private val context: android.content.Context,
     private val api: BackendApi,
     private val photos: PhotoStore,
     @DefaultDispatcher private val default: CoroutineDispatcher,
@@ -33,8 +36,13 @@ class TextRecognitionRepositoryImpl @Inject constructor(
 
     override suspend fun readOnPhone(photoPath: String): String? = withContext(default) {
         runCatching {
+            // Text scanner still downloading: don't make the student wait, read on the server instead.
+            if (!OcrModel.isReady(context)) {
+                OcrModel.prepare(context)
+                return@runCatching null
+            }
             val bitmap = BitmapFactory.decodeFile(photoPath) ?: return@runCatching null
-            Tasks.await(recognizer.process(InputImage.fromBitmap(bitmap, 0))).text.trim()
+            OcrModel.await { recognizer.process(InputImage.fromBitmap(bitmap, 0)) }.text.trim()
         }.onFailure { Log.w(TAG, "on-phone recognition failed", it) }.getOrNull()
     }
 
@@ -50,6 +58,10 @@ class TextRecognitionRepositoryImpl @Inject constructor(
             api.ocr(OcrRequest(ImageDto(JPEG, data))).text.trim()
         } catch (e: CancellationException) {
             throw e
+        } catch (e: HttpException) {
+            if (e.code() == 422) throw AdultContentException()
+            Log.w(TAG, "server recognition failed", e)
+            null
         } catch (e: Exception) {
             Log.w(TAG, "server recognition failed", e)
             null

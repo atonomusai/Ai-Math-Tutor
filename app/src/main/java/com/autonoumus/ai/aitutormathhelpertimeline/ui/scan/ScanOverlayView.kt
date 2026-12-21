@@ -31,11 +31,15 @@ class ScanOverlayView @JvmOverloads constructor(
     var frameTopDp = 201f
         set(value) { field = value; invalidate() }
 
+    /** Frame height in dp (Figma 348); only smaller on very short screens. */
+    var frameHeightDp = 348f
+        set(value) { field = value; invalidate() }
+
     val frame = RectF()
 
     override fun onDraw(canvas: Canvas) {
         val side = 16 * density
-        val height = 348 * density
+        val height = frameHeightDp * density
         frame.set(side, frameTopDp * density, width - side, frameTopDp * density + height)
         val r = 16 * density
         path.reset()

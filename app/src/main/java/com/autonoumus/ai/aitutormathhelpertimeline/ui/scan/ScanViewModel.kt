@@ -56,6 +56,12 @@ sealed interface ScanEvent {
     data class Review(val path: String, val photo: Bitmap) : ScanEvent
     /** "Unable to detect the content". */
     data object Failed : ScanEvent
+    /** Nothing to read on the photo (an empty page). */
+    data object NoText : ScanEvent
+    /** The photo is too blurry to read. */
+    data object Blurry : ScanEvent
+    /** Math mode, but the photo has words and no math: suggest General mode. [path] is the cut photo. */
+    data class NoMath(val path: String) : ScanEvent
     /** Readable: open the chat with this photo. */
     data class Open(val path: String) : ScanEvent
 }
@@ -120,16 +126,28 @@ class ScanViewModel @Inject constructor(
      * [trustEmpty] (General questions); Translate and Maths always go to the AI, which reads
      * any script and says when a photo is unreadable.
      */
-    fun scan(path: String, area: Rect?, trustEmpty: Boolean) {
+    fun scan(path: String, area: Rect?, trustEmpty: Boolean, math: Boolean = false) {
         scanJob?.cancel()
         scanJob = viewModelScope.launch {
             val started = SystemClock.elapsedRealtime()
             val photo = photos.load(path)
             val cropped = if (photo != null && area != null) photos.saveCrop(photo, area) else path
             val text = recognition.readOnPhone(cropped)
+            // No text found on the phone: is the photo empty or blurry? (A sharp photo in a script
+            // the phone can't read still goes to the AI.)
+            val quality = if (text.isNullOrBlank()) {
+                photos.load(cropped)?.let { bmp -> withContext(default) { runCatching { ImageQuality.of(bmp) }.getOrNull() } }
+            } else null
             // Let the scanning animation play at least once.
             delay((MIN_SCAN_MS - (SystemClock.elapsedRealtime() - started)).coerceAtLeast(0))
-            _events.send(if (trustEmpty && text != null && text.isBlank()) ScanEvent.Failed else ScanEvent.Open(cropped))
+            val event = when {
+                quality?.blank == true -> ScanEvent.NoText
+                quality?.blurry == true -> ScanEvent.Blurry
+                trustEmpty && text != null && text.isBlank() -> ScanEvent.Failed
+                math && text != null && looksLikeNoMath(text) -> ScanEvent.NoMath(cropped)
+                else -> ScanEvent.Open(cropped)
+            }
+            _events.send(event)
         }
     }
 
@@ -146,5 +164,13 @@ class ScanViewModel @Inject constructor(
     private companion object {
         const val TAG = "Scan"
         const val MIN_SCAN_MS = 1200L
+        private val MATH_SIGNS = Regex("""[0-9=+×÷√π∑∫^²³<>≤≥%]|\\frac""")
+        private val SPACES = Regex("""\s+""")
+
+        /** Plenty of words and not a single digit or math sign: notes, not a math problem. */
+        fun looksLikeNoMath(text: String): Boolean {
+            val words = text.split(SPACES).count { w -> w.count { it.isLetter() } >= 3 }
+            return words >= 12 && !MATH_SIGNS.containsMatchIn(text)
+        }
     }
 }

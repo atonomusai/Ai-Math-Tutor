@@ -29,6 +29,7 @@ import com.autonoumus.ai.aitutormathhelpertimeline.data.billing.Billing
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.FragmentPurchaseBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemProFeatureBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.FontSpan
+import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.Links
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.Sheets
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.applyTextGradient
 import dagger.hilt.android.AndroidEntryPoint
@@ -80,6 +81,7 @@ class PurchaseFragment : Fragment() {
         renderOffer()
 
         binding.closeButton.setOnClickListener { close() }
+        Links.widenTouch(binding.closeButton)
         binding.restoreButton.setOnClickListener { restore() }
         binding.buyButton.setOnClickListener { buy() }
 
@@ -187,9 +189,7 @@ class PurchaseFragment : Fragment() {
         }
     }
 
-    private fun open(@StringRes url: Int) {
-        runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(getString(url)))) }
-    }
+    private fun open(@StringRes url: Int) = Links.openWeb(requireContext(), getString(url))
 
     private fun toast(@StringRes text: Int) = Toast.makeText(requireContext(), text, Toast.LENGTH_SHORT).show()
 

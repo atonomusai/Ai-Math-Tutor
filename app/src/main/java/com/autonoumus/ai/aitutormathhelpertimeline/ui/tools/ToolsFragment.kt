@@ -75,7 +75,7 @@ class ToolsFragment : Fragment() {
             ToolTile(binding.toolBrowsing, Feature.BROWSING, R.string.tool_browsing_title, R.string.tool_browsing_sub, R.drawable.img_tool_browsing, 81, 84),
             ToolTile(binding.toolListen, Feature.LISTEN_TEXT, R.string.tool_listen_title, R.string.tool_listen_sub, R.drawable.img_tool_listen, 75, 84),
             ToolTile(binding.toolLearning, Feature.LEARNING, R.string.tool_learning_title, R.string.tool_learning_sub, R.drawable.img_tool_learning, 91, 86),
-            ToolTile(binding.toolContent, Feature.CONTENT, R.string.tool_content_title, R.string.tool_content_sub, R.drawable.img_tool_content, 77, 106),
+            ToolTile(binding.toolContent, Feature.CONTENT, R.string.tool_content_title, R.string.tool_content_sub, R.drawable.img_tool_content, 78, 84),
             ToolTile(binding.toolLanguage, Feature.LANGUAGE, R.string.tool_language_title, R.string.tool_language_sub, R.drawable.img_tool_language, 84, 84),
             ToolTile(binding.toolEssay, Feature.ESSAY, R.string.tool_essay_title, R.string.tool_essay_sub, R.drawable.img_tool_essay, 65, 80),
             ToolTile(binding.toolSummarizer, Feature.SUMMARIZER, R.string.tool_summarizer_title, R.string.tool_summarizer_sub, R.drawable.img_tool_summarizer, 93, 80),
@@ -102,7 +102,29 @@ class ToolsFragment : Fragment() {
         }
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.tutorTipVisible.collect { binding.tutorTip.isVisible = it }
+                launch {
+                    // Shown once: it is marked as seen right away and fades out after a few
+                    // seconds, so it doesn't keep covering the tool cards.
+                    var shownNow = false
+                    viewModel.tutorTipVisible.collect { show ->
+                        // Saving "seen" emits false at once; keep it up for its few seconds.
+                        if (!shownNow) binding.tutorTip.isVisible = show
+                        if (show && !shownNow) {
+                            shownNow = true
+                            viewModel.dismissTutorTip()
+                            binding.tutorTip.postDelayed({
+                                _binding?.tutorTip?.animate()?.alpha(0f)?.setDuration(250)?.withEndAction {
+                                    _binding?.tutorTip?.isVisible = false
+                                }?.start()
+                            }, TIP_MS)
+                        }
+                    }
+                }
+                launch {
+                    viewModel.limitNotice.collect { resetAt ->
+                        Sheets.limitReached(requireContext(), resetAt) { nav.navigate(R.id.purchaseFragment) }
+                    }
+                }
             }
         }
     }
@@ -150,5 +172,10 @@ class ToolsFragment : Fragment() {
                 marginStart = title.left + title.paddingLeft + start.toInt()
             }
         }
+    }
+
+    private companion object {
+        /** How long the "Meet your AI Tutor" tip stays. */
+        const val TIP_MS = 6_000L
     }
 }

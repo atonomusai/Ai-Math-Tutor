@@ -2,6 +2,8 @@
 // Special words in the question change the behaviour:
 //   ALLBUSY  -> every Gemini model answers 429 (limit reached), so Groq must answer
 //   NOBODY   -> Gemini and Groq both answer 429, so the app gets "busy"
+//   ADULT    -> Gemini blocks the request for safety (like a nude photo)
+//   SHORTREPLY -> Gemini answers just "It" (a cut-off reply)
 import http from "node:http";
 
 export function startMock(port, publicJwk) {
@@ -40,6 +42,14 @@ export function startMock(port, publicJwk) {
         res.writeHead(429, { "content-type": "application/json" });
         return res.end("{}");
       }
+      if (text.includes("QURVTFQ")) { // base64 of "ADULT" in the photo
+        res.writeHead(200, { "content-type": "application/json" });
+        return res.end(JSON.stringify({ promptFeedback: { blockReason: "SAFETY" } }));
+      }
+      if (text.includes("keyword index")) {
+        res.writeHead(200, { "content-type": "application/json" });
+        return res.end(JSON.stringify({ candidates: [{ content: { parts: [{ text: '["photosynthesis", "chlorophyll", "glucose"]' }] } }] }));
+      }
       const hasImage = !!body?.contents?.[0]?.parts?.some((p) => p.inline_data);
       res.writeHead(200, { "content-type": "application/json" });
       return res.end(JSON.stringify({ candidates: [{ content: { parts: [{ text: hasImage ? "سلام دنیا" : "" }] } }] }));
@@ -50,6 +60,16 @@ export function startMock(port, publicJwk) {
       if (model === "gemini-busy" || text.includes("ALLBUSY") || text.includes("NOBODY")) {
         res.writeHead(429, { "content-type": "application/json" });
         return res.end('{"error":{"code":429,"status":"RESOURCE_EXHAUSTED"}}');
+      }
+      if (text.includes("ADULT")) {
+        res.writeHead(200, { "content-type": "text/event-stream" });
+        res.write(`data: ${JSON.stringify({ promptFeedback: { blockReason: "PROHIBITED_CONTENT" } })}\r\n\r\n`);
+        return res.end();
+      }
+      if (text.includes("SHORTREPLY")) {
+        res.writeHead(200, { "content-type": "text/event-stream" });
+        res.write(`data: ${JSON.stringify({ candidates: [{ content: { parts: [{ text: "It" }] }, finishReason: "STOP" }] })}\r\n\r\n`);
+        return res.end();
       }
       const last = body.contents.at(-1);
       const hasImage = last.parts.some((p) => p.inline_data);

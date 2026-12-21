@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Chat cards: white 10%, radius 16 -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="rectangle">
-    <solid android:color="@color/transparent_bg_2" />
-    <corners android:radius="16dp" />
-</shape>
+<!-- Cards, radius 16 (Figma Frame 1410120039 etc.): Figma Glass effect, white 10% (see GlassDrawable) -->
+<drawable xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    class="com.autonoumus.ai.aitutormathhelpertimeline.ui.common.GlassDrawable"
+    app:glassCornerRadius="16dp" />

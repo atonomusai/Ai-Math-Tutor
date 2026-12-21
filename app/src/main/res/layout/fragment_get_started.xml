@@ -48,13 +48,16 @@
             android:layout_marginTop="197dp"
             android:background="@drawable/bg_ring_156" />
 
+        <!-- Owl with graduation cap (Figma 2328:9661): 120 x 100 at x 146, y 273 -->
         <ImageView
-            android:layout_width="124.85dp"
+            android:layout_width="120dp"
             android:layout_height="100dp"
             android:layout_gravity="top|start"
-            android:layout_marginStart="143dp"
+            android:layout_marginStart="146dp"
             android:layout_marginTop="225dp"
-            android:src="@drawable/img_owl_happy" />
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter"
+            android:src="@drawable/img_owl_graduate" />
 
         <TextView
             style="@style/Text.Chip"
@@ -63,7 +66,7 @@
             android:layout_gravity="top|center_horizontal"
             android:layout_marginTop="18dp"
             android:background="@drawable/bg_chip_white"
-            android:text="Scan&amp;Solve"
+            android:text="Scan &amp; Solve"
             android:textColor="@color/chip_white_text"
             android:translationX="60dp" />
 

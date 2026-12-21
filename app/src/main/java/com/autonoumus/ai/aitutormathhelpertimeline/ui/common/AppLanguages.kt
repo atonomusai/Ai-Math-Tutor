@@ -46,6 +46,32 @@ object AppLanguages {
         "Thai" to R.drawable.img_flag_th,
     )
 
+    /** Language tags of the names used in the language lists. */
+    private val TAGS = mapOf(
+        "English" to "en", "Spanish" to "es", "German" to "de", "French" to "fr", "Italian" to "it",
+        "Russian" to "ru", "Portuguese" to "pt", "Arabic" to "ar", "Urdu" to "ur", "Hindi" to "hi",
+        "Bengali" to "bn", "Chinese" to "zh", "Japanese" to "ja", "Korean" to "ko", "Turkish" to "tr",
+        "Indonesian" to "id", "Persian" to "fa", "Dutch" to "nl", "Polish" to "pl", "Swedish" to "sv",
+        "Vietnamese" to "vi", "Thai" to "th",
+    )
+
+    /**
+     * "Español (Spanish)": the language's own name first, so people recognise it in any app
+     * language; just "English" when both are the same.
+     */
+    fun nativeLabel(englishName: String): String {
+        val tag = TAGS[englishName] ?: return englishName
+        val locale = Locale.forLanguageTag(tag)
+        val native = locale.getDisplayLanguage(locale).replaceFirstChar { it.titlecase(locale) }
+        return if (native.isBlank() || native.equals(englishName, ignoreCase = true)) englishName else "$native ($englishName)"
+    }
+
+    /** The phone's language first in a list of English language names. */
+    fun deviceFirst(names: List<String>): List<String> {
+        val device = Locale.getDefault().getDisplayLanguage(Locale.ENGLISH)
+        return if (device in names) listOf(device) + (names - device) else names
+    }
+
     /** The chosen language code, or the phone's language when none was chosen. */
     fun currentCode(): String =
         AppCompatDelegate.getApplicationLocales()[0]?.language ?: Locale.getDefault().language

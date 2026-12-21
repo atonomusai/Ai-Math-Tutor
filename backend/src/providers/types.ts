@@ -17,6 +17,8 @@ export interface ChatInput {
   youtubeUrl?: string;
   temperature: number;
   maxOutputTokens: number;
+  /** Browsing Chat: what to search the web for (the student's words, never the attached document). */
+  searchQuery?: string;
 }
 
 /** A piece of a streamed answer. */

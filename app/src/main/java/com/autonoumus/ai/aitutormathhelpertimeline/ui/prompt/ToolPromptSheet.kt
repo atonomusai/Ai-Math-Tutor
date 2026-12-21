@@ -78,7 +78,9 @@ class ToolPromptSheet : BottomSheetDialogFragment() {
             }
         }
         binding.input.isVisible = !isFile
-        binding.addFile.isVisible = isFile
+        // Browsing Chat can also take a file (asked about together with the web), shown under the box.
+        val takesFile = isFile || feature == Feature.BROWSING
+        binding.addFile.isVisible = takesFile
         binding.input.doAfterTextChanged {
             binding.error.isVisible = false
             updateAsk()
@@ -98,12 +100,22 @@ class ToolPromptSheet : BottomSheetDialogFragment() {
 
     private fun renderFile(file: AttachedFileState) {
         val hasFile = file.name != null || file.reading
-        binding.addFile.isVisible = !hasFile
+        binding.addFile.isVisible = !hasFile && (feature == Feature.FILE_UPLOAD || feature == Feature.BROWSING)
         binding.fileChip.isVisible = hasFile
-        binding.fileName.text = file.name
+        // Big books take a while: show the pages read so far ("Book.pdf · 1,240 / 20,000 pages").
+        binding.fileName.text = when {
+            file.reading && file.totalPages > 0 ->
+                getString(R.string.prompt_file_reading_pages, file.name.orEmpty(), "%,d".format(file.pagesRead), "%,d".format(file.totalPages))
+            file.reading && file.pagesRead > 0 ->
+                getString(R.string.prompt_file_reading_parts, file.name.orEmpty(), "%,d".format(file.pagesRead))
+            else -> file.name
+        }
         binding.fileProgress.isVisible = file.reading
         binding.removeFile.isVisible = !file.reading
-        if (file.unreadable) {
+        if (file.noSpace) {
+            binding.error.setText(R.string.prompt_file_no_space)
+            binding.error.isVisible = true
+        } else if (file.unreadable) {
             binding.error.setText(R.string.prompt_file_unreadable)
             binding.error.isVisible = true
         } else if (file.reading) {
@@ -113,8 +125,11 @@ class ToolPromptSheet : BottomSheetDialogFragment() {
     }
 
     private fun updateAsk() {
+        val file = viewModel.file.value
         val ready = when (feature) {
-            Feature.FILE_UPLOAD -> viewModel.file.value.ready
+            Feature.FILE_UPLOAD -> file.ready
+            // Text or a finished file is enough.
+            Feature.BROWSING -> !file.reading && (!binding.input.text.isNullOrBlank() || file.ready)
             else -> !binding.input.text.isNullOrBlank()
         }
         binding.ask.isEnabled = ready
@@ -142,7 +157,19 @@ class ToolPromptSheet : BottomSheetDialogFragment() {
                     "fileName" to viewModel.file.value.name,
                 )
             }
-            else -> bundleOf("featureId" to feature.id, "prompt" to text)
+            else -> {
+                val file = viewModel.file.value
+                if (file.ready) {
+                    viewModel.prepareChat()
+                    bundleOf(
+                        "featureId" to feature.id,
+                        "prompt" to text.ifEmpty { getString(R.string.prompt_file_default_question) },
+                        "fileName" to file.name,
+                    )
+                } else {
+                    bundleOf("featureId" to feature.id, "prompt" to text)
+                }
+            }
         }
         val nav = findNavController()
         dismiss()

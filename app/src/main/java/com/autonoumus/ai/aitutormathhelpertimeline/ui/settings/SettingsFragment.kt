@@ -26,6 +26,7 @@ import com.autonoumus.ai.aitutormathhelpertimeline.R
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.FragmentSettingsBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.databinding.ItemSettingsRowBinding
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.AppLanguages
+import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.Links
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.Sheets
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
@@ -40,7 +41,7 @@ class SettingsFragment : Fragment() {
     private var _binding: FragmentSettingsBinding? = null
     private val binding get() = _binding!!
 
-    private class Row(@DrawableRes val icon: Int, @StringRes val label: Int, val action: () -> Unit)
+    private class Row(@DrawableRes val icon: Int, @StringRes val label: Int, val danger: Boolean = false, val action: () -> Unit)
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentSettingsBinding.inflate(inflater, container, false)
@@ -61,24 +62,28 @@ class SettingsFragment : Fragment() {
                     nav.navigate(R.id.requestFeatureFragment, bundleOf("mode" to "feature"))
                 },
             ),
-            listOf(Row(R.drawable.ic_set_headphone, R.string.settings_change_voice) { changeVoice() }),
-            listOf(Row(R.drawable.ic_set_global, R.string.settings_change_language) { changeLanguage() }),
+            // Preferences together in one card
+            listOf(
+                Row(R.drawable.ic_set_headphone, R.string.settings_change_voice) { changeVoice() },
+                Row(R.drawable.ic_set_global, R.string.settings_change_language) { changeLanguage() },
+            ),
             listOf(
                 Row(R.drawable.ic_set_mail, R.string.settings_email_support) { nav.navigate(R.id.supportFragment) },
                 Row(R.drawable.ic_set_reload, R.string.settings_restore) { restorePurchases() },
                 Row(R.drawable.ic_set_tag, R.string.settings_promo) { enterPromoCode() },
             ),
             listOf(
-                Row(R.drawable.ic_set_security, R.string.settings_privacy) { open(getString(R.string.privacy_url)) },
-                Row(R.drawable.ic_set_file, R.string.settings_terms) { open(getString(R.string.terms_url)) },
-                Row(R.drawable.ic_set_license, R.string.settings_guidelines) { open(getString(R.string.guidelines_url)) },
+                Row(R.drawable.ic_set_security, R.string.settings_privacy) { Links.openWeb(requireContext(), getString(R.string.privacy_url)) },
+                Row(R.drawable.ic_set_file, R.string.settings_terms) { Links.openWeb(requireContext(), getString(R.string.terms_url)) },
+                Row(R.drawable.ic_set_license, R.string.settings_guidelines) { Links.openWeb(requireContext(), getString(R.string.guidelines_url)) },
             ),
             listOf(
-                Row(R.drawable.ic_set_delete, R.string.settings_delete_data) { deleteData() },
                 Row(R.drawable.ic_set_cancel, R.string.settings_cancel_subscription) {
                     open("https://play.google.com/store/account/subscriptions?package=$PACKAGE")
                 },
             ),
+            // Destructive action last, on its own, in red
+            listOf(Row(R.drawable.ic_set_delete, R.string.settings_delete_data, danger = true) { deleteData() }),
         )
         val density = resources.displayMetrics.density
         groups.forEachIndexed { index, rows ->
@@ -91,6 +96,11 @@ class SettingsFragment : Fragment() {
                 val item = ItemSettingsRowBinding.inflate(layoutInflater, card, false)
                 item.icon.setImageResource(row.icon)
                 item.label.setText(row.label)
+                if (row.danger) {
+                    val red = requireContext().getColor(R.color.chip_red_text)
+                    item.label.setTextColor(red)
+                    item.icon.setColorFilter(red)
+                }
                 item.divider.isVisible = i < rows.lastIndex
                 item.row.setOnClickListener { row.action() }
                 card.addView(item.root)
@@ -99,6 +109,8 @@ class SettingsFragment : Fragment() {
             params.topMargin = ((if (index == 0) 8 else 16) * density).toInt()
             binding.groups.addView(card, params)
         }
+        // Room under the last card so it is never cut by the screen edge or the navigation bar.
+        binding.groups.setPadding(binding.groups.paddingLeft, binding.groups.paddingTop, binding.groups.paddingRight, (32 * density).toInt())
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -180,7 +192,7 @@ class SettingsFragment : Fragment() {
 
     /** "Are you sure?" (Figma 2192:14537), then clears chats, saved documents and photos. */
     private fun deleteData() {
-        Sheets.confirm(requireContext(), body = R.string.settings_delete_body, action = R.string.settings_delete_yes) {
+        Sheets.confirm(requireContext(), body = R.string.settings_delete_body, action = R.string.settings_delete_yes, title = R.string.settings_delete_title) {
             viewModel.deleteAllData()
         }
     }

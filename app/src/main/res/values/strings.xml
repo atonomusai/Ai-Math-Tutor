@@ -3,7 +3,7 @@
 
     <!-- Tools screen (Figma: Tools / home) -->
     <string name="header_title">AI Tutor</string>
-    <string name="header_subtitle">&amp; Math\'s Helper</string>
+    <string name="header_subtitle">&amp; Math Helper</string>
     <string name="pro">PRO</string>
     <string name="flashcard">Flashcard</string>
     <string name="start_learning">Start learning</string>
@@ -12,13 +12,13 @@
     <string name="see_all">See all</string>
 
     <string name="tool_browsing_title">Browsing\nChat</string>
-    <string name="tool_browsing_sub">Get most recent\nanswers with\nweb search</string>
-    <string name="tool_listen_title">Listen Your\nText</string>
+    <string name="tool_browsing_sub">Get the latest\nanswers with\nweb search</string>
+    <string name="tool_listen_title">Listen to\nText</string>
     <string name="tool_listen_sub">Listen to anything\nyou want</string>
     <string name="tool_learning_title">Learning\nAssistant</string>
-    <string name="tool_learning_sub">Ask, explain,\ntrivia</string>
+    <string name="tool_learning_sub">Ask questions,\nget explanations\n&amp; trivia</string>
     <string name="tool_content_title">Content\nGenerator</string>
-    <string name="tool_content_sub">Write essay, poem,\nblog</string>
+    <string name="tool_content_sub">Write essays,\npoems &amp; blogs</string>
     <string name="tool_language_title">Language</string>
     <string name="tool_language_sub">Translate,\ngrammar check</string>
     <string name="tool_essay_title">Essay\nHelper</string>
@@ -32,7 +32,7 @@
     <string name="nav_scan">Scan &amp; Solve</string>
     <string name="nav_history">History</string>
     <string name="nav_ai_tutor">AI Tutor</string>
-    <string name="tutor_tip">Meet your AI - Tutor &amp; Math\'s Helper</string>
+    <string name="tutor_tip">Meet your AI Tutor</string>
     <string name="close">Close</string>
 
     <!-- Get Started -->
@@ -40,57 +40,57 @@
     <string name="legal_prefix">By continuing, you agree to our</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="terms_of_use">Terms of Use</string>
-    <!-- Replace with the client's real pages -->
-    <string name="privacy_url" translatable="false">https://example.com/privacy</string>
-    <string name="terms_url" translatable="false">https://example.com/terms</string>
+    <!-- Served by the backend Worker (backend/src/legal.ts) -->
+    <string name="privacy_url" translatable="false">https://ai-tutor.zoyaawan4900.workers.dev/privacy</string>
+    <string name="terms_url" translatable="false">https://ai-tutor.zoyaawan4900.workers.dev/terms</string>
 
     <!-- Onboarding -->
     <string name="skip">Skip</string>
     <string name="continue_label">Continue</string>
     <string name="onb_title_1">Just scan and let AI Tutor solve it for you!</string>
-    <string name="onb_title_2">Various categories, get the best response</string>
-    <string name="onb_title_3">Get your unique results in an instant</string>
+    <string name="onb_title_2">Pick a subject, get the best answer</string>
+    <string name="onb_title_3">Write essays, summaries and answers in seconds</string>
 
     <!-- Paywall (Figma In App Purchase). Prices come from Google Play when billing is added. -->
     <string name="restore">Restore</string>
     <string name="close_paywall">Close</string>
-    <string name="pro_title">AI Tutor </string>
+    <string name="pro_title">AI Tutor\u0020</string>
     <string name="pro_badge">Pro</string>
-    <string name="pro_developed_on_prefix">Developed on</string>
-    <string name="pro_developed_on_models">Gemini &amp; GPT-OSS</string>
+    <string name="pro_developed_on_prefix">Powered by</string>
+    <string name="pro_developed_on_models">advanced AI</string>
     <string name="pro_f1_title">Scan &amp; Solve instantly</string>
     <string name="pro_f1_sub">Solve problems in one tap</string>
     <string name="pro_f2_title">Higher Word Limit</string>
     <string name="pro_f2_sub">Type longer messages</string>
-    <string name="pro_f3_title">No Limits</string>
-    <string name="pro_f3_sub">Have unlimited dialogues</string>
+    <string name="pro_f3_title">More Questions</string>
+    <string name="pro_f3_sub">Many more questions every day</string>
     <string name="pro_f4_title">Full category access</string>
     <string name="pro_f4_sub">Unrestricted access to topics</string>
-    <string name="pro_trial_title">3-Day Free Trial,</string>
-    <string name="pro_no_payment">No Payment Now. Easy to Cancel</string>
-    <string name="pro_then_price">then %1$s /week, auto-renewable</string>
+    <string name="pro_trial_title">3-day free trial</string>
+    <string name="pro_no_payment">No payment now. Easy to cancel</string>
+    <string name="pro_then_price">then %1$s/week, auto-renews</string>
     <string name="pro_weekly_title">Weekly plan</string>
-    <string name="pro_weekly_price">%1$s /week, auto-renewable</string>
+    <string name="pro_weekly_price">%1$s/week, auto-renews</string>
     <string name="pro_trial_switch">Free Trial Enabled</string>
     <string name="pro_trial_switch_off">Enable Free Trial</string>
     <string name="pro_terms">Terms</string>
     <string name="pro_privacy">Privacy</string>
-    <string name="pro_footer_trial">First 3 days free, then %1$s per week.\nCancel anytime before the free trial ends</string>
-    <string name="pro_footer_weekly">%1$s per week. Cancel anytime</string>
-    <string name="pro_demo_price" translatable="false">Rs1,949.99</string>
+    <string name="pro_footer_trial">First 3 days free, then %1$s/week.\nCancel anytime in Google Play.</string>
+    <string name="pro_footer_weekly">%1$s/week, renews weekly.\nCancel anytime in Google Play.</string>
+    <string name="pro_demo_price" translatable="false">Rs 1,949.99</string>
     <string name="trial_enabled_title">3-day free trial</string>
     <string name="trial_enabled_sub">is enabled</string>
     <string name="billing_not_ready">Purchases will be available soon.</string>
     <string name="billing_unavailable">Google Play isn\'t available right now. Please try again.</string>
     <string name="billing_pending">Your payment is pending. PRO turns on as soon as it completes.</string>
     <string name="billing_saved">Thanks! Your purchase is saved. PRO turns on in a moment; use Restore if it doesn\'t.</string>
-    <!-- Chat (Figma: AI - Tutor & Maths Helper, General, Thank you) -->
-    <string name="chat_hello">Hello! I\'m your AI - Tutor &amp; Math\'s Helper, eager to help you with your questions! 😊</string>
-    <string name="chat_active">Active</string>
+    <!-- Chat (Figma: AI Tutor & Maths Helper, General, Thank you) -->
+    <string name="chat_hello">Hi! I\'m your AI Tutor. Ask me anything! 😊</string>
+    <string name="chat_active">Your study helper</string>
     <string name="chat_hint">Write your message here</string>
     <string name="chat_scan_new">Scan new question</string>
     <string name="chat_thinking">Thinking…</string>
-    <string name="chat_feedback_thanks">Thankyou for the feedback!</string>
+    <string name="chat_feedback_thanks">Thank you for the feedback!</string>
     <string name="chat_copied">Copied to clipboard</string>
     <string name="chat_saved">Chat saved on your bookmarks!</string>
     <string name="chat_unsaved">Removed from saved</string>
@@ -126,7 +126,7 @@
     <string name="scan_try_translate">Translate text into another language</string>
     <string name="scan_mode_translate">Translate</string>
     <string name="scan_mode_general">General</string>
-    <string name="scan_mode_math">Math’s</string>
+    <string name="scan_mode_math">Math</string>
     <string name="scan_hint_general">Take a picture of a question</string>
     <string name="scan_hint_math">Take a picture of a math problem</string>
     <string name="scan_target_language">Target language:</string>
@@ -139,7 +139,7 @@
     <string name="form_hint_ask">Ask anything</string>
     <string name="form_hint_explain">Explain concept</string>
     <string name="form_hint_write">Write here</string>
-    <string name="form_advance">Advance Parameters</string>
+    <string name="form_advance">Advanced Options</string>
     <string name="form_generate">Generate</string>
     <string name="form_counter">%1$d/%2$d</string>
     <string name="form_scan_photo">Scan photo</string>
@@ -154,8 +154,8 @@
     <string name="history_title">History</string>
     <string name="bookmarks_title">Bookmark</string>
     <string name="history_all">All</string>
-    <string name="history_scan">Scan&amp;Solve</string>
-    <string name="history_elite">Elite tools</string>
+    <string name="history_scan">Scan &amp; Solve</string>
+    <string name="history_elite">Elite Tools</string>
     <string name="history_language">Language</string>
     <string name="history_chat">Chat</string>
     <string name="history_ai_tools">AI Tools</string>
@@ -164,9 +164,9 @@
     <string name="history_empty_title">No history yet</string>
     <string name="history_empty_sub">Your chats will show up here</string>
     <string name="bookmarks_empty_title">Nothing Bookmarked Yet</string>
-    <string name="bookmarks_empty_sub">Save chat to find them easier!</string>
+    <string name="bookmarks_empty_sub">Save chats to find them easily!</string>
     <string name="dialog_sure">Are you sure?</string>
-    <string name="dialog_delete_chat_body">Your chat will be deleted permanently if you procced</string>
+    <string name="dialog_delete_chat_body">This chat will be deleted permanently. This can\'t be undone.</string>
     <string name="dialog_delete_chat">Delete chat</string>
     <string name="elite_sheet_sub">Use AI Tools with one tap</string>
     <string name="tool_youtube_title">YouTube\nSummary</string>
@@ -181,21 +181,21 @@
     <string name="cd_settings">Settings</string>
     <string name="cd_bookmarks">Bookmarks</string>
     <!-- Listen Your Text -->
-    <string name="tool_listen_title_one_line">Listen Your Text</string>
+    <string name="tool_listen_title_one_line">Listen to Text</string>
     <string name="listen_hint">Write or paste text to listen</string>
     <string name="listen_language">Language</string>
     <string name="listen_speed">Speed</string>
     <string name="listen_play">Listen</string>
     <string name="listen_stop">Stop</string>
     <!-- Start sheet: Browsing Chat, YouTube Summary, File Upload -->
-    <string name="prompt_browsing_body">You can ask anything. Ask AI - Tutor &amp; Math\'s Helper to search the web and prepare an answer for you.</string>
-    <string name="prompt_browsing_hint">e.g. Artificial Intelligence</string>
+    <string name="prompt_browsing_body">You can ask anything. Ask AI Tutor to search the web and prepare an answer for you.</string>
+    <string name="prompt_browsing_hint">e.g. What\'s new in AI this week?</string>
     <string name="prompt_text_label">Text:</string>
-    <string name="prompt_youtube_body">Paste a YouTube link and AI - Tutor &amp; Math\'s Helper will summarize the video or answer your questions about it.</string>
+    <string name="prompt_youtube_body">Paste a YouTube link and AI Tutor will summarize the video or answer your questions about it.</string>
     <string name="prompt_link_label">Link:</string>
     <string name="prompt_youtube_hint">e.g. https://youtu.be/…</string>
     <string name="prompt_youtube_invalid">Please paste a valid YouTube link</string>
-    <string name="prompt_file_body">You can ask about or search anything in a document or let AI - Tutor &amp; Math\'s Helper summarize it.</string>
+    <string name="prompt_file_body">You can ask about or search anything in a document, or let AI Tutor summarize it.</string>
     <string name="prompt_file_label">Your file</string>
     <string name="prompt_add_file">Add file</string>
     <string name="prompt_file_unreadable">Couldn\'t read this file. Try a PDF, Word (.docx) or text file.</string>
@@ -204,35 +204,42 @@
     <string name="cd_remove_file">Remove file</string>
 
     <!-- Chat follow-ups -->
-    <string name="chat_answer_title_reply">AI reply</string>
+    <string name="chat_answer_title_reply">AI Tutor</string>
     <string name="chat_see_more">See more…</string>
     <string name="chat_see_less">See less…</string>
     <string name="chat_chip_explain">Explain it</string>
     <string name="chat_chip_similar">Similar Question</string>
     <string name="chat_prompt_explain">Explain your last answer more simply, step by step.</string>
-    <string name="chat_prompt_similar">Give me a similar question to practise, then its answer.</string>
+    <string name="chat_prompt_similar">Give me a new practice question like the one above. Write the question first, then the answer.</string>
 
     <!-- Santa AI (Figma 2183:11841) -->
     <string name="santa_hello">Ho ho ho! You can send your message or get help from suggestions, dear. 🎄</string>
     <string-array name="santa_suggestions">
         <item>🎁 Help me pick presents for my family</item>
         <item>🎲 Games to play with family</item>
-        <item>📝 Solve for x: $2(x+3) = 5x - 6$</item>
+        <item>📝 Solve for x: 2(x + 3) = 5x − 6</item>
         <item>🍜 How do you say Happy New Year in Chinese?</item>
+    </string-array>
+    <!-- AI Tutor suggestion cards (same layout as Santa AI) -->
+    <string-array name="tutor_suggestions">
+        <item>📐 Solve for x: 3x + 7 = 22</item>
+        <item>🌱 Explain photosynthesis in simple words</item>
+        <item>📖 Summarize the causes of World War I</item>
+        <item>✍️ Help me start an essay about climate change</item>
     </string-array>
     <!-- Settings (Figma 2191:10562) -->
     <string name="settings_title">Settings</string>
     <string name="settings_share">Share AI Tutor</string>
     <string name="settings_share_text">I\'m learning with AI Tutor &amp; Math Helper. Try it: %1$s</string>
-    <string name="settings_rate">Like Us, Rate Us</string>
+    <string name="settings_rate">Rate Us</string>
     <string name="settings_request_feature">Request Feature</string>
     <string name="settings_change_voice">Change Voice</string>
     <string name="settings_change_language">Change Language</string>
-    <string name="settings_email_support">E-mail Support</string>
+    <string name="settings_email_support">Help &amp; Support</string>
     <string name="settings_restore">Restore Purchases</string>
     <string name="settings_promo">Enter Promo Code</string>
     <string name="settings_privacy">Privacy Policy</string>
-    <string name="settings_terms">Term Of Use</string>
+    <string name="settings_terms">Terms of Use</string>
     <string name="settings_guidelines">Community Guidelines</string>
     <string name="settings_delete_data">Delete Your Data</string>
     <string name="settings_cancel_subscription">Cancel Subscription</string>
@@ -243,39 +250,39 @@
     <string name="settings_loading">Loading…</string>
     <string name="settings_please_wait">Please wait</string>
     <string name="settings_voice_sample">Hi, I\'m %1$s. I will read your answers aloud.</string>
-    <string name="settings_delete_body">Your work history will be deleted permanently if you proceed.</string>
-    <string name="settings_delete_yes">Yes</string>
+    <string name="settings_delete_body">Your chat history, bookmarks and settings on this phone will be deleted. This can\'t be undone. Your subscription is not cancelled.</string>
+    <string name="settings_delete_yes">Delete</string>
     <string name="settings_deleted">Your data has been deleted</string>
     <string name="settings_no_app">No app found to open this</string>
-    <string name="guidelines_url" translatable="false">https://example.com/guidelines</string>
+    <string name="guidelines_url" translatable="false">https://ai-tutor.zoyaawan4900.workers.dev/guidelines</string>
     <string name="restore_pro">Now you are a PRO\nsubscriber</string>
-    <string name="restore_none">Ohh! no subscription found.</string>
+    <string name="restore_none">No active subscription found.\nPurchases are linked to your Google account.</string>
 
     <!-- Request Feature / support message (Figma 2192:11468) -->
-    <string name="request_title_label">Title:</string>
-    <string name="request_title_hint">Title of your idea (Optional)</string>
-    <string name="request_info_label">Information:</string>
-    <string name="request_info_hint">Describe your idea in detail</string>
+    <string name="request_title_label">Title (optional)</string>
+    <string name="request_title_hint">Title of your idea</string>
+    <string name="request_info_label">Describe your idea</string>
+    <string name="request_info_hint">What would you like AI Tutor to do?</string>
     <string name="request_submit">Submit</string>
     <string name="request_sent">Thanks! We received your message.</string>
     <string name="request_failed">Couldn\'t send. Check your connection and try again.</string>
     <string name="limit_title">Daily limit reached</string>
     <string name="limit_body">You\'ve used all of today\'s free questions. Come back tomorrow, or get PRO for many more questions every day.</string>
-    <string name="limit_body_time">You\'ve used all of today\'s free questions. They come back at %1$s, or get PRO for many more questions every day.</string>
+    <string name="limit_body_time">You\'ve used all of today\'s free questions. They reset in %1$s, or get PRO for many more questions every day.</string>
     <string name="limit_get_pro">Get PRO</string>
     <string name="request_limit">You\'ve sent many messages today. Please try again tomorrow.</string>
     <string name="support_message_title">Message</string>
     <string name="support_subject_hint">Subject (Optional)</string>
     <string name="support_message_hint">Tell us how we can help</string>
-    <string name="support_contact_label">E-mail:</string>
-    <string name="support_contact_hint">Your e-mail, so we can reply (Optional)</string>
+    <string name="support_contact_label">Email (optional)</string>
+    <string name="support_contact_hint">Your email, so we can reply</string>
 
     <!-- E-mail Support questions and answers (Figma 2192:12834 to 2192:13914) -->
     <string name="support_choose">Please choose a request from the list below.</string>
     <string-array name="support_questions">
         <item>How to start a subscription?</item>
         <item>What are the subscription benefits?</item>
-        <item>What subjects can AI Tutor help me? Is there any limit?</item>
+        <item>What subjects can AI Tutor help me with? Is there a limit?</item>
         <item>Can I use my subscription on multiple devices?</item>
         <item>Do I need to create an account to use the app or purchase a subscription?</item>
         <item>How do I report a bug or make suggestions?</item>
@@ -283,28 +290,28 @@
         <item>How can I access my conversation history?</item>
         <item>Can I delete my conversation history?</item>
         <item>How can I use the scanning feature to solve problems?</item>
-        <item>Something Else</item>
+        <item>Something else</item>
     </string-array>
     <string-array name="support_answers">
-        <item>Starting a subscription is easy! Tap the \'PRO\' button at the top of the Tools screen to open the subscription screen, choose a plan and confirm with Google Play. Enjoy the benefits of our premium features!</item>
+        <item>Starting a subscription is easy! Tap the \'PRO\' button at the top of the Tools screen to open the subscription screen, start the free trial or the weekly plan and confirm with Google Play. Enjoy the benefits of our premium features!</item>
         <item>Being a subscribed member comes with several benefits. These include:\n\n• Scan &amp; Solve instantly\n• Solve problems with one tap\n• Higher word limit when typing messages\n• Many more questions every day\n• Faster response times\n• Full access to every tool</item>
-        <item>Sky is the limit! AI Tutor can assist you on every topic you can think of. From maths to history, from programming to grammar, AI Tutor is here to help you learn. Free users get a set number of questions each day; PRO users get many more.</item>
+        <item>Sky is the limit! AI Tutor can assist you on every topic you can think of. From math to history, from programming to grammar, AI Tutor is here to help you learn. Free users get a set number of questions each day; PRO users get many more.</item>
         <item>Yes! If you already have AI Tutor PRO, open Settings and tap \'Restore Purchases\' on your other device. Both devices must use the same Google Play account.</item>
         <item>No, you do not need to create an account to use our app or purchase a subscription. The app works without sign-up and your purchase is linked to your Google Play account.</item>
-        <item>If you have any questions, concerns, or need assistance with our app, our support team is here to help. Choose \'Something Else\' below to send us a message, or use \'Request Feature\' in Settings to share an idea.\n\nPlease provide as much detail as possible about your question or concern. This helps us understand your situation and give you accurate, helpful support.</item>
+        <item>If you have any questions, concerns, or need assistance with our app, our support team is here to help. Choose \'Something else\' below to send us a message, or use \'Request Feature\' in Settings to share an idea.\n\nPlease provide as much detail as possible about your question or concern. This helps us understand your situation and give you accurate, helpful support.</item>
         <item>Yes! Protecting your personal information is of utmost importance to us. Your chat history is kept on your phone, and we only send the questions you ask to answer them.</item>
         <item>Accessing your conversation history is straightforward. Tap \'History\' in the bottom bar to see all your chats, filter them by tool, and open any chat to continue it. Chats you save with the bookmark icon appear in Bookmarks.</item>
         <item>Yes, you can delete your conversation history.\n\n1. To delete one chat, swipe it left in History and confirm.\n2. To delete everything, open History, tap the Settings icon and choose \'Delete Your Data\'.\n\nPlease note, once you delete your conversation history, it cannot be recovered.</item>
-        <item>Using the scanning feature to solve problems is simple:\n\n1. Tap \'Scan &amp; Solve\' in the bottom bar.\n2. Choose Translate, General or Maths.\n3. Point your camera at the question, or pick a photo from your gallery.\n4. Adjust the frame to cover the exact problem and tap the shutter.\n\nAI Tutor then reads the problem and gives you a step-by-step solution.</item>
+        <item>Using the scanning feature to solve problems is simple:\n\n1. Tap \'Scan &amp; Solve\' in the bottom bar.\n2. Choose Translate, General or Math.\n3. Point your camera at the question, or pick a photo from your gallery.\n4. Adjust the frame to cover the exact problem and tap the shutter.\n\nAI Tutor then reads the problem and gives you a step-by-step solution.</item>
         <item />
     </string-array>
     <!-- Review prompt after copying an answer (Figma 2181:6539) -->
-    <string name="review_title">Thanks for using\nAI - Tutor &amp; Math\'s Helper</string>
-    <string name="review_body">Are you enjoying AI - Tutor &amp; Math\'s Helper? Please don\'t hesitate to leave a review!</string>
-    <string name="review_lets_go">Let\'s go</string>
+    <string name="review_title">Thanks for using AI Tutor!</string>
+    <string name="review_body">If AI Tutor helps you, a rating on Google Play helps us a lot.</string>
+    <string name="review_lets_go">Rate on Google Play</string>
     <!-- After a thumbs-down (Figma "How can I improve?") -->
     <string name="improve_title">How can I improve?</string>
-    <string name="improve_body">I\'m sorry this answer wasn\'t helpful. Tell me what went wrong so I can do better.</string>
+    <string name="improve_body">Tell us what went wrong so we can improve the answers.</string>
     <string name="improve_share">Share Feedback</string>
     <string name="improve_later">Not now</string>
     <string name="review_later">Maybe later</string>
@@ -315,14 +322,14 @@
     <string name="scan_retake">Retake</string>
     <string name="scan_rotate">Rotate</string>
     <string name="scan_confirm">Use this photo</string>
-    <string name="scan_help">Help</string>
+    <string name="scan_help">Scanning tips</string>
     <string name="scan_help_body">Having trouble checking your answers? Explore guidelines for effectively asking questions.</string>
     <string name="scan_help_tips_title">Tip for effective questions</string>
     <string-array name="scan_tips">
         <item>Pose just one full question at a time.</item>
         <item>Touch the screen to focus on the question before taking a clear shot.</item>
         <item>If the environment is too dark, consider turning on your flashlight.</item>
-        <item>Handwritten questions may not be interpreted accurately. Write clearly.</item>
+        <item>Handwritten questions may not be interpreted accurately.</item>
         <item>Make certain the question is upright and unblurred.</item>
     </string-array>
     <string name="scan_failed_title">Unable to detect the content</string>
@@ -331,21 +338,133 @@
     <string name="scan_need_help">Need help?</string>
     <string name="scan_select_language">Select Language</string>
     <!-- Long-press menu on an answer -->
-    <string name="msg_great">Great!</string>
-    <string name="msg_nah">Nah!</string>
+    <string name="msg_great">Helpful</string>
+    <string name="msg_nah">Not helpful</string>
     <string name="msg_copy">Copy message</string>
     <string name="msg_share">Share message</string>
-    <string name="msg_export">Export message</string>
+    <string name="msg_export">Export as text file</string>
     <string name="msg_regenerate">Regenerate</string>
-    <string name="msg_listen">Listen message</string>
+    <string name="msg_listen">Read aloud</string>
     <string name="msg_longer">Make it longer</string>
     <string name="msg_shorter">Make it shorter</string>
-    <string name="msg_report">Report AI</string>
+    <string name="msg_report">Report response</string>
     <string name="msg_prompt_longer">Make your last answer longer, with more detail and examples.</string>
     <string name="msg_prompt_shorter">Make your last answer shorter, keeping only the key points.</string>
     <string name="msg_exported">Saved</string>
     <string name="cd_pause">Pause</string>
     <string name="cd_clear">Clear text</string>
     <string name="form_reading_file">Reading file…</string>
-    <string name="scan_crop_hint">Drag the corners to keep only the question</string>
+    <string name="scan_crop_hint">Drag the corners to keep only your text</string>
+    <!-- Permission dialogs (Figma 2126:9705, 2221:12402) and the "open Settings" dialog -->
+    <string name="perm_notifications_message">Allow <b>AI Tutor &amp; Math Helper</b> to send notifications?</string>
+    <string name="perm_camera_message">Allow <b>AI Tutor &amp; Math Helper</b> to take pictures?</string>
+    <string name="perm_allow">Allow</string>
+    <string name="perm_dont_allow">Don\'t allow</string>
+    <string name="perm_while_using">While using the app</string>
+    <string name="perm_only_this_time">Only this time</string>
+    <string name="perm_settings_notifications">Notifications are turned off for <b>AI Tutor &amp; Math Helper</b>.\nTo get them, open Settings and turn on notifications.</string>
+    <string name="perm_settings_camera">Camera access is turned off for <b>AI Tutor &amp; Math Helper</b>.\nTo scan questions, open Settings › Permissions › Camera and choose Allow.</string>
+    <string name="perm_open_settings">Open Settings</string>
+    <string name="perm_not_now">Not now</string>
+    <string name="adult_content_blocked">Sorry, adult content is not allowed in AI Tutor. Please send a study question or a photo of your homework.</string>
+    <string name="prompt_file_reading_pages">%1$s · %2$s / %3$s pages</string>
+    <string name="prompt_file_reading_parts">%1$s · %2$s parts read</string>
+    <string name="cd_play">Play</string>
+    <string name="book_reading_channel">Reading documents</string>
+    <string name="book_reading_title">Reading %1$s</string>
+    <string name="book_reading_progress">%1$s / %2$s pages</string>
+    <string name="book_reading_parts">%1$s parts read</string>
+    <string name="prompt_file_no_space">Not enough free storage to read this book. Free up some space and try again.</string>
+    <string name="form_use_file">Use the attached file</string>
+    <string name="cd_flash_off">Flash off</string>
+    <string name="cd_flash_auto">Flash auto</string>
+    <string name="cd_flash_on">Flash on</string>
+    <string name="ocr_channel">Downloads</string>
+    <string name="ocr_downloading_title">Downloading text scanner</string>
+    <string name="ocr_downloading_text">Needed to read text from photos and scanned PDFs</string>
+    <string name="ocr_downloading_percent" formatted="true">Downloading text scanner… %1$d%%</string>
+    <string name="ocr_ready">Text scanner is ready</string>
+    <string name="ocr_failed_title">Text scanner not downloaded</string>
+    <string name="ocr_failed_text">Check your internet connection. It will try again the next time you scan.</string>
+    <string name="chat_you">You</string>
+    <string name="form_choose_file">Document</string>
+    <string name="cd_attach">Add photo or document</string>
+    <!-- UI/UX review fixes (Dec 2026) -->
+    <string name="cancel">Cancel</string>
+    <string name="settings_delete_title">Delete all your data?</string>
+    <string name="dialog_delete_chat_title">Delete this chat?</string>
+    <string name="time_hours_minutes">%1$d h %2$d min</string>
+    <string name="time_minutes">%1$d min</string>
+    <string name="share_via">Answered by AI Tutor &amp; Math Helper: %1$s</string>
+    <string name="chat_sources">Sources</string>
+    <string name="chat_status_searching">Searching the web…</string>
+    <string name="chat_status_reading_image">Reading your image…</string>
+    <string name="chat_status_reading_file">Reading your file…</string>
+    <string name="chat_status_solving">Solving…</string>
+    <string name="chat_status_translating">Translating…</string>
+    <string name="chat_status_writing">Writing the answer…</string>
+    <string name="chat_timeout">This is taking too long. Please try again.</string>
+    <string name="chat_cut_off">The answer was cut off. Please try again.</string>
+    <string name="chat_scan_new_text">Scan new text</string>
+    <string name="chat_chip_explain_code">Explain code</string>
+    <string name="chat_prompt_explain_code">Explain this code line by line in simple words.</string>
+    <string name="chat_chip_comments">Add comments</string>
+    <string name="chat_prompt_comments">Rewrite the code with clear comments that explain each part.</string>
+    <string name="chat_chip_key_points">Key points</string>
+    <string name="chat_prompt_key_points">List only the key points of the summary above, as short bullets.</string>
+    <string name="chat_chip_flashcards">Make flashcards</string>
+    <string name="chat_prompt_flashcards">Make 8 flashcards from this, each as \'Front: …\' and \'Back: …\'.</string>
+    <string name="chat_chip_explain_changes">Explain the changes</string>
+    <string name="chat_prompt_explain_changes">Explain the changes you made and why, in simple words.</string>
+    <string name="chat_prompt_explain_text">Explain what this text means in simple words.</string>
+    <string name="improve_wrong">The answer is wrong</string>
+    <string name="improve_irrelevant">Not what I asked</string>
+    <string name="improve_ignored">It ignored my file or photo</string>
+    <string name="improve_too_long">Too long or hard to read</string>
+    <string name="quiz_correct">Correct!</string>
+    <string name="quiz_wrong">Not quite — the answer is %1$s.</string>
+    <string name="quiz_score">Score: %1$d / %2$d</string>
+    <string name="form_concept">Concept:</string>
+    <string name="form_code">Code:</string>
+    <string name="form_book">Book:</string>
+    <string name="form_counter_free">%1$d/%2$d · PRO %3$d</string>
+    <string name="form_hint_concept">e.g. Photosynthesis</string>
+    <string name="form_hint_trivia">e.g. Quiz me on the water cycle</string>
+    <string name="form_hint_topic">e.g. Impact of social media on students</string>
+    <string name="form_hint_poem">e.g. A rainy evening in the city</string>
+    <string name="form_hint_blog">e.g. 5 study habits that really work</string>
+    <string name="form_hint_script">e.g. A 1-minute video about recycling</string>
+    <string name="form_hint_grammar">Paste the text to check</string>
+    <string name="form_hint_translate">Paste the text to translate</string>
+    <string name="form_hint_enhance">Paste the essay to improve</string>
+    <string name="form_hint_paraphrase">Paste the text to paraphrase</string>
+    <string name="form_hint_simplify">Paste the text to simplify</string>
+    <string name="form_hint_continue">Paste the text you want to continue</string>
+    <string name="form_hint_paste">Paste your text here</string>
+    <string name="form_hint_summary">Paste the text to summarize</string>
+    <string name="form_hint_book">Book title, or add the book as a file with +</string>
+    <string name="form_hint_keywords">Paste the text to get its keywords</string>
+    <string name="form_hint_code">Paste your code</string>
+    <string name="form_helper_analyze">Explains what the code does, part by part</string>
+    <string name="form_helper_check">Finds bugs and errors, then fixes them</string>
+    <string name="form_helper_optimize">Makes the code faster, cleaner or lighter</string>
+    <string name="form_helper_book">Add the book with + (PDF, Word or text file, any size), or type its title.</string>
+    <string name="form_need_question">Type a question to continue</string>
+    <string name="form_need_topic">Type a topic to continue</string>
+    <string name="form_need_concept">Type a concept to continue</string>
+    <string name="form_need_text">Paste or type text, or add a file, to continue</string>
+    <string name="form_need_code">Paste your code or add a code file to continue</string>
+    <string name="form_need_more">Write a few more words</string>
+    <string name="form_use_file_mode">%1$s: attached file</string>
+    <string name="form_code_files_only">Code Enhancer reads code or text files only (.kt, .java, .py, .js, .txt…).</string>
+    <string name="form_check_scanned_text">This looks like a screenshot of an app. Check the text before you generate.</string>
+    <string name="listen_progress">Reading… %1$d%%</string>
+    <string name="listen_speed_sample">This is how fast I will read.</string>
+    <string name="scan_no_text_title">No text found</string>
+    <string name="scan_no_text_body">The page looks empty. Point the camera at your question and try again.</string>
+    <string name="scan_blurry_title">The photo is blurry</string>
+    <string name="scan_blurry_body">Hold the phone steady, tap the question to focus, and retake the photo.</string>
+    <string name="scan_no_math_title">No math found</string>
+    <string name="scan_no_math_body">This looks like notes, not a math problem. Ask it as a General question instead?</string>
+    <string name="scan_use_general">Ask in General</string>
 </resources>

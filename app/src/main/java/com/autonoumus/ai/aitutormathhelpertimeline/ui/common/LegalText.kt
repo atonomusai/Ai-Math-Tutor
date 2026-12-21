@@ -23,7 +23,7 @@ fun TextView.setLegalLine() {
         text.append(label)
         text.setSpan(object : ClickableSpan() {
             override fun onClick(widget: View) {
-                runCatching { widget.context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+                Links.openWeb(widget.context, url)
             }
 
             override fun updateDrawState(ds: TextPaint) {

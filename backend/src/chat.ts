@@ -4,7 +4,8 @@ import { geminiCandidate } from "./providers/gemini";
 import { groqCandidate } from "./providers/groq";
 import { sseData, type Candidate, type ChatInput, type ChatMessage, type ImageInput } from "./providers/types";
 import { isSmallTalk, resultsAsContext, webSearch, type SearchResult } from "./search";
-import { giveBack, recordProvider } from "./usage";
+import { giveBackAll, recordProvider } from "./usage";
+import { ADULT_MESSAGE } from "./safety";
 
 /** Body of POST /v1/chat, sent by the app. */
 export interface ChatRequest {
@@ -26,6 +27,8 @@ export interface ChatRequest {
 export class BadRequest extends Error {}
 
 const MAX_MESSAGES = 20;
+/** Answers shorter than this are treated as cut off and not counted. */
+const MIN_ANSWER_CHARS = 3;
 const MAX_IMAGE_BASE64 = 2_000_000; // about 1.5 MB photo; the app sends ~200 KB
 const YOUTUBE = /^https:\/\/(www\.|m\.)?(youtube\.com\/(watch\?v=|shorts\/|live\/)|youtu\.be\/)[\w-]{6,}/;
 
@@ -69,6 +72,9 @@ export function prepare(body: unknown, env: Env): { feature: FeatureSpec; input:
   }
   if (feature.needsFileText && !req.fileText) throw new BadRequest("file text is required");
 
+  // Search on what the student typed, before the document is put in front of it.
+  const searchQuery = messages[messages.length - 1]!.text.slice(0, 300);
+
   // The file's text goes in front of the first question.
   if (req.fileText) {
     const first = messages[0]!;
@@ -90,6 +96,7 @@ export function prepare(body: unknown, env: Env): { feature: FeatureSpec; input:
     youtubeUrl: feature.needsYoutube && req.youtubeUrl ? canonicalYoutube(req.youtubeUrl) : undefined,
     temperature: feature.temperature,
     maxOutputTokens: int(env.MAX_OUTPUT_TOKENS, 4096),
+    searchQuery,
   };
   return { feature, input, req };
 }
@@ -124,7 +131,7 @@ export function streamAnswer(
   ctx: ExecutionContext,
   feature: FeatureSpec,
   input: ChatInput,
-  usageKey: string,
+  usageKeys: string[],
   usage: { used: number; limit: number },
 ): Response {
   const { readable, writable } = new TransformStream<Uint8Array, Uint8Array>();
@@ -136,10 +143,11 @@ export function streamAnswer(
     try {
       // Browsing Chat: search first, then give the results to the AI.
       // Greetings like "hi" skip the search: faster, and the answer stays short.
-      if (feature.webSearch && !isSmallTalk(lastUserText(input))) {
+      const query = input.searchQuery ?? lastUserText(input);
+      if (feature.webSearch && !isSmallTalk(query)) {
         let results: SearchResult[] = [];
         try {
-          if (env.TAVILY_API_KEY) results = await webSearch(lastUserText(input), env.TAVILY_API_KEY, env.TAVILY_BASE_URL);
+          if (env.TAVILY_API_KEY) results = await webSearch(query, env.TAVILY_API_KEY, env.TAVILY_BASE_URL);
         } catch (e) {
           console.warn("search failed", e);
         }
@@ -172,12 +180,16 @@ export function streamAnswer(
         await write({ type: "meta", provider: cand.provider, model: cand.model, ...usage });
         let finish = "STOP";
         let gotText = false;
+        let length = 0;
+        let start = "";
         try {
           for await (const data of sseData(res.body)) {
             const chunk = cand.parse(data);
             if (!chunk) continue;
             if (chunk.text) {
               gotText = true;
+              length += chunk.text.trim().length;
+              if (start.length < 10) start += chunk.text;
               await write({ type: "delta", text: chunk.text });
             }
             if (chunk.finish) finish = chunk.finish;
@@ -187,9 +199,16 @@ export function streamAnswer(
           await write({ type: "error", code: "interrupted", message: "The answer was cut off. Please try again." });
           return;
         }
-        if (!gotText && finish !== "STOP") {
-          await write({ type: "error", code: finish === "SAFETY" ? "blocked" : "empty", message: "No answer for this request." });
-          stats.push(giveBack(env, usageKey));
+        if (finish === "SAFETY") {
+          // Adult or other unsafe content: tell the student, and the question still counts.
+          await write({ type: "error", code: "adult_content", message: ADULT_MESSAGE });
+          return;
+        }
+        // A cut-off reply ("It") is not an answer; a short number ("4") is.
+        if ((!gotText && finish !== "STOP") || (gotText && length < MIN_ANSWER_CHARS && !/\d/.test(start))) {
+          // No answer, or a cut-off one: the question is not counted.
+          await write({ type: "error", code: "empty", message: "No answer came back. Please try again." });
+          stats.push(giveBackAll(env, usageKeys));
           return;
         }
         await write({ type: "done", finish });
@@ -197,7 +216,7 @@ export function streamAnswer(
       }
 
       // Nobody could answer: free tier used up or services down.
-      stats.push(giveBack(env, usageKey));
+      stats.push(giveBackAll(env, usageKeys));
       await write({
         type: "error",
         code: "busy",
@@ -205,7 +224,7 @@ export function streamAnswer(
       });
     } catch (e) {
       console.error("chat failed", e);
-      stats.push(giveBack(env, usageKey));
+      stats.push(giveBackAll(env, usageKeys));
       await write({ type: "error", code: "server", message: "Something went wrong. Please try again." });
     } finally {
       await writer.close().catch(() => {});

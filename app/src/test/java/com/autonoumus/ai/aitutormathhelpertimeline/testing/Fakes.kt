@@ -4,9 +4,11 @@ import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.AttachedDocument
 import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.ChatMessage
 import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.Conversation
 import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.ConversationSummary
+import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.DailyUsage
 import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.FeedbackMessage
 import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.Role
 import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.SendResult
+import com.autonoumus.ai.aitutormathhelpertimeline.domain.repository.AccountRepository
 import com.autonoumus.ai.aitutormathhelpertimeline.domain.repository.ConversationRepository
 import com.autonoumus.ai.aitutormathhelpertimeline.domain.repository.FeedbackRepository
 import com.autonoumus.ai.aitutormathhelpertimeline.domain.repository.UserPreferencesRepository
@@ -20,18 +22,21 @@ class FakePreferences : UserPreferencesRepository {
     val voice = MutableStateFlow<String?>(null)
     val tipDismissed = MutableStateFlow(false)
     val review = MutableStateFlow(false)
+    val asked = MutableStateFlow<Set<String>>(emptySet())
 
     override val onboardingDone: Flow<Boolean> = onboarding
     override val appLanguage: Flow<String?> = language
     override val defaultVoice: Flow<String?> = voice
     override val tutorTipDismissed: Flow<Boolean> = tipDismissed
     override val reviewAsked: Flow<Boolean> = review
+    override val askedPermissions: Flow<Set<String>> = asked
 
     override suspend fun setOnboardingDone(done: Boolean) { onboarding.value = done }
     override suspend fun setAppLanguage(code: String) { language.value = code }
     override suspend fun setDefaultVoice(voice: String) { this.voice.value = voice }
     override suspend fun setTutorTipDismissed() { tipDismissed.value = true }
     override suspend fun setReviewAsked() { review.value = true }
+    override suspend fun markPermissionAsked(permission: String) { asked.value = asked.value + permission }
 }
 
 class FakeFeedback(var result: SendResult = SendResult.SENT) : FeedbackRepository {
@@ -99,4 +104,12 @@ class FakeConversations : ConversationRepository {
     override suspend fun saveDocument(conversationId: Long, document: AttachedDocument) { documents[conversationId] = document }
 
     override suspend fun loadDocument(conversationId: Long) = documents[conversationId]
+}
+
+/** Backend account: free user with questions left unless told otherwise. */
+class FakeAccount(
+    var usage: DailyUsage = DailyUsage(pro = false, limit = 10, used = 0, resetAt = "2026-01-02T00:00:00Z"),
+) : AccountRepository {
+    override suspend fun isPro(): Boolean = usage.pro
+    override suspend fun todayUsage(): DailyUsage = usage
 }

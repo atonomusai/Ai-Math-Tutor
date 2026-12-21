@@ -9,7 +9,7 @@ enum class Feature(val number: Int, val id: String, val title: String, val group
     SCAN_GENERAL(2, "scan_general", "General", FeatureGroup.SCAN),
     SCAN_TRANSLATE(3, "scan_translate", "Translate", FeatureGroup.SCAN),
     BROWSING(4, "browsing_chat", "Browsing Chat", FeatureGroup.ELITE),
-    LISTEN_TEXT(5, "listen_text", "Listen Your Text", FeatureGroup.ELITE),
+    LISTEN_TEXT(5, "listen_text", "Listen to Text", FeatureGroup.ELITE),
     YOUTUBE(6, "youtube_summary", "YouTube Summary", FeatureGroup.ELITE),
     SANTA(7, "santa_ai", "Santa AI", FeatureGroup.ELITE),
     FILE_UPLOAD(8, "file_upload", "File Upload", FeatureGroup.ELITE),

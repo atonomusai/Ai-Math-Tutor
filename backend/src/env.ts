@@ -24,6 +24,8 @@ export interface Env {
   FEEDBACK_DAILY_LIMIT?: string;
   /** Photo-to-text reads per user per day (default 30). */
   OCR_DAILY_LIMIT?: string;
+  /** Query-rewriting calls per user per day for File Upload (default 300). */
+  KEYWORDS_DAILY_LIMIT?: string;
   MAX_OUTPUT_TOKENS: string;
   MAX_INPUT_CHARS: string;
 

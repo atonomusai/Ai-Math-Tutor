@@ -26,6 +26,10 @@ interface BackendApi {
     @POST("v1/ocr")
     suspend fun ocr(@Body body: OcrRequest): OcrResponse
 
+    /** Search words for a File Upload question (query rewriting); the book itself is not sent. */
+    @POST("v1/keywords")
+    suspend fun keywords(@Body body: KeywordsRequest): KeywordsResponse
+
     /** Feature request or support message from Settings. */
     @POST("v1/feedback")
     suspend fun feedback(@Body body: FeedbackRequest): OkResponse

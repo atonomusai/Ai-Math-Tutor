@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
@@ -23,6 +24,7 @@ class AppPreferences @Inject constructor(
     override val tutorTipDismissed: Flow<Boolean> = dataStore.data.map { it[TUTOR_TIP_DISMISSED] ?: false }
     /** True once the "Thanks for using" review sheet has been shown. */
     override val reviewAsked: Flow<Boolean> = dataStore.data.map { it[REVIEW_ASKED] ?: false }
+    override val askedPermissions: Flow<Set<String>> = dataStore.data.map { it[ASKED_PERMISSIONS] ?: emptySet() }
 
     override suspend fun setOnboardingDone(done: Boolean) {
         dataStore.edit { it[ONBOARDING_DONE] = done }
@@ -39,6 +41,9 @@ class AppPreferences @Inject constructor(
     override suspend fun setReviewAsked() {
         dataStore.edit { it[REVIEW_ASKED] = true }
     }
+    override suspend fun markPermissionAsked(permission: String) {
+        dataStore.edit { it[ASKED_PERMISSIONS] = (it[ASKED_PERMISSIONS] ?: emptySet()) + permission }
+    }
 
     companion object {
         /** File: files/datastore/app_prefs.preferences_pb (included in backup rules). */
@@ -49,5 +54,6 @@ class AppPreferences @Inject constructor(
         private val DEFAULT_VOICE = stringPreferencesKey("default_voice")
         private val TUTOR_TIP_DISMISSED = booleanPreferencesKey("tutor_tip_dismissed")
         private val REVIEW_ASKED = booleanPreferencesKey("review_asked")
+        private val ASKED_PERMISSIONS = stringSetPreferencesKey("asked_permissions")
     }
 }

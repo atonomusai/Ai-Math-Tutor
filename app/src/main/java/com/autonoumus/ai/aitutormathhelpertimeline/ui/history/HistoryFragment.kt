@@ -135,6 +135,7 @@ class HistoryFragment : Fragment() {
                 requireContext(),
                 body = R.string.dialog_delete_chat_body,
                 action = R.string.dialog_delete_chat,
+                title = R.string.dialog_delete_chat_title,
                 onCancel = { adapter.notifyItemChanged(position) },
             ) { viewModel.delete(row.item) }
         }

@@ -40,7 +40,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
         android:fontFamily="@font/dm_sans"
-        android:textColor="@color/text_transparent"
+        android:textColor="@color/text_sub"
         android:textSize="16sp"
         tools:text="@string/dialog_delete_chat_body" />
 
@@ -57,4 +57,19 @@
         android:textColor="#FFEF4444"
         android:textSize="16sp"
         tools:text="@string/dialog_delete_chat" />
+
+    <!-- Cancel (secondary), so the student can back out of a destructive action -->
+    <TextView
+        android:id="@+id/cancel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_chip_outline"
+        android:fontFamily="@font/dm_sans_medium"
+        android:foreground="?attr/selectableItemBackground"
+        android:gravity="center"
+        android:paddingVertical="16dp"
+        android:text="@string/cancel"
+        android:textColor="@color/text_title"
+        android:textSize="16sp" />
 </LinearLayout>

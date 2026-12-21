@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- "Scanning..." pill (Figma 2218:9754) -->
+<!-- "Scanning..." pill (Figma Toast 2086:9291): Error/500 #EF4444 -> Error/300 #FCA5A5, top to bottom -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="#FFF26D6D" />
+    <gradient
+        android:angle="270"
+        android:endColor="#FFFCA5A5"
+        android:startColor="#FFEF4444" />
     <corners android:radius="100dp" />
 </shape>

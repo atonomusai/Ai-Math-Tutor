@@ -1,31 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Section heading from Figma (412 x 47): title at y 24 (line height 22.5), a 58 x 4
      clear-to-green line at y 39 over the bottom of the title, "See all" on the right.
-     The title's top margin is 24 minus 4.4, the extra space DM Sans adds above a 24sp line. -->
+     The title's top margin is 24 minus 4.4, the extra space DM Sans adds above a 24sp line.
+     "See all" has no bottom padding: with it, the text ran past the 47 dp height and was cut. -->
+<!-- PO: the coloured line through the heading is removed (kept here hidden, not drawn). -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="47dp">
 
+
+
+    <ImageView
+        android:id="@+id/sectionUnderline"
+        android:visibility="gone"
+        android:layout_width="58dp"
+        android:layout_height="4dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="39dp"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/ic_section_underline" />
     <TextView
         android:id="@+id/sectionTitle"
         style="@style/Text.SectionTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
+        android:layout_marginStart="18dp"
         android:layout_marginTop="19.6dp"
         tools:text="Elite Tools" />
-
-    <ImageView
-        android:id="@+id/sectionUnderline"
-        android:layout_width="58dp"
-        android:layout_height="4dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="39dp"
-        android:importantForAccessibility="no"
-        android:scaleType="fitXY"
-        android:src="@drawable/ic_section_underline" />
-
     <TextView
         android:id="@+id/seeAll"
         style="@style/Text.SeeAll"
@@ -35,7 +38,9 @@
         android:layout_marginTop="19.7dp"
         android:layout_marginEnd="8dp"
         android:background="?attr/selectableItemBackgroundBorderless"
-        android:padding="8dp"
+        android:paddingHorizontal="8dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="0dp"
         android:text="@string/see_all"
         android:visibility="gone"
         tools:visibility="visible" />

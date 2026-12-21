@@ -1,34 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One help tip: numbered badge + text, in a card -->
+<!-- One help tip (Figma 2218:9865 / 2218:9879): glass card r16, padding 16; number + text, then the
+     example photo(s). Pair photos (tips 3-5) carry the ✓ / ✗ badges that stick out 8 dp above and to
+     the right, as in Figma; ScanFragment sets their negative margins. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="8dp"
+    android:layout_marginTop="16dp"
     android:background="@drawable/bg_card_16"
-    android:gravity="center_vertical"
-    android:orientation="horizontal"
-    android:padding="12dp">
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:orientation="vertical"
+    android:padding="16dp">
 
-    <TextView
-        android:id="@+id/number"
-        android:layout_width="22dp"
-        android:layout_height="22dp"
-        android:background="@drawable/bg_tip_number"
-        android:fontFamily="@font/dm_sans_medium"
-        android:gravity="center"
-        android:textColor="@color/white"
-        android:textSize="12sp"
-        tools:text="1" />
-
-    <TextView
-        android:id="@+id/text"
-        android:layout_width="0dp"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:layout_weight="1"
-        android:fontFamily="@font/dm_sans"
-        android:textColor="@color/text_title"
-        android:textSize="14sp"
-        tools:text="Pose just one full question at a time." />
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/number"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="@drawable/bg_tip_number"
+            android:fontFamily="@font/dm_sans_semibold"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:textColor="@color/text_title"
+            android:textSize="20sp"
+            tools:text="1" />
+
+        <TextView
+            android:id="@+id/text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/dm_sans"
+            android:textColor="@color/text_title"
+            android:textSize="16sp"
+            tools:text="Pose just one full question at a time." />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/image"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:adjustViewBounds="true"
+        android:importantForAccessibility="no"
+        android:scaleType="fitCenter"
+        tools:src="@drawable/img_help_tip1" />
 </LinearLayout>

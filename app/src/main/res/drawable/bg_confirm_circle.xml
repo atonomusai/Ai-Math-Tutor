@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Confirm button on "Check the text" (Figma: blue circle) -->
+<!-- Confirm button on "Check the text" (Figma Icons With BG I2084:8906;2085:9212): 64 dp circle,
+     gradient Information/500 #3B82F6 (top) -> Information/300 #93C5FD (bottom), 1 dp #FAFAFA border -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="oval">
     <gradient
         android:angle="270"
-        android:endColor="#FF3B6FE0"
-        android:startColor="#FF7FA8FF" />
+        android:endColor="#FF93C5FD"
+        android:startColor="#FF3B82F6"
+        android:type="linear" />
+    <stroke
+        android:width="1dp"
+        android:color="#FFFAFAFA" />
 </shape>

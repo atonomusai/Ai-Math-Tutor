@@ -18,6 +18,9 @@ import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.Role
 import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.YoutubeLink
 import com.autonoumus.ai.aitutormathhelpertimeline.domain.repository.ChatRepository
 import com.autonoumus.ai.aitutormathhelpertimeline.domain.repository.ConversationRepository
+import com.autonoumus.ai.aitutormathhelpertimeline.domain.repository.DocumentContextRepository
+import com.autonoumus.ai.aitutormathhelpertimeline.domain.repository.FeedbackRepository
+import com.autonoumus.ai.aitutormathhelpertimeline.domain.model.FeedbackMessage
 import com.autonoumus.ai.aitutormathhelpertimeline.domain.repository.UserPreferencesRepository
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.AppLanguages
 import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.PendingInput
@@ -25,6 +28,7 @@ import com.autonoumus.ai.aitutormathhelpertimeline.ui.common.UiText
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -42,8 +46,12 @@ import javax.inject.Inject
 sealed interface ChatUiEvent {
     data class Toast(val textRes: Int) : ChatUiEvent
     data class LimitReached(val resetAt: String?) : ChatUiEvent
-    /** "Thanks for using" review sheet, shown once. */
+    /** Google Play's in-app review, after the first liked answer. */
     data object AskForReview : ChatUiEvent
+    /** No answer after a long wait: the card shows an error with Try again. */
+    data class TimedOut(val answerId: Long) : ChatUiEvent
+    /** The reply was cut off (a word or less). */
+    data class ShortAnswer(val answerId: Long) : ChatUiEvent
 }
 
 /**
@@ -62,6 +70,8 @@ class ChatViewModel @Inject constructor(
     private val photos: PhotoStore,
     private val exporter: TextExporter,
     pending: PendingInput,
+    private val documents: DocumentContextRepository,
+    private val feedback: FeedbackRepository,
 ) : ViewModel() {
 
     val feature: Feature = Feature.fromId(state.get<String>(ARG_FEATURE).orEmpty()) ?: Feature.AI_TUTOR
@@ -74,6 +84,12 @@ class ChatViewModel @Inject constructor(
     private var photoPath: String? = state.get<String>(ARG_IMAGE)
     /** Attached document's name, shown on the first question (File Upload). */
     private var fileName: String? = state.get<String>(ARG_FILE_NAME)
+    /** The tool form sent only a file (no question): the first answer works on the whole document. */
+    private val documentOnly: Boolean = state.get<Boolean>(ARG_DOCUMENT_ONLY) ?: false
+    /** Mode chosen in the tool form ("Interactive Trivia · Beginner"), shown on the student's first card. */
+    private val modeLabel: String? = state.get<String>(ARG_MODE_LABEL)
+    /** Interactive Trivia: the answer is shown as a tappable quiz. */
+    val isQuiz: Boolean = feature == Feature.LEARNING && subtask == "trivia"
 
     private val _items = MutableStateFlow<List<ChatItem>>(emptyList())
     val items: StateFlow<List<ChatItem>> = _items.asStateFlow()
@@ -99,19 +115,15 @@ class ChatViewModel @Inject constructor(
 
     /** Browsing, YouTube and File Upload show the question itself as the card title (Figma). */
     private val questionAsTitle = feature == Feature.BROWSING || feature == Feature.YOUTUBE || feature == Feature.FILE_UPLOAD
-    private val aiTitle: UiText = when {
-        feature.group == FeatureGroup.AI_TOOLS -> UiText.Plain(feature.title)
-        feature.group == FeatureGroup.SCAN && feature != Feature.SCAN_TRANSLATE -> UiText.Plain(feature.title)
-        else -> UiText.Res(
-            when (feature) {
-                Feature.AI_TUTOR -> R.string.nav_ai_tutor
-                Feature.SCAN_TRANSLATE -> R.string.chat_answer_title_translate
-                Feature.BROWSING, Feature.YOUTUBE, Feature.FILE_UPLOAD -> R.string.chat_answer_title_reply
-                Feature.SANTA -> R.string.tool_santa_title
-                else -> R.string.chat_answer_title_default
-            },
-        )
-    }
+    /** Every answer card is signed "AI Tutor" (PO: one sender name in all features); Santa AI keeps its own name. */
+    private val aiTitle: UiText = UiText.Res(if (feature == Feature.SANTA) R.string.tool_santa_title else R.string.nav_ai_tutor)
+
+    /**
+     * Browsing Chat: web-search answers may carry citation numbers like "[1, 5]" with no link
+     * behind them; drop them (PO). Only Browsing, so maths like "[1, 2]" elsewhere is untouched.
+     */
+    private fun clean(text: String): String =
+        if (feature == Feature.BROWSING) CITATION.replace(text, "") else text
 
     init {
         viewModelScope.launch {
@@ -127,11 +139,15 @@ class ChatViewModel @Inject constructor(
         }
     }
 
-    /** AI Tutor's hello, or Santa's greeting with suggestions (Figma 2183:11841). */
+    /**
+     * AI Tutor's and Santa's greetings, each with suggestion cards (layout of Figma Santa AI 2183:11841;
+     * AI Tutor uses the same layout at the user's request).
+     */
     private fun greeting(): List<ChatItem> = when (feature) {
-        Feature.AI_TUTOR -> listOf(ChatItem.Welcome(UiText.Res(R.string.chat_hello)))
+        Feature.AI_TUTOR -> listOf(ChatItem.Welcome(UiText.Res(R.string.chat_hello), fullWidth = true)) +
+            List(SUGGESTIONS) { ChatItem.Suggestion(R.array.tutor_suggestions, it) }
         Feature.SANTA -> listOf(ChatItem.Welcome(UiText.Res(R.string.santa_hello), fullWidth = true)) +
-            List(SANTA_SUGGESTIONS) { ChatItem.Suggestion(it) }
+            List(SUGGESTIONS) { ChatItem.Suggestion(R.array.santa_suggestions, it) }
         else -> emptyList()
     }
 
@@ -148,6 +164,7 @@ class ChatViewModel @Inject constructor(
             youtubeUrl = saved.firstNotNullOfOrNull { m -> if (m.role == Role.USER) YoutubeLink.find(m.text) else null }
         }
         val firstUser = saved.firstOrNull { it.role == Role.USER }?.id
+        firstUserId = firstUser
         val documentName = fileName
         val items = saved.map { m ->
             when (m.role) {
@@ -156,7 +173,7 @@ class ChatViewModel @Inject constructor(
                     m.id, m.text, m.imagePath?.takeIf { photoExists(it) },
                     m.fileName ?: documentName.takeIf { m.id == firstUser },
                 )
-                Role.ASSISTANT -> ChatItem.Ai(m.id, aiTitle, m.text, feedback = m.feedback)
+                Role.ASSISTANT -> ChatItem.Ai(m.id, aiTitle, clean(m.text), feedback = m.feedback, quiz = isQuiz)
             }
         }
         _items.value = items.markLast()
@@ -165,10 +182,22 @@ class ChatViewModel @Inject constructor(
 
     private suspend fun photoExists(path: String): Boolean = photos.exists(path)
 
+    /** Id of the first question (it carries the mode tag); set when it is saved or loaded. */
+    private var firstUserId: Long? = null
+    /** "You", filled in by the screen (the ViewModel holds no Context). */
+    var youLabel: String = "You"
+    /** "Sources", filled in by the screen. */
+    var sourcesLabel: String = "Sources"
+
     private fun userItem(id: Long, text: String, photo: String?, file: String?) =
         ChatItem.User(
             id = id,
-            title = UiText.Plain(if (questionAsTitle) text else feature.title),
+            // The student's own card says "You"; Browsing, YouTube and File Upload show the question itself.
+            title = when {
+                questionAsTitle -> UiText.Plain(text)
+                modeLabel != null && id == firstUserId -> UiText.Plain("$youLabel · $modeLabel")
+                else -> UiText.Res(R.string.chat_you)
+            },
             text = text,
             photoPath = photo,
             fileName = file,
@@ -202,6 +231,7 @@ class ChatViewModel @Inject constructor(
                 _events.send(ChatUiEvent.Toast(R.string.request_failed))
                 return@launch
             }
+            if (firstUserId == null) firstUserId = saved.id
             _items.update { list ->
                 (list.filterNot { it is ChatItem.Suggestion } + userItem(saved.id, shown, saved.imagePath ?: photo, file)).markLast()
             }
@@ -244,7 +274,7 @@ class ChatViewModel @Inject constructor(
         val first = turns.count { it.role == Role.USER } <= 1
 
         val streamingId = tempId--
-        _items.update { (it + ChatItem.Ai(streamingId, aiTitle, "", streaming = true)).markLast() }
+        _items.update { (it + ChatItem.Ai(streamingId, aiTitle, "", streaming = true, status = loadingStatus(photo), quiz = isQuiz)).markLast() }
         _busy.value = true
 
         val question = ChatQuestion(
@@ -252,8 +282,8 @@ class ChatViewModel @Inject constructor(
             history = turns,
             subtask = subtask,
             imagePath = photo,
-            // File Upload needs the document on every question; other tools only on the first.
-            fileText = if (first || feature == Feature.FILE_UPLOAD) fileText else null,
+            // Filled in below with only the part of the document this question needs.
+            fileText = null,
             youtubeUrl = youtubeUrl,
             targetLanguage = targetLanguage,
             appLanguage = AppLanguages.replyLanguage(),
@@ -262,39 +292,125 @@ class ChatViewModel @Inject constructor(
         streamJob = viewModelScope.launch {
             val answer = StringBuilder()
             var failed: AnswerEvent.Error? = null
+            var sources: List<com.autonoumus.ai.aitutormathhelpertimeline.domain.model.AnswerSource> = emptyList()
+            // No first words after FIRST_WORDS_MS (blank photo, slow network): stop and offer to try again.
+            val watchdog = launch {
+                delay(FIRST_WORDS_MS)
+                if (answer.isEmpty()) {
+                    failed = AnswerEvent.Error(TIMEOUT_CODE, "")
+                    streamJob?.cancel()
+                }
+            }
             try {
-                chat.streamAnswer(question).collect { event ->
+                // An attached document (File Upload, or a file added in any AI tool) goes with every
+                // question. A big document (a whole book) is not sent whole: a digest for summaries, or
+                // the matching pages for a question, chosen on the phone (see DocumentContextRepository).
+                val document = fileText
+                val asked = if (document == null) {
+                    question
+                } else {
+                    // "Use the attached document" (file only): the whole document / its digest, not a search.
+                    val lastQuestion = if (first && documentOnly) "" else turns.lastOrNull { it.role == Role.USER }?.text.orEmpty()
+                    question.copy(fileText = documents.contextFor(document, lastQuestion, firstQuestion = first))
+                }
+                chat.streamAnswer(asked).collect { event ->
                     when (event) {
                         is AnswerEvent.Delta -> {
+                            watchdog.cancel()
                             answer.append(event.text)
                             val text = answer.toString()
-                            updateAi(streamingId) { it.copy(text = text) }
+                            updateAi(streamingId) { it.copy(text = clean(text)) }
                         }
                         is AnswerEvent.Error -> failed = event
+                        is AnswerEvent.Sources -> sources = event.items.filter { it.url.startsWith("http") }.take(MAX_SOURCES)
                         else -> Unit
                     }
                 }
+                watchdog.cancel()
                 val error = failed
                 if (error != null && answer.isEmpty()) {
                     updateAi(streamingId) { it.copy(text = error.message, streaming = false, error = true) }
                     if (error.isLimitReached) _events.trySend(ChatUiEvent.LimitReached(error.resetAt))
+                } else if (answer.trim().length < MIN_ANSWER_CHARS && answer.none { it.isDigit() }) {
+                    // A cut-off reply ("It"; a short number like "4" is a real answer): an error with Try again.
+                    _events.trySend(ChatUiEvent.ShortAnswer(streamingId))
                 } else {
-                    val saved = save(Role.ASSISTANT, answer.toString())
+                    // Browsing Chat: the web pages used are listed under the answer as tappable links
+                    // (saved with it, so they are still there when the chat is opened from History).
+                    if (sources.isNotEmpty()) {
+                        answer.append("\n\n**").append(sourcesLabel).append("**\n")
+                        sources.forEachIndexed { i, src -> answer.append("${i + 1}. ${src.title.take(80)}\n${src.url}\n") }
+                    }
+                    val text = clean(answer.toString().trimEnd())
+                    val saved = save(Role.ASSISTANT, text)
                     _items.update { list ->
-                        list.map { if (it is ChatItem.Ai && it.id == streamingId) it.copy(id = saved.id, streaming = false) else it }
+                        list.map { if (it is ChatItem.Ai && it.id == streamingId) it.copy(id = saved.id, text = text, streaming = false) else it }
                             .markLast()
                     }
                 }
+            } catch (e: CancellationException) {
+                // Stopped by the watchdog: show "taking too long" with Try again. Leaving the screen: nothing to show.
+                if (failed?.code == TIMEOUT_CODE) _events.trySend(ChatUiEvent.TimedOut(streamingId)) else throw e
             } finally {
+                watchdog.cancel()
                 _busy.value = false
             }
         }
+    }
+
+    /** The screen shows [text] in place of the unfinished answer (taking too long, cut-off reply). */
+    fun showAnswerError(id: Long, text: String) {
+        updateAi(id) { it.copy(text = text, streaming = false, error = true) }
+    }
+
+    /** Try again on a failed answer: drop it and ask the last question again. */
+    fun retry(item: ChatItem.Ai) {
+        if (_busy.value) return
+        _items.update { list -> list.filterNot { it.key == item.key } }
+        _busy.value = true
+        ask(photo = lastPhoto)
+    }
+
+    /** The photo of the latest question, so Try again on a scan sends it again. */
+    private val lastPhoto: String?
+        get() = (_items.value.lastOrNull { it is ChatItem.User } as? ChatItem.User)?.photoPath
+
+    /** What the loading card says until the first words arrive. */
+    private fun loadingStatus(photo: String?): Int = when {
+        feature == Feature.SCAN_TRANSLATE -> R.string.chat_status_translating
+        feature == Feature.SCAN_MATH -> R.string.chat_status_solving
+        photo != null || feature.group == FeatureGroup.SCAN -> R.string.chat_status_reading_image
+        feature == Feature.BROWSING -> R.string.chat_status_searching
+        fileText != null -> R.string.chat_status_reading_file
+        else -> R.string.chat_status_writing
     }
 
     fun setFeedback(item: ChatItem.Ai, value: Int) {
         updateAi(item.id) { it.copy(feedback = value) }
         if (value != 0) _events.trySend(ChatUiEvent.Toast(R.string.chat_feedback_thanks))
         if (item.id > 0) viewModelScope.launch { history.setFeedback(item.id, value) }
+        // Google Play's review card after a finished, liked answer: no question of our own first.
+        if (value == 1) askForReviewOnce()
+    }
+
+    /** A quick reason after a thumbs-down goes to the team with the tool, question and answer start. */
+    fun sendDislikeReason(item: ChatItem.Ai, reason: String) {
+        val list = _items.value
+        val question = list.subList(0, list.indexOfFirst { it.key == item.key }.coerceAtLeast(0))
+            .lastOrNull { it is ChatItem.User } as? ChatItem.User
+        val text = "Tool: ${feature.title}${subtask?.let { " ($it)" }.orEmpty()}\nReason: $reason\n\n" +
+            "Question: ${question?.text.orEmpty().take(500)}\n\nAnswer: ${item.text.take(800)}"
+        viewModelScope.launch {
+            runCatching { feedback.send(FeedbackMessage(FeedbackMessage.Kind.SUPPORT, text, title = "Answer feedback: $reason")) }
+        }
+    }
+
+    private fun askForReviewOnce() {
+        viewModelScope.launch {
+            if (preferences.reviewAsked.first()) return@launch
+            preferences.setReviewAsked()
+            _events.send(ChatUiEvent.AskForReview)
+        }
     }
 
     fun toggleBookmark() {
@@ -307,14 +423,6 @@ class ChatViewModel @Inject constructor(
         }
     }
 
-    /** After an answer is copied: the review sheet, the first time only. */
-    fun onAnswerCopied() {
-        viewModelScope.launch {
-            if (preferences.reviewAsked.first()) return@launch
-            preferences.setReviewAsked()
-            _events.send(ChatUiEvent.AskForReview)
-        }
-    }
 
     /** "Export message": writes the answer to the file the student picked. */
     fun exportAnswer(uri: Uri, text: String) {
@@ -323,13 +431,14 @@ class ChatViewModel @Inject constructor(
         }
     }
 
+    /** Header share: the whole chat as clean text (math readable, no Markdown or citation marks). */
     fun shareText(): String = _items.value.joinToString("\n\n") {
         when (it) {
-            is ChatItem.User -> "Q: ${it.text}"
-            is ChatItem.Ai -> it.text
+            is ChatItem.User -> "Q: ${MarkdownLite.mathOnly(it.text)}"
+            is ChatItem.Ai -> if (it.error) "" else MarkdownLite.plain(it.text)
             is ChatItem.Welcome, is ChatItem.Suggestion -> ""
         }
-    }.trim()
+    }.replace(Regex("\n{3,}"), "\n\n").trim()
 
     // --- helpers ---
 
@@ -357,9 +466,9 @@ class ChatViewModel @Inject constructor(
                 title = title.ifBlank { feature.title }.take(TITLE_MAX),
             )
             state[ARG_CONVERSATION] = conversationId
-            // File Upload keeps the document with the chat (on the phone only) for follow-ups.
+            // The attached document stays with the chat (on the phone only) for follow-ups.
             val text = fileText
-            if (feature == Feature.FILE_UPLOAD && text != null) {
+            if (text != null) {
                 history.saveDocument(conversationId, AttachedDocument(text, fileName))
             }
         }
@@ -367,6 +476,8 @@ class ChatViewModel @Inject constructor(
     }
 
     companion object {
+        /** " [1]", "[1, 5]", "[2-4]" written after a sentence. */
+        private val CITATION = Regex("""[ \u00A0]?\[\d{1,2}(?:\s*[,–-]\s*\d{1,2})*](?!\()""")
         const val ARG_FEATURE = "featureId"
         const val ARG_CONVERSATION = "conversationId"
         const val ARG_SUBTASK = "subtask"
@@ -375,13 +486,21 @@ class ChatViewModel @Inject constructor(
         const val ARG_YOUTUBE = "youtubeUrl"
         const val ARG_TARGET_LANGUAGE = "targetLanguage"
         const val ARG_FILE_NAME = "fileName"
+        const val ARG_DOCUMENT_ONLY = "documentOnly"
+        const val ARG_MODE_LABEL = "modeLabel"
+        /** No first words after this long: "This is taking too long" with Try again. */
+        private const val FIRST_WORDS_MS = 45_000L
+        /** Shorter replies are treated as cut off. */
+        private const val MIN_ANSWER_CHARS = 3
+        private const val MAX_SOURCES = 5
+        private const val TIMEOUT_CODE = "timeout"
 
         private const val NO_CONVERSATION = -1L
         /** Earlier turns sent with each question as memory. */
         private const val MEMORY_TURNS = 20
         private const val TITLE_MAX = 80
-        /** Items in R.array.santa_suggestions (same count in every language). */
-        private const val SANTA_SUGGESTIONS = 4
+        /** Items in R.array.santa_suggestions and R.array.tutor_suggestions (same count in every language). */
+        private const val SUGGESTIONS = 4
         private const val STOP_TIMEOUT_MS = 5_000L
     }
 }

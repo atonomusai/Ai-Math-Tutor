@@ -53,6 +53,14 @@
     <!-- Transparent BG/Transparent Text: white 40% -->
     <color name="text_transparent">#66FFFFFF</color>
     <!-- CTA disabled (Figma cta/disable-cta-bg, disable-cta-text) -->
-    <color name="cta_disabled_bg">#FF282829</color>
-    <color name="cta_disabled_text">#FF414244</color>
+    <!-- Disabled buttons: still look inactive, but the button shape is visible on black (3:1 outline) -->
+    <color name="cta_disabled_bg">#FF2C2C2E</color>
+    <color name="cta_disabled_text">#FF9A9A9E</color>
+    <color name="cta_disabled_stroke">#FF6E6E73</color>
+    <!-- Unselected option chips: white 70% (4.5:1 or more on the dark card) -->
+    <color name="text_option">#B3FFFFFF</color>      <!-- PO: easier to read, still looks inactive (was #414244) -->
+    <!-- Permission dialogs (Figma 2126:9705 / 2221:12402), styled like the Android system dialog -->
+    <color name="permission_dialog_bg">#FFFFFFFF</color>
+    <color name="permission_text">#FF1B1B1F</color>
+    <color name="permission_blue">#FF0A6AFF</color>
 </resources>
